@@ -15,6 +15,12 @@
 
 ## QA (requires developer — add block to demo store homepage in theme editor)
 
+**Before running QA:** reload `http://localhost:5173/__twilight/editor` once in your browser.
+The local editor caches `virtual:twilight/schema`; if the browser was closed when
+`twilight.json` was last modified, it will not show the new block until you reload.
+(This is not a code issue — the dev server serves the correct schema; only the browser tab
+needs refreshing.)
+
 - [ ] S008 Grid at 1920/1440/1024/768/390/320 px: no horizontal overflow, correct column layout AR + EN
 - [ ] S009 Desktop hover: image scales to 1.045, arrow circle fades in; reduced-motion suppresses both
 - [ ] S010 Tablet: 2-column grid with correct row heights (460px + 280px + 280px)

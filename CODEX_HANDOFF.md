@@ -1,9 +1,9 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-05 (session 3 — checkpoint)
+**Updated:** 2026-12-05 (session 3 — editor registration debug)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `4ea5c07` + one-line cleanup (unused import removal)
-**Push status:** remote up to date after session-3 push
+**Latest commit:** `5840bb1`
+**Push status:** remote up to date
 **Working tree:** clean (all changes committed and pushed)
 **Do not merge or force-push `main`.**
 
@@ -17,6 +17,41 @@
 | `pnpm test` | ✓ 879/879 across 76 files |
 | `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified in baseline.md) |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
+
+---
+
+## Editor registration investigation (2026-12-05)
+
+**Reported symptom:** `forme-shop-by-category` and `forme-new-arrivals` did not appear in the
+local dev editor's "Add Component" panel; `forme-hero` appeared correctly.
+
+**Root cause: browser-side stale schema cache — no code defect.**
+
+Investigation confirmed:
+1. The dev server correctly serves the updated schema with all 14 components. Fetching
+   `http://localhost:5173/@id/__x00__virtual:twilight/schema` returns both new components.
+2. The vite plugin (`twilight:schema`) watches `twilight.json`, invalidates
+   `virtual:twilight/schema`, and sends `server.ws.send({ type: "full-reload" })` when the
+   file changes.
+3. `twilight.json` was last modified at **20:09** (when the components were added in session 3).
+   `twilight.preview.json` was last saved at **13:48** — confirming the editor browser was not
+   connected to the dev server WebSocket at the time of the change. The `full-reload` signal
+   was sent to zero connected clients.
+4. The editor browser retains the schema from before 20:09 (12 components, not 14).
+
+**Fix: reload the editor browser.**
+
+Navigate to `http://localhost:5173/__twilight/editor` (or reload the existing tab).
+Vite serves virtual modules with `no-cache` headers; a reload re-fetches
+`virtual:twilight/schema` and both new components appear in the "Add Component" panel
+immediately.
+
+**No code, manifest, or twilight.json change is required.** `pnpm check:manifest` confirms
+0 errors; the schema structure of the new components matches the Hero (which works).
+
+**To prevent this in future sessions:** whenever a session adds components to `twilight.json`
+without the editor browser open, do a simple reload of the editor before testing. The vite
+watcher handles all subsequent in-session changes automatically.
 
 ---
 

@@ -17,6 +17,9 @@
 
 ## QA (requires developer — add block to demo store homepage in theme editor)
 
+**Before running QA:** reload `http://localhost:5173/__twilight/editor` once. (Same reason as
+S008 note above — browser stale schema, not a code issue.)
+
 - [ ] P010 Carousel at 1920/1440/1024/768/390/320 px: 4-up/2.6-up/1.6-up widths, no overflow, AR + EN
 - [ ] P011 Progress bar moves as track scrolls; correct width (thumb = visible fraction)
 - [ ] P012 ProductCard renders with correct badges, pricing, quick-add — same as product list pages
