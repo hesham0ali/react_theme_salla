@@ -1,0 +1,604 @@
+{
+  "generatedAt": "2026-12-05T16:49:38.563Z",
+  "baseUrl": "http://localhost:5173/dev-vgckq3fssfhjewwi",
+  "chromeTarget": "AE5D5D41FD5B144991704F1F4873639C",
+  "description": "T044/T050/T069 extended verification — 320px, 1920px, announcement 0-ad, logo, keyboard, reduced-motion",
+  "extendedViewports": [
+    {
+      "locale": "ar",
+      "viewport": "320px",
+      "dir": "rtl",
+      "expectedDir": "rtl",
+      "pageWidth": 320,
+      "scrollWidth": 320,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": -320,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": -320,
+          "right": 0
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": -320,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": -320,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": -260,
+          "right": -60
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": -760,
+          "right": -560
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": -560,
+          "right": -360
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": 870,
+          "right": 1142
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": 870,
+          "right": 1142
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": 592,
+          "right": 856
+        }
+      ],
+      "passed": false
+    },
+    {
+      "locale": "ar",
+      "viewport": "1024px",
+      "dir": "rtl",
+      "expectedDir": "rtl",
+      "pageWidth": 1024,
+      "scrollWidth": 1024,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": -1024,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": -1024,
+          "right": 0
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": -1024,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": -1024,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": -721,
+          "right": -303
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": -1221,
+          "right": -803
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": -1021,
+          "right": -603
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": 3024,
+          "right": 4000
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": 3024,
+          "right": 4000
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": 2039,
+          "right": 2985
+        }
+      ],
+      "passed": false
+    },
+    {
+      "locale": "ar",
+      "viewport": "1920px",
+      "dir": "rtl",
+      "expectedDir": "rtl",
+      "pageWidth": 1920,
+      "scrollWidth": 1920,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": -1920,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": -1920,
+          "right": 0
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": -1920,
+          "right": 0
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": -1600,
+          "right": -320
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": -1222,
+          "right": -697
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": -1722,
+          "right": -1197
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": -1522,
+          "right": -997
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": 4182,
+          "right": 5442
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": 4182,
+          "right": 5442
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": 2917,
+          "right": 4139
+        }
+      ],
+      "passed": false
+    },
+    {
+      "locale": "en",
+      "viewport": "320px",
+      "dir": "ltr",
+      "expectedDir": "ltr",
+      "pageWidth": 320,
+      "scrollWidth": 320,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": 320,
+          "right": 640
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": 320,
+          "right": 640
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": 320,
+          "right": 640
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": 320,
+          "right": 640
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": 380,
+          "right": 580
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": 880,
+          "right": 1080
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": 680,
+          "right": 880
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": -822,
+          "right": -550
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": -822,
+          "right": -550
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": -536,
+          "right": -272
+        }
+      ],
+      "passed": false
+    },
+    {
+      "locale": "en",
+      "viewport": "1024px",
+      "dir": "ltr",
+      "expectedDir": "ltr",
+      "pageWidth": 1024,
+      "scrollWidth": 1024,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": 1024,
+          "right": 2048
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": 1024,
+          "right": 2048
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": 1024,
+          "right": 2048
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": 1024,
+          "right": 2048
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": 1327,
+          "right": 1745
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": 1827,
+          "right": 2245
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": 1627,
+          "right": 2045
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": -2976,
+          "right": -2000
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": -2976,
+          "right": -2000
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": -1961,
+          "right": -1015
+        }
+      ],
+      "passed": false
+    },
+    {
+      "locale": "en",
+      "viewport": "1920px",
+      "dir": "ltr",
+      "expectedDir": "ltr",
+      "pageWidth": 1920,
+      "scrollWidth": 1920,
+      "headerVisible": false,
+      "footerVisible": true,
+      "overflowElements": [
+        {
+          "tag": "div",
+          "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+          "left": 1920,
+          "right": 3840
+        },
+        {
+          "tag": "div",
+          "className": "overlay-bg bg-cover bg-center absolute inset-0",
+          "left": 1920,
+          "right": 3840
+        },
+        {
+          "tag": "img",
+          "className": "absolute inset-0 w-full h-full object-cover object-center",
+          "left": 1920,
+          "right": 3840
+        },
+        {
+          "tag": "div",
+          "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+          "left": 2240,
+          "right": 3520
+        },
+        {
+          "tag": "div",
+          "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+          "left": 2618,
+          "right": 3143
+        },
+        {
+          "tag": "h2",
+          "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+          "left": 3118,
+          "right": 3643
+        },
+        {
+          "tag": "p",
+          "className": "line-clamp-2 description",
+          "left": 2918,
+          "right": 3443
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide is-current",
+          "left": -3522,
+          "right": -2262
+        },
+        {
+          "tag": "img",
+          "className": "object-cover",
+          "left": -3522,
+          "right": -2262
+        },
+        {
+          "tag": "a",
+          "className": "s-photos-slider__slide",
+          "left": -2219,
+          "right": -997
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "announcementAudit": {
+    "pageAdvertisementsExists": false,
+    "pageAdvertisementsVisible": false,
+    "announcementsRendered": false,
+    "announcementSectionInHeader": false,
+    "headerBarChildren": [
+      {
+        "tag": "div",
+        "className": "container site-header__bar-inner",
+        "visible": true
+      }
+    ],
+    "passed": true,
+    "note": "Demo store has 0 active announcements; PageAdvertisements should render nothing visible."
+  },
+  "logoAuditDesktop": {
+    "logoLinkPresent": false,
+    "logoImgPresent": false,
+    "storeNamePresent": true,
+    "logoWidth": null,
+    "logoHeight": null,
+    "logoMaxWidth": null,
+    "logoObjectFit": null,
+    "logoSrc": null,
+    "logoAlt": null,
+    "logoFallbackText": null
+  },
+  "logoAuditMobile": {
+    "logoLinkPresent": false,
+    "logoImgPresent": false,
+    "storeNamePresent": true,
+    "logoWidth": null,
+    "logoHeight": null,
+    "logoMaxWidth": null,
+    "logoObjectFit": null,
+    "logoSrc": null,
+    "logoAlt": null,
+    "logoFallbackText": null
+  },
+  "desktopHeaderAudit": {
+    "barPresent": true,
+    "barPosition": "relative",
+    "topnavPresent": true,
+    "mainMenuPresent": false,
+    "hamburgerPresent": true,
+    "hamburgerAriaExpanded": "false",
+    "headerLayout": "unknown",
+    "bodyClasses": [
+      "topnav-is-dark",
+      "is-sticky-product-bar"
+    ],
+    "desktopNavItemCount": 0,
+    "desktopNavItems": [],
+    "megaMenuToggleCount": 0,
+    "megaMenuToggles": []
+  },
+  "mobileKeyboard390": {
+    "hamburgerFound": true,
+    "drawerOpen": true,
+    "ariaExpandedOpen": "true",
+    "inlineStartEdge": true,
+    "drawerLeft": 39,
+    "drawerWidth": 351,
+    "pageWidth": 390,
+    "isRTL": true,
+    "drawerClosed": true,
+    "ariaExpandedClosed": "false",
+    "passed": true
+  },
+  "mobileKeyboard320": {
+    "hamburgerFound": true,
+    "drawerOpen": true,
+    "ariaExpandedOpen": "true",
+    "inlineStartEdge": true,
+    "drawerLeft": 32,
+    "drawerWidth": 288,
+    "pageWidth": 320,
+    "isRTL": true,
+    "drawerClosed": true,
+    "ariaExpandedClosed": "false",
+    "passed": true
+  },
+  "reducedMotion": {
+    "headerTransition": "none",
+    "cardTransitions": [],
+    "bodyClasses": [],
+    "note": "transitions should be none or instant with prefers-reduced-motion: reduce"
+  },
+  "stickyMechanism": {
+    "position": "fixed",
+    "top": "0px",
+    "zIndex": "40",
+    "passed": true
+  },
+  "consoleErrors": [
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+  ],
+  "mobileKeyboard390En": {
+    "passed": false,
+    "reason": "No hamburger button found",
+    "hamburgerSelector": null
+  },
+  "summary": {
+    "extendedViewportsPassed": false,
+    "extendedViewportDetails": [
+      {
+        "locale": "ar",
+        "viewport": "320px",
+        "passed": false,
+        "overflow": 10
+      },
+      {
+        "locale": "ar",
+        "viewport": "1024px",
+        "passed": false,
+        "overflow": 10
+      },
+      {
+        "locale": "ar",
+        "viewport": "1920px",
+        "passed": false,
+        "overflow": 10
+      },
+      {
+        "locale": "en",
+        "viewport": "320px",
+        "passed": false,
+        "overflow": 10
+      },
+      {
+        "locale": "en",
+        "viewport": "1024px",
+        "passed": false,
+        "overflow": 10
+      },
+      {
+        "locale": "en",
+        "viewport": "1920px",
+        "passed": false,
+        "overflow": 10
+      }
+    ],
+    "announcementZeroAdPassed": true,
+    "stickyMechanismPassed": true,
+    "mobileKeyboard390Passed": true,
+    "mobileKeyboard390EnPassed": false,
+    "mobileKeyboard320Passed": true,
+    "overallPassed": false
+  }
+}

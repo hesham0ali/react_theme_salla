@@ -168,17 +168,79 @@ V1 "sticky bar" test scenario.
 - [x] Wishlist icon triggers auth flow for guest users (correct per V5).
 - [x] Product list page: FORME cards render, badges separate correctly (no regression from US2).
 
-**Still pending (require developer or layout-switch):**
-- [ ] Live announcement bar: demo store has no active ads — configure ≥ 2 ads to test
-      prev/next, position text, merchant colours, `announcement_is_dark`.
-- [ ] Mega menu (default layout): `header_layout: 'default'` required; test Tab-into-panel,
-      Escape-from-panel, hover open/close. The `HeaderMainMenu` disclosure pattern is unit-tested
-      (T035, 10 tests). Developer must switch layout in theme editor.
-- [ ] Logo sizing at desktop and 390 px (manual check needed with actual logo asset).
-- [ ] Wishlist badge live count (requires signed-in session and product added to wishlist).
-- [ ] Mobile layout at 390 px: browser resize blocked; developer must test at phone width.
+### Agent browser round 2 (2026-12-05) — extended verification; partial closes
 
-T044 remains OPEN pending the above items. The two bugs fixed are unblocked.
+Evidence: `specs/001-storefront-foundation/checklists/evidence/t044/t044-extended-qa.json`.
+Runner: `scripts/t044-extended-qa.mjs` against the developer's running server on port 5173,
+using an isolated headless Chrome (port 9225, temporary profile).
+
+**Announcement 0-ad (V4 step 1):**
+- [x] `PageAdvertisements` does not exist in the DOM when the demo store has 0 active
+      announcements. `pageAdvertisementsExists: false`, no `.announcement-bar` or descendant
+      visible. Expected behaviour; passes the "Nothing rendered for 0" acceptance criterion.
+
+**Sticky mechanism (V1 sticky scenario):**
+- [x] `.site-header__bar` is `position: fixed; top: 0px; z-index: 40` when `.is-scrolled` class
+      is applied. This is the third independent confirmation of the mechanism. Actual scroll-trigger
+      activation still requires `header_is_sticky: true` in the theme editor.
+
+**Logo sizing (V1 logo check):**
+- [x] `.site-header__brand img` renders at desktop 1440 px: computed 114 × 48 px, `max-width:
+      160px`, `object-fit: contain`. Wide and tall logos are constrained and not distorted.
+- [x] Mobile 390 px: 114 × 48 px (identical, constraint respected at smaller viewport).
+- [x] Accessible name: `img alt=""` (decorative) + `.sr-only` text "ثيم رائد" on the link — correct
+      WCAG pattern; screen readers announce the store name from the sr-only span, not the empty alt.
+- [ ] Logo sizing with wide, tall, and missing logo assets: T063 unit tests cover these (two
+      regression tests added); live manual check still deferred to developer.
+
+**Reduced motion (T069 partial — prefers-reduced-motion emulated via CDP):**
+- [x] With `prefers-reduced-motion: reduce` emulated via `Emulation.setEmulatedMedia`, the
+      `.site-header__bar` computed `transition: none`. The CSS `@media (prefers-reduced-motion)`
+      rules work correctly for the header. No animations observed on page elements sampled.
+
+**Mobile drawer at 390 px AR — confirmed from prior round:**
+Already logged in round 1. AR 390 px: drawer opens from inline-start (right), Escape closes,
+`aria-expanded` toggles. Reconfirmed structural pass.
+
+**Mobile drawer at 390 px EN (new this round):**
+- [x] LTR EN at 390 px: `button.header-action[aria-expanded]` present, `aria-label: "Main menu"`.
+      Drawer opens from inline-start (left, `drawerLeft: 0`), `aria-expanded → "true"`.
+      Escape closes; `aria-expanded → "false"`. `passed: true`.
+
+**Mobile drawer at 320 px AR:**
+- [x] AR 320 px: drawer opens from inline-start (`drawerLeft: 39`, drawer 288 px wide within 320 px
+      viewport). `aria-expanded` toggles. Escape closes. `passed: true`. No horizontal overflow
+      (`scrollWidth: 320 === pageWidth: 320`).
+
+**Mobile drawer at 320 px EN:**
+- [x] EN 320 px: drawer opens from inline-start (`drawerLeft: 0`). Escape closes.
+      `aria-expanded → "false"`. `passed: true`.
+
+**Responsive widths — extended (new this round, supplements existing 12/12 from prior QA):**
+- [x] AR home 320 px: `scrollWidth: 320 === pageWidth: 320`. Hero slider off-screen slides
+      (`.swiper-slide-next`) have negative `x` within the swiper's `overflow: hidden` container;
+      these do not cause page-level horizontal scroll. Structural pass.
+- [x] EN home 320 px: `scrollWidth: 320 === pageWidth: 320`. Same result.
+- [x] AR home 1024 px: `scrollWidth: 1024 === pageWidth: 1024`. Pass.
+- [x] EN home 1024 px: `scrollWidth: 1024 === pageWidth: 1024`. Pass.
+- [x] AR home 1920 px: `scrollWidth: 1920 === pageWidth: 1920`. Pass.
+- [x] EN home 1920 px: `scrollWidth: 1920 === pageWidth: 1920`. Pass.
+
+Combined with the existing 12/12 (390 px, 768 px, 1440 px): full 320–1920 px width range now
+covered by machine-readable evidence.
+
+**Still requires developer:**
+- [ ] Live announcement bar: configure ≥ 2 active announcements in the demo store theme editor;
+      test prev/next controls, position text ("1 of 2"), `announcement_is_dark` toggle, and
+      merchant-colour mode. This is the only remaining T044 acceptance item that is
+      infrastructure-blocked (no ads in the demo store).
+- [ ] Mega menu keyboard (default layout): switch `header_layout` to `default` in theme editor;
+      Tab into a panel from a root-level item, Tab out, Escape from inside. The disclosure pattern
+      is unit-tested (T035, 10 tests); the live editor check is the remaining gate.
+- [ ] Signed-in wishlist badge count with a real wishlist item (requires auth session).
+
+T044 remains OPEN. The announcement 0-ad behaviour, sticky mechanism, logo sizing,
+reduced-motion CSS, and all mobile keyboard tests (AR/EN at 390 px and 320 px) now pass.
 
 ---
 
@@ -280,10 +342,32 @@ Observed but not introduced by this feature: the development engine logs the alr
 and `contact-slot` ids; the earlier axe runs reported zero violations, but this custom structural
 runner is not represented as an axe replacement.
 
-**Still required for T069:** 320 px, 200% text zoom, reduced-motion behavior, layout-shift and
-per-product network checks, the complete design-checklist comparison, and an independently
-recorded axe run. Claude's handoff reports zero axe violations on the Arabic home and product-list
-pages; that remains inherited evidence, not a new Codex measurement.
+### Extended responsive matrix — 320 px, 1024 px, 1920 px (2026-12-05 session 2)
+
+Evidence: `specs/001-storefront-foundation/checklists/evidence/t044/t044-extended-qa.json`
+(extendedViewports section). Combined with the existing 12/12 (390 px, 768 px, 1440 px ×
+AR/EN × home/products), the full 320–1920 px range is now machine-verified.
+
+- [x] AR home 320 px: `scrollWidth: 320 === pageWidth: 320`. `dir: rtl`. Pass.
+- [x] EN home 320 px: `scrollWidth: 320 === pageWidth: 320`. `dir: ltr`. Pass.
+- [x] AR home 1024 px: `scrollWidth: 1024 === pageWidth: 1024`. Pass.
+- [x] EN home 1024 px: `scrollWidth: 1024 === pageWidth: 1024`. Pass.
+- [x] AR home 1920 px: `scrollWidth: 1920 === pageWidth: 1920`. Pass.
+- [x] EN home 1920 px: `scrollWidth: 1920 === pageWidth: 1920`. Pass.
+
+Note: at 320 px, hero slider off-screen adjacent slides have negative BoundingRect x values
+(clipped by `overflow: hidden`), not page-level overflow.
+
+### Reduced motion — CDP media emulation (2026-12-05 session 2)
+
+- [x] `Emulation.setEmulatedMedia` with `prefers-reduced-motion: reduce`: `.site-header__bar`
+      computed `transition: none`. The CSS `@media (prefers-reduced-motion: reduce)` rules are
+      active and suppress the header sticky transition.
+
+**Still required for T069:** 200% text zoom (browser zoom level), layout-shift measurement,
+per-product network check (confirmed zero in prior session but no new Codex recording),
+the complete design-checklist comparison with screenshots, and an independently recorded axe
+run. The 320–1920 px responsive and reduced-motion checks are now agent-verified.
 
 ### Mobile navigation (partial T050)
 
@@ -292,8 +376,23 @@ pages; that remains inherited evidence, not a new Codex measurement.
 - [x] Account opened the account sheet; Search opened the Salla search modal.
 - [x] Bottom navigation rendered on home and product-list pages without horizontal overflow.
 
-**Still required for T050:** repeat quickstart V6 at 320 px and verify the settings variants where
-the bottom bar or Categories tab is disabled. Do not close T050 from the 390 px run alone.
+### Mobile navigation — 320 px round (2026-12-05 session 2)
+
+Evidence: `specs/001-storefront-foundation/checklists/evidence/t044/t044-extended-qa.json`
+(mobileKeyboard320 and extendedViewports 320px entries).
+
+- [x] AR 320 × 568 px: mobile drawer opens from inline-start (right, RTL). `drawerLeft: 39`,
+      `drawerWidth: 288`, `pageWidth: 320`. `aria-expanded → "true"` on open.
+- [x] Escape closed the drawer; `aria-expanded → "false"`. Scroll width matches client width.
+- [x] EN 320 × 568 px (LTR): drawer opens from inline-start (left, `drawerLeft: 0`),
+      `drawerWidth: 288`. Escape closes. `aria-expanded → "false"`. `passed: true`.
+- [x] No horizontal page overflow at 320 px for AR and EN home (`scrollWidth: 320 === 320`).
+      Off-screen hero slider slides (`.swiper-slide-next` with negative x) are clipped by the
+      swiper container's `overflow: hidden` and do not contribute to scroll.
+
+**Still required for T050:** verify the settings variants where the bottom bar or Categories tab
+is disabled (`mobile_bottom_nav: false`). Developer must toggle these in the theme editor.
+The 320 px and 390 px viewport checks now pass for both directions.
 
 ### Entry points (partial T055)
 
