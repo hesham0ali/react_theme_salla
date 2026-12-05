@@ -50,6 +50,12 @@ body.footer-is-dark .store-footer__inner {
   color: var(--forme-muted);
 }
 
+/* Secondary caption labels (Tax Number, Trusted by) — uses the muted token at
+   full opacity so contrast is guaranteed by the palette's ensure() invariant. */
+.store-footer__label {
+  color: var(--forme-muted);
+}
+
 /* Giant decorative store-name watermark (reference `.foot__mark`).
    18.6cqw in the reference (container query width). We use 18.6vw as the
    closest viewport-relative approximation; it fills the footer width on a

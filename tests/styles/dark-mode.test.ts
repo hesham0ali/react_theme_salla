@@ -30,6 +30,14 @@ function declarations(root: Root, selector: string): Record<string, string> {
 }
 
 describe('footer_is_dark (body.footer-is-dark)', () => {
+  it('keeps certificate caption labels on the contrast-corrected muted token', async () => {
+    const root = await compile('footer.scss');
+    const label = declarations(root, '.store-footer__label');
+
+    expect(label.color).toBe('var(--forme-muted)');
+    expect(label.opacity).toBeUndefined();
+  });
+
   // The footer's own background/text colors for this setting moved into the
   // Footer component itself (@salla.sa/twilight-theme-engine/layout) along
   // with the rest of its structure -- see that package's own

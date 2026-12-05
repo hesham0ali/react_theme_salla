@@ -1,0 +1,1399 @@
+{
+  "generatedAt": "2026-12-05T15:57:00.223Z",
+  "baseUrl": "http://localhost:5173/dev-vgckq3fssfhjewwi",
+  "chromeTarget": "2EA368B2FAF38E7BF1433FDEA63E213F",
+  "pages": [
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": -1440,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": -1440,
+            "right": 0
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": -1440,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": -1360,
+            "right": -80
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": -982.5,
+            "right": -457.5
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": -1482.5,
+            "right": -957.5
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": -1282.5,
+            "right": -757.5
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 3942,
+            "right": 5202
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 3942,
+            "right": 5202
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 2676.89990234375,
+            "right": 3899.10009765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 2676.89990234375,
+            "right": 3899.10009765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 1392.89990234375,
+            "right": 2615.10009765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1392.89990234375,
+            "right": 2615.10009765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -1175.10009765625,
+            "right": 47.0999755859375
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1175.10009765625,
+            "right": 47.0999755859375
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -2459.10009765625,
+            "right": -1236.9000244140625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -2459.10009765625,
+            "right": -1236.9000244140625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -3762,
+            "right": -2502
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -3762,
+            "right": -2502
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -5027.10009765625,
+            "right": -3804.89990234375
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar/products?source=latest",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -16.0625,
+            "right": 1440
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 768,
+        "scrollWidth": 768,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": -768,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": -768,
+            "right": 0
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": -768,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": -768,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": -602.15625,
+            "right": -165.828125
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": -1102.15625,
+            "right": -665.828125
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": -902.15625,
+            "right": -465.828125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 2256,
+            "right": 2976
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 2256,
+            "right": 2976
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 1522.800048828125,
+            "right": 2221.2001953125
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1522.800048828125,
+            "right": 2221.2001953125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 778.7999877929688,
+            "right": 1477.199951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 778.7999877929688,
+            "right": 1477.199951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -709.2000122070312,
+            "right": -10.79998779296875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -709.2000122070312,
+            "right": -10.79998779296875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -1453.199951171875,
+            "right": -754.7999267578125
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1453.199951171875,
+            "right": -754.7999267578125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -2208,
+            "right": -1488
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -2208,
+            "right": -1488
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -2941.199951171875,
+            "right": -2242.7998046875
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar/products?source=latest",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 768,
+        "scrollWidth": 768,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -8.5625,
+            "right": 768
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 390,
+        "scrollWidth": 390,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": true,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": -390,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": -390,
+            "right": 0
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": -390,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": -390,
+            "right": 0
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": -318.328125,
+            "right": -71.671875
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": -818.328125,
+            "right": -571.671875
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": -618.328125,
+            "right": -371.671875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 1080,
+            "right": 1422
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1080,
+            "right": 1422
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 733.1300048828125,
+            "right": 1064.8699951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 733.1300048828125,
+            "right": 1064.8699951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 381.1300048828125,
+            "right": 712.8699951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 381.1300048828125,
+            "right": 712.8699951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -322.8699951171875,
+            "right": 8.870025634765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -322.8699951171875,
+            "right": 8.870025634765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -674.8699951171875,
+            "right": -343.1299743652344
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -674.8699951171875,
+            "right": -343.1299743652344
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -1032,
+            "right": -690
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1032,
+            "right": -690
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -1378.8699951171875,
+            "right": -1047.1300048828125
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "ar",
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/ar/products?source=latest",
+        "direction": "rtl",
+        "expectedDirection": "rtl",
+        "pageWidth": 390,
+        "scrollWidth": 390,
+        "bodyClasses": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": false,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": true,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -4.34375,
+            "right": 390
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": 1440,
+            "right": 2880
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": 1440,
+            "right": 2880
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": 1440,
+            "right": 2880
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": 1520,
+            "right": 2800
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": 1897.5,
+            "right": 2422.5
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": 2397.5,
+            "right": 2922.5
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": 2197.5,
+            "right": 2722.5
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -3762,
+            "right": -2502
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -3762,
+            "right": -2502
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -2459.10009765625,
+            "right": -1236.9000244140625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -2459.10009765625,
+            "right": -1236.9000244140625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -1175.10009765625,
+            "right": 47.0999755859375
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1175.10009765625,
+            "right": 47.0999755859375
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 1392.89990234375,
+            "right": 2615.10009765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1392.89990234375,
+            "right": 2615.10009765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 2676.89990234375,
+            "right": 3899.10009765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 2676.89990234375,
+            "right": 3899.10009765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 3942,
+            "right": 5202
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 3942,
+            "right": 5202
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 5244.89990234375,
+            "right": 6467.10009765625
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en/products?source=latest",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -16.0625,
+            "right": 1440
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 768,
+        "scrollWidth": 768,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": 768,
+            "right": 1536
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": 768,
+            "right": 1536
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": 768,
+            "right": 1536
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": 768,
+            "right": 1536
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": 933.828125,
+            "right": 1370.15625
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": 1433.828125,
+            "right": 1870.15625
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": 1233.828125,
+            "right": 1670.15625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -2208,
+            "right": -1488
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -2208,
+            "right": -1488
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -1453.199951171875,
+            "right": -754.7999267578125
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1453.199951171875,
+            "right": -754.7999267578125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -709.2000122070312,
+            "right": -10.79998779296875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -709.2000122070312,
+            "right": -10.79998779296875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 778.7999877929688,
+            "right": 1477.199951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 778.7999877929688,
+            "right": 1477.199951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 1522.800048828125,
+            "right": 2221.2001953125
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1522.800048828125,
+            "right": 2221.2001953125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 2256,
+            "right": 2976
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 2256,
+            "right": 2976
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 3010.800048828125,
+            "right": 3709.2001953125
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en/products?source=latest",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 768,
+        "scrollWidth": 768,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": false,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -8.5625,
+            "right": 768
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "page": "home",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 390,
+        "scrollWidth": 390,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "headerPresent": true,
+        "headerBarVisible": true,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": true,
+        "interactiveWithoutName": [
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide"
+          }
+        ],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "swiper-slide w-full bg-dark relative swiper-slide-next",
+            "left": 390,
+            "right": 780
+          },
+          {
+            "tag": "div",
+            "className": "overlay-bg bg-cover bg-center absolute inset-0",
+            "left": 390,
+            "right": 780
+          },
+          {
+            "tag": "img",
+            "className": "absolute inset-0 w-full h-full object-cover object-center",
+            "left": 390,
+            "right": 780
+          },
+          {
+            "tag": "div",
+            "className": "flex-center container py-16 sm:py-0 home-slider__content relative h-full",
+            "left": 390,
+            "right": 780
+          },
+          {
+            "tag": "div",
+            "className": "w-4/6 text-center md:w-7/12 lg:w-5/12 text-white",
+            "left": 461.671875,
+            "right": 708.328125
+          },
+          {
+            "tag": "h2",
+            "className": "lg:text-title-size font-bold leading-tight mb-4 last:mb-0",
+            "left": 961.671875,
+            "right": 1208.328125
+          },
+          {
+            "tag": "p",
+            "className": "line-clamp-2 description",
+            "left": 761.671875,
+            "right": 1008.328125
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": -1032,
+            "right": -690
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -1032,
+            "right": -690
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -674.8699951171875,
+            "right": -343.1299743652344
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -674.8699951171875,
+            "right": -343.1299743652344
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": -322.8699951171875,
+            "right": 8.870025634765625
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": -322.8699951171875,
+            "right": 8.870025634765625
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 381.1300048828125,
+            "right": 712.8699951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 381.1300048828125,
+            "right": 712.8699951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 733.1300048828125,
+            "right": 1064.8699951171875
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 733.1300048828125,
+            "right": 1064.8699951171875
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide is-current",
+            "left": 1080,
+            "right": 1422
+          },
+          {
+            "tag": "img",
+            "className": "object-cover",
+            "left": 1080,
+            "right": 1422
+          },
+          {
+            "tag": "a",
+            "className": "s-photos-slider__slide",
+            "left": 1437.1300048828125,
+            "right": 1768.8699951171875
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "name": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "page": "products",
+      "audit": {
+        "url": "http://localhost:5173/dev-vgckq3fssfhjewwi/en/products?source=latest",
+        "direction": "ltr",
+        "expectedDirection": "ltr",
+        "pageWidth": 390,
+        "scrollWidth": 390,
+        "bodyClasses": "salla-227379448 color-mode-dark ltr font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar product-index-latest",
+        "headerPresent": true,
+        "headerBarVisible": false,
+        "footerVisible": true,
+        "footerMode": "dark",
+        "footerLabel": {
+          "color": "rgb(180, 179, 176)",
+          "opacity": "1"
+        },
+        "mobileBottomBarVisible": true,
+        "interactiveWithoutName": [],
+        "imagesWithoutAlt": [],
+        "duplicateIds": [
+          "contact-slot",
+          "salla-modal"
+        ],
+        "overflow": [
+          {
+            "tag": "div",
+            "className": "store-footer__mark",
+            "left": -4.34375,
+            "right": 390
+          }
+        ],
+        "passed": true
+      },
+      "evidence": null
+    }
+  ],
+  "sticky": {
+    "before": {
+      "className": "site-header__bar",
+      "position": "relative"
+    },
+    "after": {
+      "className": "site-header__bar",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "40",
+      "scrollY": 700,
+      "stickyConfigured": null
+    },
+    "forced": {
+      "position": "fixed",
+      "top": "0px",
+      "zIndex": "40"
+    },
+    "settingIntegrationPassed": false,
+    "mechanismPassed": true,
+    "passed": true,
+    "limitation": "header_is_sticky is disabled in the active preview settings; the fixed/top/z-index CSS mechanism passed with the state class applied"
+  },
+  "mobileInteractions": {
+    "drawerOpen": true,
+    "drawerDirection": "rtl",
+    "drawerClosed": true,
+    "accountOpen": true,
+    "searchOpen": true,
+    "categoryExpandedAfterClose": "false",
+    "passed": true
+  },
+  "footerClearance": {
+    "footerPaddingBottom": "76px",
+    "footerVisible": true,
+    "bottomRowVisible": true,
+    "bottomRowBottom": 691.734375,
+    "navTop": 780,
+    "clearance": 88.265625,
+    "scrollY": 4192,
+    "maxScrollY": 4192,
+    "passed": true
+  },
+  "consoleErrors": [
+    "The result of getServerSnapshot should be cached to avoid an infinite loop",
+    "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+  ],
+  "summary": {
+    "pageAuditsPassed": 12,
+    "pageAuditsTotal": 12,
+    "stickyPassed": true,
+    "mobileInteractionsPassed": true,
+    "footerClearancePassed": true
+  }
+}

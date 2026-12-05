@@ -34,17 +34,22 @@ warnings there are pre-existing and are not introduced by this feature.
 
 ## T068 comparison
 
-Run 2026-12-05 by the agent at commit `52d1231`, after all FORME implementation
-(T001–T067; T068 = this record).
+Initially run 2026-12-05 at commit `52d1231`, then repeated after the interrupted
+Storefront Foundation QA recovery and footer contrast fix.
 
 | Command | Exit | Result |
 |---|---|---|
-| `pnpm build` | not run | Needs `pnpm dev` to generate `app/routeTree.gen.ts` first; ask the developer. |
-| `pnpm typecheck` | not run | Requires `app/routeTree.gen.ts`; ask the developer. |
-| `pnpm test` | 0 | **74 test files, 851 tests passed** (13.1 s). +6 files, +216 tests vs baseline. |
+| `pnpm build` | 0 | Client and SSR production bundles built successfully. The build reports 14 documented `twilight:best-practices` warnings and no build error. |
+| `pnpm typecheck` | 0 | `tsc --noEmit`, no errors. |
+| `pnpm test` | 0 | **74 test files, 852 tests passed** (13.68 s). +6 files, +217 tests vs baseline. |
 | `pnpm check:manifest` | 0 | 0 errors / 0 warnings. |
 
-Net test growth: 6 new test files, 216 new tests. All 851 pass with no regressions.
+Net test growth: 6 new test files, 217 new tests. All 852 pass with no regressions. The final
+test added during recovery compiles the footer SCSS and protects the full-opacity
+`--forme-muted` caption treatment.
 
-`pnpm build` and `pnpm typecheck` require the developer to run `pnpm dev` once to generate
-`app/routeTree.gen.ts`. Record their results here when available.
+The 14 build warnings are the starter's 11 previously recorded warnings plus three
+`no-manual-dom` warnings in `ThemeLayout.tsx:169,170,172`. They are not caused by the footer fix,
+but the three ThemeLayout warnings remain Foundation technical debt for a future supported-engine
+cleanup. The unrelated missing-source sourcemap messages come from installed Salla component
+packages and do not fail the suite.

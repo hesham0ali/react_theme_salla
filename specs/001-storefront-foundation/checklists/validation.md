@@ -13,7 +13,7 @@ analytics `track` call. On `/ar` home, the 12 `.s-product-card-entry` elements w
 `.forme-card` were lazy-block loading skeletons (`.s-skeleton-products-slider`), not product
 cards.
 
-### Developer's browser round 1 (2026-12-03) — T034 stays OPEN
+### Developer's browser round 1 (2026-12-03)
 
 **Passed (observed by the developer):**
 - Quick-add from a card succeeded in AR and EN; the header cart count updated without a reload.
@@ -38,7 +38,7 @@ overlapped at the image corner, AR and EN.
   side by side at the inline-start corner and clear of the heart. **Not yet verified on the live
   store** — see below.
 
-### Isolated headless live round 2 (2026-12-03) — T034 stays OPEN
+### Isolated headless live round 2 (2026-12-03)
 
 The agent used the existing local Chrome/CDP harness against the developer's running server on
 port 5173, with a fresh temporary Chrome profile and no browser package installation. All live
@@ -79,16 +79,16 @@ component with React state so retry remains available, avoids duplicating API re
 and covers silent transport failures with an 8 s fallback. The AR/EN locale keys, focused card
 styles, and three regression cases are included; `ProductCard.test.tsx` passes 30/30.
 
-**Still pending — do not mark passed:**
+### Retained-session round 3 (2026-12-05) — T034 passed
 
-- [ ] In a retained/manual cart session, add product 2106933489 twice and confirm its single cart
-      line shows quantity 2. The isolated validation profile did not share the developer's cart,
-      so this is intentionally left for manual confirmation and does not invalidate the other
-      checks.
+- [x] In the developer's retained Chrome session, the header cart badge showed **4** and the cart
+      contained three lines. Product **2106933489** appeared once with its quantity field set to
+      **2**, confirming repeated quick-adds merged into one cart line. The other two lines were
+      product 73203761 (quantity 1) and the configured-options product 1303461379 (quantity 1).
+      This was a read-only inspection; no additional item was added.
 
-The engine's already tracked development `getServerSnapshot` warning appeared in the console;
-no new theme console error was attributed to these checks. T034 remains open only for the
-quantity-2 cart-line evidence.
+The engine's already tracked development `getServerSnapshot` warning appeared in isolated QA;
+no new theme console error was attributed to these checks. All T034 acceptance items now pass.
 
 ---
 
@@ -248,3 +248,86 @@ sheet footer copy is preserved as an additional access point.
 - [ ] inSheet variant in the mobile account sheet: verify content renders correctly.
 
 T060 remains OPEN but mobile footer content is now always visible (page-level).
+
+---
+
+## Codex recovery QA (2026-12-05)
+
+Evidence root: `specs/001-storefront-foundation/checklists/evidence/t069/`.
+Machine-readable results: `storefront-foundation-qa.json`.
+Runner: `scripts/storefront-foundation-qa.mjs` against the developer's already-running local
+storefront, using an isolated clean Chrome profile (no retained authentication or cart state).
+
+### Responsive and direction matrix (partial T069)
+
+- [x] AR RTL and EN LTR home pages at 1440 × 1000, 768 × 1024 and 390 × 844.
+- [x] AR RTL and EN LTR latest-product pages at the same three viewports.
+- [x] All 12 documents had `scrollWidth === clientWidth`; no page-level horizontal overflow.
+- [x] Header and footer were present on every page; all document images had an `alt` attribute.
+- [x] Ephemeral representative captures were visually inspected. Phone product grids use two
+      columns and the phone hero/navigation remain within the viewport. The captures were not
+      retained because the preview imagery is not yet licensed for repository documentation.
+- [x] Footer caption labels compute at opacity 1 using `--forme-muted`; the regression is guarded
+      by `tests/styles/dark-mode.test.ts`.
+- [x] The active preview has `header_is_sticky: false`, so automatic sticky activation was not
+      claimed. Applying the real `is-scrolled` state class produced `position: fixed`, `top: 0px`
+      and `z-index: 40`, confirming the browser CSS mechanism.
+- [x] At 390 px the page footer remained visible. At the final scroll position its copyright row
+      ended 88.27 px above the bottom-nav top, with the intended 76 px footer padding.
+
+Observed but not introduced by this feature: the development engine logs the already-classified
+`getServerSnapshot` warning once per navigation. Engine web components also reuse `salla-modal`
+and `contact-slot` ids; the earlier axe runs reported zero violations, but this custom structural
+runner is not represented as an axe replacement.
+
+**Still required for T069:** 320 px, 200% text zoom, reduced-motion behavior, layout-shift and
+per-product network checks, the complete design-checklist comparison, and an independently
+recorded axe run. Claude's handoff reports zero axe violations on the Arabic home and product-list
+pages; that remains inherited evidence, not a new Codex measurement.
+
+### Mobile navigation (partial T050)
+
+- [x] At 390 px, Categories opened the shared drawer from the RTL inline-start edge.
+- [x] Escape closed the drawer and `aria-expanded` returned to `false`.
+- [x] Account opened the account sheet; Search opened the Salla search modal.
+- [x] Bottom navigation rendered on home and product-list pages without horizontal overflow.
+
+**Still required for T050:** repeat quickstart V6 at 320 px and verify the settings variants where
+the bottom bar or Categories tab is disabled. Do not close T050 from the 390 px run alone.
+
+### Entry points (partial T055)
+
+- [x] Guest search, account/auth and cart entry points render and open their expected surfaces.
+- [x] The retained session's live cart badge and cart page agree at total quantity 4.
+- [x] Wishlist guest behavior previously opened the auth flow; header entry remains an engine
+      `Link` and unit coverage verifies the live-count/reserved-width states.
+
+**Still required for T055:** a signed-in session with a real wishlist item, plus live language,
+currency and scope switchers for a store configured with each feature.
+
+### Footer (partial T060)
+
+- [x] Dark desktop footer, columns, contacts, links, payments, copyright, tax and SBC rows remain
+      present in AR/EN evidence.
+- [x] Mobile page footer and account-sheet opening pass at 390 px; the bottom bar does not cover
+      the copyright row.
+- [x] The local footer contrast fix uses the contrast-corrected muted token at full opacity.
+
+Claude's handoff reports a passing light-footer browser check. Codex did not independently change
+the active preview setting, so **T060 stays open** for `footer_is_dark: false`,
+`mobile_bottom_nav: false`, and direct inspection of all `inSheet` footer widgets.
+
+### Merchant settings (partial T064)
+
+The active preview rendered the olive preset and both scheme classes. Automated tests cover all
+six presets, custom low-contrast correction and both accent sources. **T064 stays open** because
+the complete live editor matrix (every preset, custom values, both accent sources, light/dark
+footer/topnav, logo shapes) has not been exercised and recorded in the editor.
+
+### Asset review (T070 passed for feature assets)
+
+The repository asset added by this feature is only `app/assets/forme-placeholder.svg`, original
+geometric artwork with no people; its commercial-use status is recorded in `ASSETS.md`. Current
+preview-store imagery is not licensed by this result and must not be reused for Marketplace
+screenshots. The current hero preview includes a background female figure and must be replaced
+before partner-supplied preview or marketing use.

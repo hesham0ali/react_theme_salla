@@ -71,7 +71,7 @@ function FooterTax({ dark }: { dark: boolean }) {
         </>
       )}
       <div>
-        <p className="mb-1 text-sm opacity-70">
+        <p className="mb-1 text-sm store-footer__label">
           {t('common.elements.tax_number', 'Tax Number')}
         </p>
         <b className="text-sm">{number}</b>
@@ -113,7 +113,7 @@ function FooterSbc({ dark }: { dark: boolean }) {
         className="h-10 w-14 rounded-sm"
       />
       <div>
-        <p className="text-xs opacity-70">
+        <p className="text-xs store-footer__label">
           {t('blocks.footer.sbc_trusted_by', 'Trusted by')}
         </p>
         <b className="text-sm">{t('blocks.footer.sbc_platform', 'Business Platform')}</b>
