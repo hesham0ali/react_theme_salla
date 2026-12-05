@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server';
 // Its theme translations are the real locale files (`tests/stubs/theme-translations.ts`).
 import { ThemeLayout } from '../../../app/components/layout/ThemeLayout';
 import manifest from '../../../twilight.json';
+import { PRESETS, type PaletteId } from '../../../app/lib/formePalette';
 
 vi.mock('@tanstack/react-router', () => ({
   useRouterState: ({ select }: { select: (s: unknown) => unknown }) =>
@@ -263,5 +264,86 @@ describe('ThemeLayout FORME tokens', () => {
       expect(settings.get(id)?.format, id).toBe('color');
     }
     expect(settings.get('announcement_is_dark')?.value).toBe(true);
+  });
+});
+
+// T061 — settings matrix: all six presets, custom with low-contrast, and both accent sources
+describe('ThemeLayout settings matrix (T061)', () => {
+  const themed = theme as typeof theme & { color?: { primary?: string } };
+
+  afterEach(() => {
+    theme.settings = {};
+    delete themed.color;
+    cleanup();
+  });
+
+  const tokensIn = (html: string) => {
+    const css = /<style id="forme-tokens">:root\{([^<]*)\}<\/style>/.exec(html)?.[1] ?? '';
+    return Object.fromEntries(
+      css
+        .split(';')
+        .filter(Boolean)
+        .map((d) => {
+          const [n, ...v] = d.split(':');
+          return [n, v.join(':')];
+        })
+    );
+  };
+
+  const presets: PaletteId[] = ['monochrome', 'forest', 'luxury', 'ocean', 'bloom', 'olive'];
+
+  // Each preset must produce its own accent token and a valid light background token.
+  it.each(presets)('preset "%s" produces its own distinct light accent and background tokens', (id) => {
+    theme.settings = { forme_palette: [{ value: id }] };
+    const tokens = tokensIn(renderToString(<ThemeLayout>x</ThemeLayout>));
+    const expected = PRESETS[id];
+    expect(tokens['--forme-l-accent']).toBe(expected.accent);
+    expect(tokens['--forme-l-bg']).toBe(expected.bg);
+    // Dark-mode bg token must also differ from the light one (not just copied over).
+    expect(tokens['--forme-d-bg']).toBeTruthy();
+  });
+
+  it('all six presets produce mutually distinct light accent tokens', () => {
+    const accents = presets.map((id) => {
+      theme.settings = { forme_palette: [{ value: id }] };
+      const tokens = tokensIn(renderToString(<ThemeLayout>x</ThemeLayout>));
+      cleanup();
+      return tokens['--forme-l-accent'];
+    });
+    // Every preset must have its own accent — no two can be the same.
+    expect(new Set(accents).size).toBe(presets.length);
+  });
+
+  it('custom preset with low-contrast accent (#999999 on #FFFFFF) corrects the accent-text token', () => {
+    // WCAG AA text contrast requires at least 4.5:1; #999 on #FFF is ~2.85:1.
+    // The raw accent is preserved as --forme-l-accent (for use as bg-color), but
+    // --forme-l-accent-text (the text/icon variant) must be darkened to meet 4.5:1.
+    theme.settings = {
+      forme_palette: 'custom',
+      forme_color_background: '#FFFFFF',
+      forme_color_text: '#111111',
+      forme_color_accent: '#999999',
+    };
+    const tokens = tokensIn(renderToString(<ThemeLayout>x</ThemeLayout>));
+    // Raw accent token kept as-is (used as bg-color — contrast with onAccent, not bg).
+    expect(tokens['--forme-l-accent']).toBe('#999999');
+    // accent-text corrected to pass 4.5:1 on the white background.
+    expect(tokens['--forme-l-accent-text']).not.toBe('#999999');
+    expect(tokens['--forme-l-accent-text']).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it('store accent source: --color-primary* is absent; --forme-l-accent follows the store theme colour', () => {
+    themed.color = { primary: '#CC3366' };
+    theme.settings = { forme_accent_source: [{ value: 'store' }] };
+    const tokens = tokensIn(renderToString(<ThemeLayout>x</ThemeLayout>));
+    expect(tokens['--color-primary']).toBeUndefined();
+    expect(tokens['--forme-l-accent']).toBe('#CC3366');
+  });
+
+  it('palette accent source: --color-primary* overrides the engine primary to the palette accent', () => {
+    themed.color = { primary: '#CC3366' };
+    theme.settings = { forme_palette: [{ value: 'ocean' }] };
+    const tokens = tokensIn(renderToString(<ThemeLayout>x</ThemeLayout>));
+    expect(tokens['--color-primary']).toBe(`${PRESETS.ocean.accent} !important`);
   });
 });

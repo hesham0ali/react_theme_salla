@@ -130,6 +130,22 @@ describe('Header', () => {
     expect(brand.querySelector('.sr-only')?.textContent).toBe('Acme');
   });
 
+  // T063 — logo sizing and store-name fallback
+  it('brand link has an accessible name even when no logo is configured', () => {
+    state.store = { url: '/', name: 'Acme', logo: undefined };
+    const { container } = render(<Header />);
+    const brand = container.querySelector('.site-header__brand')!;
+    // The link's accessible text must come from the sr-only store name, not the image.
+    expect(brand.querySelector('.sr-only')?.textContent).toBe('Acme');
+  });
+
+  it("falls back to 'Store' when both logo and store name are absent", () => {
+    state.store = { url: '/', name: undefined, logo: undefined };
+    const { container } = render(<Header />);
+    const srOnly = container.querySelector('.site-header__brand .sr-only');
+    expect(srOnly?.textContent).toBe('Store');
+  });
+
   it('drops the menu button when the menu would open empty', () => {
     nav.hasContent = false;
     const { container, queryByLabelText } = render(<Header />);

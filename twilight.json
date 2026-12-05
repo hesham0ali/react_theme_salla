@@ -549,36 +549,43 @@
       "options": [
         {
           "label": "أحادي اللون",
+          "description": "أبيض وأسود — أناقة كلاسيكية بلا لون",
           "value": "monochrome",
           "key": "forme-palette-monochrome"
         },
         {
           "label": "غابة",
+          "description": "أخضر داكن وأبيض — طبيعي وهادئ",
           "value": "forest",
           "key": "forme-palette-forest"
         },
         {
           "label": "فخامة",
+          "description": "بني دافئ وكريمي — راقٍ وأنيق",
           "value": "luxury",
           "key": "forme-palette-luxury"
         },
         {
           "label": "محيط",
+          "description": "أزرق بحري وأبيض — منعش وحيوي",
           "value": "ocean",
           "key": "forme-palette-ocean"
         },
         {
           "label": "زهري",
+          "description": "وردي عميق وكريمي — أنثوي ودافئ",
           "value": "bloom",
           "key": "forme-palette-bloom"
         },
         {
           "label": "زيتوني (الافتراضي)",
+          "description": "زيتوني طبيعي وبيج — متوازن ومميز",
           "value": "olive",
           "key": "forme-palette-olive"
         },
         {
           "label": "مخصص",
+          "description": "اختر ألوانك من الحقول أدناه؛ يعدّل FORME التباين تلقائيًا",
           "value": "custom",
           "key": "forme-palette-custom"
         }

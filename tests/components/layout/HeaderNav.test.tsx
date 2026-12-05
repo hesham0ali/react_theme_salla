@@ -11,6 +11,11 @@ import {
 } from '../../../app/components/icons';
 
 const query: { data: unknown[] } = { data: [] };
+const i18nMock = { isRTL: false };
+const storeMock = {
+  store: { name: 'Store', url: '/', logo: '/logo.png', settings: {} as Record<string, unknown> },
+  currency: { code: 'SAR', name: 'Saudi Riyal' },
+};
 
 vi.mock('@tanstack/react-query', () => ({
   useQuery: () => query,
@@ -25,15 +30,16 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({
     t: (_k: string, fb?: string) => fb ?? _k,
     languageName: 'English',
-    isRTL: false,
+    isRTL: i18nMock.isRTL,
   }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
-  useTwilight: () => ({
-    store: { name: 'Store', url: '/', logo: '/logo.png', settings: {} },
-    currency: { code: 'SAR' },
-  }),
+  useTwilight: () => storeMock,
+}));
+
+vi.mock('../../../app/lib/storeSwitchers', () => ({
+  openStoreSwitcher: vi.fn(),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/api/menu', () => ({
@@ -71,6 +77,9 @@ const items = [
 beforeEach(() => {
   query.data = [];
   document.body.className = '';
+  i18nMock.isRTL = false;
+  storeMock.store = { name: 'Store', url: '/', logo: '/logo.png', settings: {} };
+  storeMock.currency = { code: 'SAR', name: 'Saudi Riyal' };
 });
 
 afterEach(() => {
@@ -268,5 +277,90 @@ describe('HeaderNav', () => {
     expect(link('Living room').hasAttribute('target')).toBe(false);
     // "Browse all Home" opens the parent's own page, so it takes the parent's target.
     expect(getByText(/Browse all/).closest('a')!.target).toBe('_blank');
+  });
+});
+
+// T045 — inline-start panel edge, keyboard navigation, footer access
+describe('HeaderNav — panel role, keyboard and footer (T045)', () => {
+  it('renders a dialog with aria-modal="true" so screen readers treat it as a modal panel', () => {
+    query.data = items;
+    const { container } = render(<HeaderNav open onClose={() => {}} />);
+    const root = container.querySelector('[role="dialog"]');
+    expect(root).toBeTruthy();
+    expect(root?.getAttribute('aria-modal')).toBe('true');
+    expect(root?.getAttribute('aria-label')).toBeTruthy();
+  });
+
+  it('RTL: drawer mounts with the same accessible structure as LTR', () => {
+    i18nMock.isRTL = true;
+    query.data = items;
+    const { container } = render(<HeaderNav open onClose={() => {}} />);
+    // Visual direction is CSS-only; the semantic structure is direction-agnostic.
+    expect(container.querySelector('[role="dialog"][aria-modal="true"]')).toBeTruthy();
+    expect(container.querySelector('.site-nav-drawer')).toBeTruthy();
+  });
+
+  it('Escape at the root column calls onClose', () => {
+    query.data = items;
+    const onClose = vi.fn();
+    render(<HeaderNav open onClose={onClose} />);
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('Escape when drilled in steps back one column; second Escape closes', () => {
+    query.data = items;
+    const onClose = vi.fn();
+    const { container, getByText } = render(<HeaderNav open onClose={onClose} />);
+
+    // Drill into "Home" to open a second column.
+    fireEvent.click(getByText('Home'));
+    expect(container.querySelectorAll('.site-nav-drawer__panel').length).toBe(2);
+
+    // First Escape: steps back to root (no onClose call yet).
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(onClose).not.toHaveBeenCalled();
+    expect(container.querySelectorAll('.site-nav-drawer__panel').length).toBe(1);
+
+    // Second Escape: at root now, so drawer closes.
+    act(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('clicking a nav link calls onClose (route change closes the drawer)', () => {
+    query.data = items;
+    const onClose = vi.fn();
+    const { getByText } = render(<HeaderNav open onClose={onClose} />);
+    fireEvent.click(getByText('Offers'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows language and currency switchers when the store is multilingual and multi-currency', () => {
+    storeMock.store = {
+      name: 'Store',
+      url: '/',
+      logo: '/logo.png',
+      settings: { is_multilingual: true, currencies_enabled: true },
+    };
+    query.data = items;
+    const { container } = render(<HeaderNav open onClose={() => {}} />);
+    const footer = container.querySelector('.site-nav-drawer__foot');
+    expect(footer).toBeTruthy();
+    // Both switcher buttons must be present.
+    const locs = container.querySelectorAll('.site-nav-drawer__loc');
+    expect(locs.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('hides the footer bar entirely for a single-language single-currency store', () => {
+    // Default storeMock has settings: {} — no multilingual, no currencies, no scope.
+    query.data = items;
+    const { container } = render(<HeaderNav open onClose={() => {}} />);
+    expect(container.querySelector('.site-nav-drawer__foot')).toBeNull();
   });
 });
