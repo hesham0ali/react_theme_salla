@@ -1,4 +1,5 @@
 export { Brands } from './Brands';
+export { HeroBlock } from './HeroBlock';
 export { CustomTestimonials } from './CustomTestimonials';
 export { EnhancedSlider } from './EnhancedSlider';
 export { FeaturedProducts, featuredProductsConfig } from './FeaturedProducts';

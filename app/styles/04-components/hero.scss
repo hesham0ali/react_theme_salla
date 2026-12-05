@@ -1,0 +1,647 @@
+/* =========================================================================
+   FORME Hero — full-viewport crossfade carousel.
+   Reference: hesham0ali/shopify-salla-theme `public/assets/css/forme-theme.css` `.hero*`.
+   Component: app/components/home/HeroBlock.tsx.
+   Critical: imported in both critical.scss and app.scss (above the fold).
+   ========================================================================= */
+
+/* The `.forme-hero-block` class on the section element activates the
+   transparent header via the `:has()` rule at the bottom of this file. */
+
+.forme-hero {
+  position: relative;
+  /* Separate-header mode (default): no overlap, header sits above the hero normally. */
+  margin-top: 0;
+  /* Height: fills the viewport width at 56.25% aspect (16:9) on desktop, capped. */
+  height: clamp(640px, min(56.25vw, calc(100vh - 40px)), 880px);
+  background: #1d1c1a;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+/* Integrated-header mode: `forme-hero-block` class is present when
+   `hero_header_overlap` is true, AND it must be in the first home block
+   (`[data-home-block="0"]`) to actually overlap the header.
+   If the hero is reordered, disabled, or not the first block, no overlap occurs.
+   Multiple heroes: only position-0 matters; `[data-home-block="0"]` can hold only one block. */
+[data-home-block="0"] .forme-hero-block.forme-hero {
+  margin-top: -76px;
+}
+
+/* -------------------------------------------------------------------------
+   Slide
+   ------------------------------------------------------------------------- */
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* Crossfade — disabled by `.forme-hero--no-crossfade`, `.forme-hero--no-animate`, or reduced-motion.
+     Duration from `--hero-transition-dur` (default 1.1s, set by HeroBlock). */
+  @media (prefers-reduced-motion: no-preference) {
+    .forme-hero:not(.forme-hero--no-crossfade):not(.forme-hero--no-animate) & {
+      transition:
+        opacity var(--hero-transition-dur, 1.1s) var(--forme-ease, cubic-bezier(.2,.7,.1,1)),
+        visibility var(--hero-transition-dur, 1.1s);
+    }
+  }
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Background images — Ken Burns scale zoom
+   ------------------------------------------------------------------------- */
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Ken Burns starts zoomed; active slide animates back to 1. Disabled by
+     `.forme-hero--no-ken-burns` or reduced-motion. */
+  transform: scale(1.07);
+
+  .forme-hero--no-ken-burns & {
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .forme-hero:not(.forme-hero--no-ken-burns) & {
+      transition: transform 7.5s cubic-bezier(.15,.5,.3,1);
+    }
+  }
+
+  .hero__slide.is-active & {
+    transform: scale(1);
+  }
+}
+
+/* Merchant overlay tint (`.hero__overlay`) — color and opacity via per-slide
+   CSS custom properties `--hero-overlay-color` and `--hero-overlay-opacity`. */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--hero-overlay-color, transparent);
+  opacity: var(--hero-overlay-opacity, 0);
+  pointer-events: none;
+}
+
+/* Mobile crop — desktop image hidden, mobile image shown at ≤ 640px. */
+.hero__img--desktop {
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+.hero__img--m {
+  display: none;
+
+  @media (max-width: 640px) {
+    display: block;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Gradient scrims — keep copy legible against photography
+   ------------------------------------------------------------------------- */
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Copy on inline-start: heavy gradient from the start edge + bottom vignette. */
+.hero__shade--start {
+  background:
+    linear-gradient(90deg, rgba(15,14,12,.55) 0%, rgba(15,14,12,.18) 45%, rgba(15,14,12,0) 70%),
+    linear-gradient(0deg, rgba(15,14,12,.35), rgba(15,14,12,0) 45%);
+
+  /* RTL: start is on the right, so the gradient runs the other direction. */
+  [dir='rtl'] & {
+    background:
+      linear-gradient(270deg, rgba(15,14,12,.55) 0%, rgba(15,14,12,.18) 45%, rgba(15,14,12,0) 70%),
+      linear-gradient(0deg, rgba(15,14,12,.35), rgba(15,14,12,0) 45%);
+  }
+}
+
+/* Copy on inline-end: mirrored from inline-end. */
+.hero__shade--end {
+  background:
+    linear-gradient(270deg, rgba(15,14,12,.55) 0%, rgba(15,14,12,.18) 45%, rgba(15,14,12,0) 70%),
+    linear-gradient(0deg, rgba(15,14,12,.35), rgba(15,14,12,0) 45%);
+
+  [dir='rtl'] & {
+    background:
+      linear-gradient(90deg, rgba(15,14,12,.55) 0%, rgba(15,14,12,.18) 45%, rgba(15,14,12,0) 70%),
+      linear-gradient(0deg, rgba(15,14,12,.35), rgba(15,14,12,0) 45%);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Copy — positioned at the bottom inline-start of the slide
+   ------------------------------------------------------------------------- */
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 132px;
+}
+
+/* Inline-end variant: copy sits at the bottom inline-end. */
+.hero__slide--end .hero__content {
+  justify-content: flex-end;
+}
+
+.hero__wrap {
+  width: 100%;
+  max-width: var(--forme-max-width, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--forme-gutter, 48px);
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 660px;
+}
+
+/* Staggered entry animation for copy children on the active slide.
+   Disabled by `.forme-hero--no-text-anim` or reduced-motion. */
+.forme-hero:not(.forme-hero--no-text-anim) .hero__copy > * {
+  opacity: 0;
+  transform: translateY(18px);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.8s var(--forme-ease, cubic-bezier(.2,.7,.1,1)),
+      transform 0.9s var(--forme-ease, cubic-bezier(.2,.7,.1,1));
+  }
+}
+
+.forme-hero:not(.forme-hero--no-text-anim) .hero__slide.is-active .hero__copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+.forme-hero:not(.forme-hero--no-text-anim) .hero__slide.is-active .hero__copy > *:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.forme-hero:not(.forme-hero--no-text-anim) .hero__slide.is-active .hero__copy > *:nth-child(3) {
+  transition-delay: 0.22s;
+}
+
+.forme-hero:not(.forme-hero--no-text-anim) .hero__slide.is-active .hero__copy > *:nth-child(4) {
+  transition-delay: 0.32s;
+}
+
+/* Master animation off — kills all motion in a single rule (overrides individual modifiers
+   and always takes priority over reduced-motion rules above). */
+.forme-hero--no-animate {
+  .hero__slide,
+  .hero__img,
+  .hero__copy > * {
+    transition: none !important;
+  }
+  .hero__img {
+    transform: scale(1) !important;
+  }
+  .hero__copy > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Progress bar fill animation is also suppressed by the master off. */
+@keyframes hero-bar-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.forme-hero--no-animate .hero__bar.is-active i,
+.forme-hero--no-animate .hero__bar i {
+  animation: none !important;
+}
+
+.hero__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Merchant override via per-slide `--hero-eyebrow-color`. */
+  color: var(--hero-eyebrow-color, rgba(255, 255, 255, 0.88));
+}
+
+.hero__title {
+  font-family: var(--font-main, inherit);
+  font-weight: 700;
+  font-size: clamp(48px, 5.6vw, 84px);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  white-space: pre-line;
+  text-wrap: balance;
+  /* Merchant color override via per-slide CSS custom property. */
+  color: var(--hero-heading-color, #FFFFFF);
+}
+
+.hero__sub {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--hero-sub-color, rgba(255, 255, 255, 0.9));
+  max-width: 40ch;
+}
+
+.hero__ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* -------------------------------------------------------------------------
+   Hero buttons — over photography (always light/ghost, never palette-driven)
+   ------------------------------------------------------------------------- */
+
+.btn--hero-light,
+.btn--hero-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: var(--forme-radius, 2px);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.25s var(--forme-ease),
+      color 0.25s var(--forme-ease),
+      border-color 0.25s var(--forme-ease);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+  }
+}
+
+/* Light: fills with the page background colour so it always reads against dark photography.
+   Merchant may override via per-slide `--hero-cta-bg` / `--hero-cta-color` custom properties. */
+.btn--hero-light {
+  background: var(--hero-cta-bg, var(--forme-bg, #F7F6F2));
+  color: var(--hero-cta-color, var(--forme-text, #171717));
+  border: 1px solid transparent;
+
+  &:hover {
+    background: var(--forme-accent, #565A42);
+    color: var(--forme-on-accent, #FFFFFF);
+  }
+}
+
+/* Ghost: transparent with a white border — readable over any dark scrim.
+   Merchant may override bg/text/border via per-slide `--hero-cta2-*` custom properties. */
+.btn--hero-ghost {
+  background: var(--hero-cta2-bg, transparent);
+  color: var(--hero-cta2-color, #FFFFFF);
+  border: 1px solid var(--hero-cta2-border, rgba(255, 255, 255, 0.7));
+
+  &:hover {
+    background: var(--forme-bg, #F7F6F2);
+    color: var(--forme-text, #171717);
+    border-color: var(--forme-bg, #F7F6F2);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Controls — progress bars + counter + prev/next
+   ------------------------------------------------------------------------- */
+
+.hero__ui {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 40px;
+  z-index: 2;
+}
+
+.hero__ui-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.hero__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  min-width: 64px;
+  /* Control color via `--hero-control-color` (global merchant setting). */
+  color: var(--hero-control-color, #FFFFFF);
+
+  span {
+    color: color-mix(in srgb, var(--hero-control-color, #FFFFFF) 62%, transparent);
+  }
+}
+
+/* Progress bars */
+.hero__bars {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  max-width: 360px;
+}
+
+.hero__bar {
+  flex: 1;
+  height: 44px; /* generous hit area */
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+
+  i {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: color-mix(in srgb, var(--hero-control-color, #FFFFFF) 32%, transparent);
+    position: relative;
+    overflow: hidden;
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--hero-control-color, #FFFFFF);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    [dir='rtl'] &::after {
+      transform-origin: right;
+    }
+  }
+
+  &.is-done i::after {
+    transform: scaleX(1);
+  }
+
+  &.is-active i::after {
+    /* Animation restarted by React key change (`gen` counter). */
+    @media (prefers-reduced-motion: no-preference) {
+      animation: heroProg var(--hero-dur, 7s) linear forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Paused: freeze the fill mid-animation. */
+  .forme-hero.is-paused &.is-active i::after {
+    animation-play-state: paused;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes heroProg {
+  to { transform: scaleX(1); }
+}
+
+/* Prev / Next */
+.hero__nav {
+  display: flex;
+  gap: 10px;
+  margin-inline-start: auto;
+}
+
+.hero__circbtn {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--hero-control-color, #FFFFFF) 50%, transparent);
+  border-radius: 50%;
+  color: var(--hero-control-color, #FFFFFF);
+  background: transparent;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  &:hover {
+    background: var(--forme-bg, #F7F6F2);
+    color: var(--forme-text, #171717);
+    border-color: var(--forme-bg, #F7F6F2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+  }
+}
+
+.hero__nav-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* RTL: flip nav arrow directions. */
+[dir='rtl'] .hero__circbtn .hero__nav-icon {
+  transform: scaleX(-1);
+}
+
+/* =========================================================================
+   Phone ≤ 640px
+   ========================================================================= */
+
+@media (max-width: 640px) {
+  .forme-hero {
+    /* Phone: separate mode has no negative margin (phone header = 64px). */
+    margin-top: 0;
+    height: clamp(580px, calc(100svh - 38px), 760px);
+  }
+
+  /* Integrated mode on phones — only when hero is the first home block. */
+  [data-home-block="0"] .forme-hero-block.forme-hero {
+    margin-top: -64px;
+  }
+
+  .hero__content {
+    padding-bottom: 112px;
+    align-items: flex-end;
+  }
+
+  /* End-aligned slides left-align on phones (less room). */
+  .hero__slide--end .hero__content {
+    justify-content: flex-start;
+  }
+
+  .hero__title {
+    font-size: 44px;
+    white-space: normal;
+  }
+
+  .hero__sub {
+    font-size: 16px;
+  }
+
+  .hero__ui {
+    bottom: 28px;
+  }
+
+  .hero__ui-inner {
+    gap: 16px;
+  }
+
+  /* Bars fill the remaining row (no max-width). */
+  .hero__bars {
+    max-width: none;
+  }
+
+  /* Nav arrows hidden on phones — bars + swipe are enough. */
+  .hero__nav {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   Tablet ≤ 1024px
+   ========================================================================= */
+
+@media (max-width: 1024px) {
+  .hero__copy {
+    max-width: 580px;
+    gap: 16px;
+  }
+
+  .hero__content {
+    padding-bottom: 100px;
+  }
+
+  .hero__title {
+    font-size: 50px;
+    white-space: normal;
+  }
+
+  .hero__sub {
+    font-size: 16px;
+  }
+}
+
+/* =========================================================================
+   Reduced motion
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__img {
+    transform: scale(1) !important;
+  }
+
+  .hero__slide {
+    /* Instant switch instead of crossfade. */
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &:not(.is-active) {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .hero__copy > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================================
+   Header transparency — integrated mode only.
+   The `.forme-hero-block` class is added to the hero section when the
+   merchant enables `hero_header_overlap` (default true). Without that class
+   the transparent header does not activate, so the header sits above the hero
+   with its normal background (separate mode).
+   `:has()` is baseline-supported (Chrome 105, Firefox 121, Safari 15.4).
+   ========================================================================= */
+
+/* Only activate transparent header when the overlap-enabled hero occupies the first
+   home block position ([data-home-block="0"]). Handles: hero reordered to position 1+
+   (no overlap), hero disabled (renders null, no class), announcement bar (lives in
+   the header, not in home blocks), multiple heroes (only index 0 wins). */
+body:has([data-home-block="0"] .forme-hero-block) .site-header--home .site-header__bar:not(.is-scrolled) {
+  background-color: transparent;
+  color: #FFFFFF;
+  border-color: transparent;
+
+  /* Gradient scrim extending 60px below the bar. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -60px 0;
+    background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,0));
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Action icons, burger, search: white on the dark scrim. */
+  .header-action {
+    color: #FFFFFF;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+  }
+
+  /* Cart badge stays readable. */
+  .s-cart-summary-count {
+    background-color: var(--forme-accent, #565A42);
+  }
+
+  /* Nav links: white, underline still animates. */
+  .s-menu-root-level > a {
+    color: #FFFFFF;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.75);
+    }
+  }
+
+  /* Toggle button (submenu disclosure): white. */
+  .s-menu-toggle {
+    color: #FFFFFF;
+  }
+}
