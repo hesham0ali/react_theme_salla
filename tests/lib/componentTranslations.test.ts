@@ -21,10 +21,8 @@ describe('fillComponentTranslations', () => {
   it("adds the order options total from the locale files when the store's pack lacks it", () => {
     const lang = fakeLang({});
     fillComponentTranslations(lang, theme);
-    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', {
-      ar: 'الإجمالي',
-      en: 'Total',
-    });
+    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', { ar: 'الإجمالي' });
+    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', { en: 'Total' });
   });
 
   it("leaves a key the store already translates alone, so the store's text wins", () => {
@@ -51,5 +49,41 @@ describe('fillComponentTranslations', () => {
       expect((ar as Record<string, string>)[key]?.trim()).toBeTruthy();
       expect((en as Record<string, string>)[key]?.trim()).toBeTruthy();
     }
+  });
+
+  // twilight 3.0.0-beta.1's add() writes into messages[`${locale}.trans`] without creating it,
+  // so it threw for a locale with no loaded pack — inside the SDK's start-up (gate G1, R2).
+  it('keeps going when the SDK throws for a locale whose pack is not loaded', () => {
+    const loaded: Record<string, Record<string, string>> = { ar: {} };
+    const lang = {
+      get: (key: string) => key,
+      add: vi.fn((key: string, messages: Record<string, string>) => {
+        for (const [locale, value] of Object.entries(messages)) {
+          const bucket = loaded[locale];
+          if (!bucket) throw new TypeError("Cannot read properties of undefined (reading 'blocks')");
+          bucket[key] = value;
+        }
+      }),
+    };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    expect(() => fillComponentTranslations(lang, theme)).not.toThrow();
+    expect(loaded.ar['blocks.order_options.total']).toBe('الإجمالي');
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('does not throw when reading the pack itself fails', () => {
+    const lang = {
+      get: () => {
+        throw new TypeError('pack not ready');
+      },
+      add: vi.fn(),
+    };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    expect(() => fillComponentTranslations(lang, theme)).not.toThrow();
+    expect(lang.add).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });

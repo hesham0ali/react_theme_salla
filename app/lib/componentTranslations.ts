@@ -31,16 +31,33 @@ export interface ComponentLang {
  * Add each of {@link COMPONENT_TRANSLATION_KEYS} the loaded pack lacks (`get`
  * returns the key itself for a missing one), in every locale the theme
  * translates it into.
+ *
+ * The SDK runs this synchronously while it finishes loading translations, inside its
+ * own start-up, so it must never throw there: an exception aborted start-up and the SDK
+ * never became ready (gate G1, research R2). Some SDK builds (twilight 3.0.0-beta.1)
+ * throw from `add` for a locale whose pack is not loaded, so each locale is added on
+ * its own and a failure is logged and skipped instead of breaking the SDK.
  */
 export function fillComponentTranslations(lang: ComponentLang, theme: ThemeTranslations): void {
   for (const key of COMPONENT_TRANSLATION_KEYS) {
-    if (lang.get(key) !== key) continue;
+    let missing: boolean;
+    try {
+      missing = lang.get(key) === key;
+    } catch (error) {
+      console.warn(`[theme] could not read translation "${key}" from salla.lang`, error);
+      continue;
+    }
+    if (!missing) continue;
 
-    const messages: Record<string, string> = {};
     for (const [bucket, strings] of Object.entries(theme)) {
       const value = strings?.[key];
-      if (value) messages[bucket.replace(/\.trans$/, '')] = value;
+      if (!value) continue;
+      const locale = bucket.replace(/\.trans$/, '');
+      try {
+        lang.add(key, { [locale]: value });
+      } catch (error) {
+        console.warn(`[theme] could not add translation "${key}" for "${locale}"`, error);
+      }
     }
-    if (Object.keys(messages).length) lang.add(key, messages);
   }
 }

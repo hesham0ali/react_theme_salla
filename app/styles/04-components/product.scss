@@ -136,24 +136,11 @@
 }
 
 /*
-  Product-card enhancements
-  - wishlist button is moved into the footer row (by app/components/product/ProductCard.tsx)
-  - add-to-cart is solid + pill-rounded
-  - content order becomes: subtitle, title, price
+  Product-card footer (the FORME card, app/components/product/ProductCard.tsx, renders its own
+  markup with the engine's classes): the add control fills the row; on horizontal and
+  full-image cards the wishlist sits beside it. Content order: subtitle, title, price.
 */
 .s-product-card {
-  /* `ProductCard.tsx` relocates the wishlist button into the footer, but only
-     from a mount effect — every vertical card briefly shows the engine's
-     default image-corner button first (a visible flash on every page with
-     product cards, since every current usage goes through that wrapper).
-     `.s-product-card-vertical` is the engine's own class, present in the
-     first paint, so hiding the image-overlay copy here (rather than from
-     the wrapper's effect) removes the flash instead of just timing it
-     differently. */
-  .s-product-card-vertical .s-product-card-image > .s-product-card-wishlist-btn {
-    display: none;
-  }
-
   .s-product-card-content-footer {
     @apply flex items-center gap-1.5;
 
@@ -180,7 +167,9 @@
       button,
       .s-button-btn,
       .s-button-element {
-        @apply w-9 h-9 min-w-0 m-0 p-0 flex-none inline-flex items-center justify-center rounded-full border border-gray-200 bg-white;
+        @apply w-9 h-9 min-w-0 m-0 p-0 flex-none inline-flex items-center justify-center rounded-full border;
+        border-color: var(--forme-border-strong, #d1d5db);
+        background-color: var(--forme-bg, #ffffff);
       }
 
       svg {
@@ -192,20 +181,28 @@
        child — the add-to-cart's own `.s-button-wrap` is nested, so `>` keeps
        this off it) */
     > .s-button-wrap .s-button-icon {
-      @apply w-9 h-9 min-w-0 m-0 p-0 inline-flex items-center justify-center rounded-full border border-gray-200 bg-white;
+      @apply w-9 h-9 min-w-0 m-0 p-0 inline-flex items-center justify-center rounded-full border;
+      border-color: var(--forme-border-strong, #d1d5db);
+      background-color: var(--forme-bg, #ffffff);
 
       svg {
         @apply w-4 h-4;
       }
     }
 
-    /* solid, pill-rounded add-to-cart, matched to the wishlist button height
-       (the engine renders it as fill="outline") */
+    /* FORME add-to-cart (design checklist §8): solid accent, 2px radius, 44px tall. The card
+       sets fill="solid" on the host; colours follow the FORME accent tokens. */
     .s-button-btn {
-      @apply h-9 bg-primary text-primary-reverse border-primary rounded-full;
+      @apply h-11 opacity-100;
+      background-color: var(--forme-accent, var(--color-primary));
+      border-color: var(--forme-accent, var(--color-primary));
+      color: var(--forme-on-accent, var(--color-primary-reverse));
+      border-radius: var(--forme-radius, 2px);
 
       &:hover {
-        @apply bg-primary-d text-primary-reverse border-primary-d opacity-100;
+        background-color: var(--forme-accent-hover, var(--color-primary-dark));
+        border-color: var(--forme-accent-hover, var(--color-primary-dark));
+        color: var(--forme-on-accent, var(--color-primary-reverse));
       }
 
       svg {

@@ -278,3 +278,46 @@ describe('AddToCartForm note and file tabs', () => {
     expect(new FormData(form).get('notes')).toBe('Gift wrap');
   });
 });
+
+// Gate G1 prerequisite (research R2): the options must mount even when the SDK script
+// arrives after the form, which used to leave them unmounted for good.
+describe('AddToCartForm options and the SDK load order', () => {
+  const withOption = () =>
+    makeProduct({
+      options: [
+        {
+          id: 1594877173,
+          name: 'Colour',
+          type: 'color',
+          required: true,
+          details: [],
+        },
+      ],
+    } as Partial<Product>);
+
+  it('mounts the options once the SDK is created after the form', async () => {
+    const { container } = render(<AddToCartForm product={withOption()} />);
+    expect(container.querySelector('salla-product-options')).toBeNull();
+
+    const set = vi.fn();
+    (window as unknown as { salla: unknown }).salla = {
+      init: () => {},
+      config: { set },
+      onReady: () => Promise.resolve(),
+    };
+    window.dispatchEvent(new Event('salla::created'));
+
+    await waitFor(() => expect(container.querySelector('salla-product-options')).not.toBeNull());
+    expect(set).toHaveBeenCalledWith('page.id', 266863684);
+  });
+
+  it('mounts the options at once when the SDK is already ready', async () => {
+    (window as unknown as { salla: unknown }).salla = {
+      init: () => {},
+      config: { set: vi.fn() },
+      onReady: () => Promise.resolve(),
+    };
+    const { container } = render(<AddToCartForm product={withOption()} />);
+    await waitFor(() => expect(container.querySelector('salla-product-options')).not.toBeNull());
+  });
+});

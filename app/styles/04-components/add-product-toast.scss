@@ -1,5 +1,8 @@
 .s-add-product-toast {
-  @apply fixed z-[9999] flex flex-col gap-4 bg-white shadow-default overflow-hidden w-screen p-5;
+  @apply fixed z-[9999] flex flex-col gap-4 shadow-default overflow-hidden w-screen p-5;
+  // FORME tokens (T030): colours follow the palette; layout unchanged.
+  background-color: var(--forme-bg, #ffffff);
+  color: var(--forme-text, #1f2937);
   top: 0;
   left: 0;
   right: 0;
@@ -38,11 +41,13 @@
   }
 
   &__progress {
-    @apply h-2 w-full bg-gray-100;
+    @apply h-2 w-full;
+    background-color: var(--forme-alt, #f3f4f6);
   }
 
   &__progress-bar {
-    @apply h-full bg-green-500;
+    @apply h-full;
+    background-color: var(--forme-accent, #22c55e);
     transition: width 50ms linear;
   }
 
@@ -55,27 +60,31 @@
   }
 
   &__icon {
-    @apply h-5 w-5 flex-shrink-0 text-green-500;
+    @apply h-5 w-5 flex-shrink-0;
+    color: var(--forme-accent-text, #22c55e);
   }
 
   &__title {
-    @apply text-sm font-bold text-gray-800;
+    @apply text-sm font-bold;
+    color: var(--forme-text, #1f2937);
   }
 
   &__close {
     @apply flex-shrink-0 w-6 h-6 flex items-center justify-center cursor-pointer border-0 bg-transparent p-0;
 
     i {
-      @apply text-lg text-gray-400 transition-colors;
+      @apply text-lg transition-colors;
+      color: var(--forme-muted, #9ca3af);
     }
 
     &:hover i {
-      @apply text-gray-600;
+      color: var(--forme-text, #4b5563);
     }
   }
 
   &__divider {
-    @apply h-px bg-gray-200;
+    @apply h-px;
+    background-color: var(--forme-border, #e5e7eb);
   }
 
   &__body {
@@ -83,7 +92,10 @@
   }
 
   &__image {
-    @apply flex-shrink-0 w-20 h-20 rounded object-contain overflow-hidden bg-gray-50 border border-gray-100;
+    @apply flex-shrink-0 w-20 h-20 object-contain overflow-hidden border;
+    border-radius: var(--forme-radius, 0.25rem);
+    background-color: var(--forme-alt, #f9fafb);
+    border-color: var(--forme-border, #f3f4f6);
 
     img {
       @apply w-full h-full object-contain;
@@ -99,10 +111,11 @@
   }
 
   &__name {
-    @apply text-sm font-semibold text-gray-800 leading-snug no-underline block transition-colors;
+    @apply text-sm font-semibold leading-snug no-underline block transition-colors;
+    color: var(--forme-text, #1f2937);
 
     &:hover {
-      @apply text-primary;
+      color: var(--forme-accent-text, var(--color-primary));
     }
   }
 
@@ -110,7 +123,8 @@
     @apply flex flex-col gap-0.5 mt-1;
 
     span {
-      @apply text-xs text-gray-500 leading-relaxed;
+      @apply text-xs leading-relaxed;
+      color: var(--forme-muted, #6b7280);
 
       @media (min-width: 768px) {
         @apply text-sm;
@@ -119,7 +133,8 @@
   }
 
   &__show-more {
-    @apply text-xs text-primary font-medium underline mt-0.5;
+    @apply text-xs font-medium underline mt-0.5;
+    color: var(--forme-accent-text, var(--color-primary));
 
     &:hover {
       @apply no-underline;
@@ -131,7 +146,8 @@
   }
 
   &__price {
-    @apply flex-shrink-0 flex flex-col items-end gap-1 text-sm font-bold text-gray-800;
+    @apply flex-shrink-0 flex flex-col items-end gap-1 text-sm font-bold;
+    color: var(--forme-text, #1f2937);
 
     @media (min-width: 768px) {
       @apply text-base;
@@ -139,11 +155,12 @@
   }
 
   &__price-sale {
-    @apply text-red-800;
+    color: var(--forme-sale, #991b1b);
   }
 
   &__price-original {
-    @apply text-xs text-gray-500 line-through font-normal;
+    @apply text-xs line-through font-normal;
+    color: var(--forme-muted, #6b7280);
 
     @media (min-width: 768px) {
       @apply text-sm;
@@ -166,18 +183,21 @@
     }
 
     &--primary {
-      @apply bg-primary text-white;
+      background-color: var(--forme-accent, var(--color-primary));
+      color: var(--forme-on-accent, #ffffff);
 
       &:hover {
-        background-color: color-mix(in srgb, var(--color-primary) 90%, transparent);
+        background-color: var(--forme-accent-hover, color-mix(in srgb, var(--color-primary) 90%, transparent));
       }
     }
 
     &--outline {
-      @apply border border-gray-200 text-gray-800 bg-transparent no-underline;
+      @apply border bg-transparent no-underline;
+      border-color: var(--forme-border-strong, #e5e7eb);
+      color: var(--forme-text, #1f2937);
 
       &:hover {
-        @apply bg-gray-50;
+        background-color: var(--forme-alt, #f9fafb);
       }
     }
   }

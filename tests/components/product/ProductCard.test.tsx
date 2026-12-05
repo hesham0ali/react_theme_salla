@@ -1,162 +1,323 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, waitFor, cleanup } from '@testing-library/react';
+import React from 'react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, cleanup, fireEvent, act } from '@testing-library/react';
+import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { ProductCard } from '../../../app/components/product/ProductCard';
 import { PRODUCT_IMAGE_PLACEHOLDER } from '../../../app/lib/productImage';
 
-const wishlistState = { ids: [] as number[] };
+// T020/T021 (specs/001-storefront-foundation, contracts/product-card.md): the FORME card renders
+// its own markup from list data. Fields per data-model.md "Product (list item, card view)".
 
-// Mirrors the real engine's conditional: the image-corner wishlist button only
-// renders for `!isHorizontal && !isFullImage` (theme-engine ProductCard.tsx) —
-// a `layout` change on an already-mounted card unmounts just that button while
-// its siblings (and the whole card) stay mounted.
+const wishlistState = { ids: [] as number[], toggle: vi.fn() };
+const settings: { notify_when_available_in_card?: boolean } = {};
+const notifyError = vi.fn();
+let addOutcome: 'failed' | 'success' | 'silent' = 'failed';
+let addFailureDetail: unknown = new TypeError('Failed to fetch');
+
 vi.mock('@salla.sa/twilight-theme-engine/product', () => ({
-  ProductCard: ({
-    product,
-    layout = 'vertical',
-  }: {
-    product: { id: number; name: string; image?: { url?: string } };
-    layout?: string;
-  }) => (
-    <div
-      className="s-product-card-vertical"
-      data-testid="engine-card"
-      data-image={product.image?.url}
-    >
-      <div className="s-product-card-image">
-        {layout !== 'horizontal' && (
-          <button
-            type="button"
-            className="s-product-card-wishlist-btn"
-            aria-label="engine wishlist"
-          >
-            {product.name}
-          </button>
-        )}
-      </div>
-      <div className="s-product-card-content-footer" data-testid="footer">
-        <salla-add-product-button fill="outline" />
-      </div>
-    </div>
-  ),
+  // The engine card must never be rendered by the FORME card (it resolves back to it).
+  ProductCard: () => {
+    throw new Error('engine ProductCard rendered');
+  },
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/hooks/useWishlist', () => ({
   useWishlist: () => ({
     has: (id: number) => wishlistState.ids.includes(id),
-    toggle: vi.fn((id: number) => {
-      wishlistState.ids = wishlistState.ids.includes(id)
-        ? wishlistState.ids.filter((x) => x !== id)
-        : [...wishlistState.ids, id];
-    }),
+    toggle: wishlistState.toggle,
   }),
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
+  useMoney: () => ({ format: (amount: number) => `SAR ${amount}` }),
+  useNumber: () => ({ format: (value: number) => String(value) }),
+  useHostAttributes: () => () => {},
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ store: { settings: {} }, theme: { settings }, currency: { code: 'SAR' } }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fallback?: string) => fallback ?? _k }),
 }));
 
-const product = { id: 42, name: 'Test product' } as never;
+vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
+  Image: ({ src, alt, className }: { src?: string; alt: string; className?: string }) => (
+    <img src={src} alt={alt} className={className} />
+  ),
+  Link: ({ href, children, ...rest }: { href?: string; children?: React.ReactNode }) => (
+    <a href={href} data-spa-link="" {...rest}>
+      {children}
+    </a>
+  ),
+}));
+
+vi.mock('@salla.sa/twilight-components-react/add-product-button', () => ({
+  SallaAddProductButton: ({
+    productId,
+    productStatus,
+    productType,
+    onSuccess,
+    onFailed,
+  }: {
+    productId: unknown;
+    productStatus?: string;
+    productType?: string;
+    onSuccess?: (event: CustomEvent<unknown>) => void;
+    onFailed?: (event: CustomEvent<unknown>) => void;
+  }) => (
+    <salla-add-product-button
+      data-product-id={String(productId)}
+      data-status={productStatus}
+      data-type={productType}
+      onClick={() => {
+        if (addOutcome === 'failed') {
+          onFailed?.(new CustomEvent('failed', { detail: addFailureDetail }));
+        } else if (addOutcome === 'success') {
+          onSuccess?.(new CustomEvent('success'));
+        }
+      }}
+    />
+  ),
+}));
+
+vi.mock('../../../app/lib/nativeBooking', () => ({ registerNativeBookingHook: () => {} }));
+
+const base = {
+  id: 42,
+  name: 'Linen shirt',
+  url: 'https://store.test/ar/linen-shirt/p42',
+  image: { url: 'https://cdn.salla.sa/a.jpg' },
+  price: 249,
+  regular_price: 249,
+  sale_price: 0,
+  is_on_sale: false,
+  is_out_of_stock: false,
+  status: 'sale',
+  type: 'product',
+  currency: 'SAR',
+} as unknown as Product;
+
+const card = (overrides: Partial<Product> & Record<string, unknown> = {}, props = {}) =>
+  render(<ProductCard product={{ ...base, ...overrides } as Product} {...props} />);
 
 beforeEach(() => {
   wishlistState.ids = [];
-  cleanup();
+  wishlistState.toggle.mockReset();
+  notifyError.mockReset();
+  addOutcome = 'failed';
+  addFailureDetail = new TypeError('Failed to fetch');
+  (window as unknown as { salla: unknown }).salla = { notify: { error: notifyError } };
+  delete settings.notify_when_available_in_card;
+});
+afterEach(cleanup);
+
+describe('FORME product card — content', () => {
+  it('keeps the engine hooks other code relies on', () => {
+    const { container } = card();
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.classList.contains('s-product-card-entry')).toBe(true);
+    expect(root.classList.contains('forme-card')).toBe(true);
+    expect(root.getAttribute('data-product-id')).toBe('42');
+  });
+
+  it('links the name to the product, with a single product link in the card', () => {
+    const { getByText, container } = card();
+    const link = getByText('Linen shirt').closest('a')!;
+    expect(link.getAttribute('href')).toBe(base.url);
+    expect(link.classList.contains('forme-card__link')).toBe(true);
+    expect(container.querySelectorAll(`a[href="${base.url}"]`)).toHaveLength(1);
+    expect(container.querySelector('.s-product-card-image a')).toBeNull();
+  });
+
+  it('shows the regular price', () => {
+    const { container } = card();
+    expect(container.querySelector('.s-product-card-price')?.textContent).toBe('SAR 249');
+    expect(container.querySelector('.forme-card__sale')).toBeNull();
+  });
+
+  it('shows the sale price, the struck original price and a sale badge', () => {
+    const { container } = card({ is_on_sale: true, sale_price: 199, regular_price: 249 } as never);
+    const sale = container.querySelector('.s-product-card-sale-price')!;
+    expect(sale.querySelector('h4')?.textContent).toBe('SAR 199');
+    expect(sale.querySelector('s')?.textContent).toContain('SAR 249');
+    expect(container.querySelector('.forme-card__sale')?.textContent).toBe('Sale');
+    expect(container.querySelector('.forme-card')?.classList.contains('is-sale')).toBe(true);
+  });
+
+  it('shows a starting-from price', () => {
+    const { container } = card({ starting_price: 99 } as never);
+    expect(container.querySelector('.s-product-card-starting-price')?.textContent).toContain('SAR 99');
+  });
+
+  it.each([
+    ['pre-order label first', { preorder: { label: 'Pre-order' }, promotion_title: 'Promo', is_out_of_stock: true }, 'Pre-order'],
+    ['then the promotion title', { promotion_title: 'Promo', is_out_of_stock: true }, 'Promo'],
+    ['then sold out', { is_out_of_stock: true, status: 'out' }, 'Out of Stock'],
+  ])('badge priority: %s', (_name, overrides, text) => {
+    const { container } = card(overrides as never);
+    expect(container.querySelector('.forme-card__badge')?.textContent).toBe(text);
+  });
+
+  it('shows the remaining quantity when asked', () => {
+    const { container } = card({ quantity: 3 } as never, { withQuantity: true });
+    expect(container.querySelector('.forme-card__badge')?.textContent).toContain('3');
+  });
+
+  it('shows the rating as text', () => {
+    const { container } = card({ rating: { stars: 4.8 } } as never);
+    expect(container.querySelector('.s-product-card-rating')?.textContent).toContain('4.8');
+  });
+
+  it('uses the FORME placeholder for a product without a photo', () => {
+    const { container } = card({ image: { url: '' } } as never);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(PRODUCT_IMAGE_PLACEHOLDER);
+    expect(container.firstElementChild?.hasAttribute('data-image-placeholder')).toBe(true);
+  });
+
+  it.each(['vertical', 'horizontal', 'fullImage', 'minimal', 'special'] as const)(
+    'renders the %s layout with its engine class',
+    (layout) => {
+      const { container } = card({ quantity: 5 } as never, { layout });
+      const expected = {
+        vertical: 's-product-card-vertical',
+        horizontal: 's-product-card-horizontal',
+        fullImage: 's-product-card-full-image',
+        minimal: 's-product-card-minimal',
+        special: 's-product-card-special',
+      }[layout];
+      expect(container.querySelector('.forme-card')?.classList.contains(expected)).toBe(true);
+      expect(container.querySelector('.forme-card')?.classList.contains(`forme-card--${layout}`)).toBe(
+        true
+      );
+    }
+  );
 });
 
-describe('ProductCard', () => {
-  it('shows the placeholder, whole, for a product with no photo', () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
-    const card = getByTestId('engine-card');
-    expect(card.getAttribute('data-image')).toBe(PRODUCT_IMAGE_PLACEHOLDER);
-    expect(card.parentElement?.hasAttribute('data-image-placeholder')).toBe(true);
+describe('FORME product card — add control', () => {
+  it('quick-adds a product without options through the Salla button', () => {
+    const { container } = card();
+    const button = container.querySelector('salla-add-product-button')!;
+    expect(button.getAttribute('data-product-id')).toBe('42');
+    expect(button.getAttribute('data-status')).toBe('sale');
   });
 
-  it('leaves a product with a photo as it is', () => {
-    const photo = { id: 1, name: 'Photo', image: { url: 'https://example.com/a.jpg' } } as never;
-    const { getByTestId } = render(<ProductCard product={photo} />);
-    const card = getByTestId('engine-card');
-    expect(card.getAttribute('data-image')).toBe('https://example.com/a.jpg');
-    expect(card.parentElement?.hasAttribute('data-image-placeholder')).toBe(false);
+  it('shows a translated fallback when quick-add fails without an API response message', () => {
+    const { container, getByRole } = card();
+    fireEvent.click(container.querySelector('salla-add-product-button')!);
+    expect(notifyError).toHaveBeenCalledWith(
+      'Could not add this product to the cart. Please try again.'
+    );
+    expect(getByRole('alert').textContent).toBe(
+      'Could not add this product to the cart. Please try again.'
+    );
   });
 
-  it('portals a wishlist toggle into the engine card footer instead of moving the image one', async () => {
-    const { getByTestId, getByLabelText } = render(<ProductCard product={product} />);
-
-    await waitFor(() => {
-      expect(
-        getByTestId('footer').querySelector('[aria-label="Add or remove to wishlist"]')
-      ).toBeTruthy();
-    });
-
-    // The engine's own image-corner button is untouched — still inside the image container,
-    // not moved (i.e. this is a style hide, not the old appendChild reparenting).
-    expect(getByLabelText('engine wishlist').closest('.s-product-card-image')).toBeTruthy();
-    // Our portaled button lives in the footer, as a distinct element.
-    expect(getByTestId('footer').querySelector('button')).toBeTruthy();
+  it('does not duplicate an API response error that the SDK can display', () => {
+    addFailureDetail = { response: { data: { message: 'Product is unavailable' } } };
+    const { container, queryByRole } = card();
+    fireEvent.click(container.querySelector('salla-add-product-button')!);
+    expect(notifyError).not.toHaveBeenCalled();
+    expect(queryByRole('alert')).toBeNull();
   });
 
-  it('hides the engine image-corner button so only one wishlist control is visible', async () => {
-    const { getByTestId, getByLabelText } = render(<ProductCard product={product} />);
-
-    await waitFor(() => expect(getByLabelText('engine wishlist').style.display).toBe('none'));
-    // The footer's portaled button stays visible (no inline hide applied to it).
-    expect(getByTestId('footer').querySelector('button')?.style.display).not.toBe('none');
+  it('shows the fallback when a transport failure emits no component event', () => {
+    vi.useFakeTimers();
+    try {
+      addOutcome = 'silent';
+      const { container, getByRole } = card();
+      fireEvent.click(container.querySelector('salla-add-product-button')!);
+      expect(notifyError).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(8_000));
+      expect(notifyError).toHaveBeenCalledWith(
+        'Could not add this product to the cart. Please try again.'
+      );
+      expect(getByRole('alert').textContent).toBe(
+        'Could not add this product to the cart. Please try again.'
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it('toggles the wishlist through the portaled button without touching the engine node', async () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
-
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
-    const footerBtn = getByTestId('footer').querySelector('button')!;
-    footerBtn.click();
-
-    expect(wishlistState.ids).toContain(42);
+  it('offers notify-me for a sold-out product by default', () => {
+    const { container } = card({ is_out_of_stock: true, status: 'out' } as never);
+    expect(container.querySelector('salla-add-product-button')?.getAttribute('data-status')).toBe(
+      'out-and-notify'
+    );
+    expect(container.querySelector('.forme-card')?.classList.contains('is-sold-out')).toBe(true);
   });
 
-  it('shows a saved product as added when the list sends its id as a string', async () => {
+  it('shows the plain sold-out state when the merchant turned notify off', () => {
+    settings.notify_when_available_in_card = false;
+    const { container } = card({ is_out_of_stock: true, status: 'out' } as never);
+    expect(container.querySelector('salla-add-product-button')?.getAttribute('data-status')).toBe('out');
+  });
+
+  // T021 — G1 chose product-page navigation (contracts/option-selection-flow.md).
+  it('sends a product with options to its product page instead of quick-adding it', () => {
+    const { getByText, container } = card({ has_options: true } as never);
+    const link = getByText('Choose options').closest('a')!;
+    expect(link.getAttribute('href')).toBe(base.url);
+    expect(link.hasAttribute('data-spa-link')).toBe(true);
+    expect(container.querySelector('salla-add-product-button')).toBeNull();
+    expect(container.querySelector('.forme-card')?.classList.contains('has-options')).toBe(true);
+  });
+
+  it('keeps the Salla button for a sold-out product with options', () => {
+    const { container, queryByText } = card({ has_options: true, is_out_of_stock: true, status: 'out' } as never);
+    expect(queryByText('Choose options')).toBeNull();
+    expect(container.querySelector('salla-add-product-button')).not.toBeNull();
+  });
+
+  it('renders no add control with withoutAddButton', () => {
+    const { container, queryByText } = card({ has_options: true } as never, { withoutAddButton: true });
+    expect(container.querySelector('salla-add-product-button')).toBeNull();
+    expect(queryByText('Choose options')).toBeNull();
+  });
+});
+
+describe('FORME product card — wishlist', () => {
+  it('reflects and toggles the real wishlist, with the id apps look for', () => {
     wishlistState.ids = [42];
-    const { getByTestId } = render(<ProductCard product={{ id: '42', name: 'Listed' } as never} />);
+    const { getByLabelText } = card({ id: '42' } as never);
+    const heart = getByLabelText('Add or remove to wishlist');
+    expect(heart.getAttribute('aria-pressed')).toBe('true');
+    expect(heart.getAttribute('data-id')).toBe('42');
+    fireEvent.click(heart);
+    expect(wishlistState.toggle).toHaveBeenCalledWith(42);
+  });
 
-    await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.className).toContain(
-        's-product-card-wishlist-added'
-      )
+  it('reports an unsaved product as not pressed', () => {
+    const { getByLabelText } = card();
+    expect(getByLabelText('Add or remove to wishlist').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('puts the heart on the image for vertical cards and in the footer for horizontal ones', () => {
+    const vertical = card();
+    expect(vertical.container.querySelector('.s-product-card-image [data-id="42"]')).not.toBeNull();
+    cleanup();
+    const horizontal = card({}, { layout: 'horizontal' });
+    expect(horizontal.container.querySelector('.s-product-card-content-footer [data-id="42"]')).not.toBeNull();
+  });
+});
+
+describe('FORME product card — directions and DOM safety', () => {
+  it.each(['rtl', 'ltr'])('renders in %s without touching the DOM after render', (dir) => {
+    document.documentElement.dir = dir;
+    const observer = vi.fn();
+    const { container, unmount } = card({ is_on_sale: true, sale_price: 199 } as never);
+    const mo = new MutationObserver(observer);
+    mo.observe(container, { attributes: true, childList: true, subtree: true });
+    return new Promise<void>((resolve) =>
+      setTimeout(() => {
+        mo.disconnect();
+        expect(observer).not.toHaveBeenCalled();
+        expect(() => unmount()).not.toThrow();
+        document.documentElement.dir = '';
+        resolve();
+      }, 20)
     );
-    expect(getByTestId('footer').querySelector('button')?.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('reports an unsaved product as not pressed', async () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
-
-    await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.getAttribute('aria-pressed')).toBe(
-        'false'
-      )
-    );
-  });
-
-  it('marks the heart with the product id, as Twig does, so wishlist apps can find it', async () => {
-    const { getByTestId } = render(<ProductCard product={product} />);
-
-    await waitFor(() =>
-      expect(getByTestId('footer').querySelector('button')?.getAttribute('data-id')).toBe('42')
-    );
-  });
-
-  it('unmounts cleanly — no DOM-reparenting removeChild errors', async () => {
-    const { getByTestId, unmount } = render(<ProductCard product={product} />);
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
-
-    expect(() => unmount()).not.toThrow();
-  });
-
-  it('survives the engine unmounting its own conditional wishlist button on a layout change', async () => {
-    // The old implementation physically moved the engine's image-corner button into the
-    // footer with `appendChild`. React still believed it lived under `.s-product-card-image`,
-    // so when a `layout` change made the engine stop rendering it there, React's reconciler
-    // tried to `removeChild` it from that (no-longer-actual) parent and threw `NotFoundError`.
-    const { getByTestId, rerender } = render(<ProductCard product={product} layout="vertical" />);
-    await waitFor(() => expect(getByTestId('footer').querySelector('button')).toBeTruthy());
-
-    expect(() => rerender(<ProductCard product={product} layout="horizontal" />)).not.toThrow();
   });
 });

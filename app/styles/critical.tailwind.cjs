@@ -14,6 +14,8 @@ module.exports = {
   content: [
     './app/routes/__root.tsx',
     './app/components/{layout,home}/**/*.{ts,tsx}',
+    // Product blocks on the first screen render the FORME card.
+    './app/components/product/ProductCard.tsx',
     `${engine}/components/{layout,home}/**/*`,
     // The page's own placeholder blocks.
     `${engine}/routes/home/**/*`,

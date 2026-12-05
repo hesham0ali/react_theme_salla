@@ -20,7 +20,7 @@ export interface LatestProductsProps {
  * the customer scrolls. The engine shows it when the merchant placed no blocks.
  *
  * Fork of the engine block — identical markup and data flow, only swapped to the
- * theme's {@link ProductCard} wrapper so these cards match every other product
+ * theme's {@link ProductCard} (the FORME card) so these cards match every other product
  * list (solid add-to-cart button, wishlist in the footer).
  * Registered in `app/router.tsx`.
  *

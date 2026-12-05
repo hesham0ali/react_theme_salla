@@ -14,6 +14,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { hapticImpact } from '@salla.sa/twilight-theme-engine/native-app';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { getActiveCurrency } from '@salla.sa/twilight-theme-engine/api/client';
+import { whenSallaLoaded, whenSallaReady } from '@salla.sa/twilight-theme-engine/utils';
 import { CurrencySymbol } from '@salla.sa/twilight-theme-engine/common';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import type { ReactNode } from 'react';
@@ -443,17 +444,21 @@ export function AddToCartForm({
   // page.id — so its getDetails(page.id) fallback fetches nothing and the options
   // never reflect. Seed page.id (=== product.id) and wait for the SDK to be ready
   // before mounting the element so its fallback resolves on first load too.
+  // The SDK script can also arrive after this form mounts: the engine helpers wait
+  // for it (`salla::created`) rather than giving up, which left the options unmounted
+  // for good whenever `window.salla` was not there yet (gate G1, research R2).
   const [optionsReady, setOptionsReady] = useState(false);
   useEffect(() => {
-    const salla = window.salla;
-    if (!salla) return;
-    let alive = true;
-    salla.config?.set?.('page.id', product.id);
-    Promise.resolve(salla.onReady?.()).finally(() => {
-      if (alive) setOptionsReady(true);
+    const cancelSeed = whenSallaLoaded((sdk) => {
+      (sdk as { config?: { set?: (key: string, value: unknown) => void } }).config?.set?.(
+        'page.id',
+        product.id
+      );
     });
+    const cancelReady = whenSallaReady(() => setOptionsReady(true));
     return () => {
-      alive = false;
+      cancelSeed();
+      cancelReady();
     };
   }, [product.id]);
 

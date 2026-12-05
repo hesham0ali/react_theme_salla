@@ -1,0 +1,216 @@
+/*
+  FORME product card (T029; contracts/product-card.md; design checklist §8).
+  Plain CSS with token fallbacks. Its own partial so the home page's critical CSS (first-screen
+  product blocks) can include it without the whole product page stylesheet (T033).
+*/
+.forme-card {
+  position: relative;
+  color: var(--forme-text, #171717);
+
+  .s-product-card-image {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--forme-alt, #eeede9);
+    border-radius: var(--forme-radius, 2px);
+  }
+
+  .forme-card__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* One link per card: the name link stretched over the whole card. */
+  .forme-card__link {
+    color: inherit;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: var(--forme-focus-width, 2px) solid var(--forme-focus, #565a42);
+        outline-offset: var(--forme-focus-offset, 3px);
+      }
+    }
+  }
+
+  /* Controls stay above the stretched link. */
+  .forme-card__badges,
+  .s-button-wrap,
+  .s-product-card-wishlist-btn,
+  .s-product-card-content-footer,
+  .s-product-card-rating {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Wishlist: a 34px chip at the image's top inline-end corner, 44px to tap. */
+  .s-product-card-image > .s-button-wrap {
+    position: absolute;
+    top: 6px;
+    inset-inline-end: 6px;
+
+    .s-product-card-wishlist-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--forme-text, #171717);
+    }
+
+    .s-button-text {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background-color: color-mix(in srgb, var(--forme-bg, #ffffff) 90%, transparent);
+    }
+  }
+
+  .s-product-card-wishlist-added .sicon-heart {
+    color: var(--forme-sale, #9c3f2a);
+  }
+
+  .forme-card__badges {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    /* Clear of the wishlist chip at the other top corner (44px tap area + gaps). */
+    max-width: calc(100% - 64px);
+    pointer-events: none;
+  }
+
+  /* The engine's Tailwind theme (and product.scss) position these badge classes absolutely
+     with their own offsets and transforms; inside the FORME row they must flow beside the Sale
+     badge instead of overlapping it (T034 defect). */
+  .forme-card__badges .s-product-card-promotion-title,
+  .forme-card__badges .s-product-card-quantity,
+  .forme-card__badges .s-product-card-out-badge {
+    position: static;
+    inset: auto;
+    transform: none;
+    max-width: 100%;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 8px;
+    border-radius: 0;
+    box-shadow: none;
+    line-height: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .forme-card__badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding-inline: 8px;
+    border-radius: 0;
+    font-size: 10px;
+    font-weight: 700;
+    background-color: var(--forme-text, #171717);
+    color: var(--forme-bg, #f7f6f2);
+  }
+
+  .forme-card__add-error {
+    position: relative;
+    z-index: 2;
+    margin-block-start: 8px;
+    color: var(--forme-sale, #9c3f2a);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  [dir='ltr'] & .forme-card__badge {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .forme-card__sale {
+    background-color: var(--forme-sale, #9c3f2a);
+    color: var(--forme-on-sale, #ffffff);
+  }
+
+  .s-product-card-content-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .s-product-card-price,
+  .s-product-card-sale-price h4,
+  .s-product-card-starting-price h4 {
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--forme-text, #171717);
+  }
+
+  .s-product-card-sale-price s {
+    font-size: 13.5px;
+    color: var(--forme-muted, #5b5b52);
+  }
+
+  .forme-card__choose {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* Hover: the main image eases in slightly — pointer devices, motion allowed (C1). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .forme-card .forme-card__media img {
+    transition: transform 1s var(--forme-ease, cubic-bezier(0.2, 0.7, 0.1, 1));
+  }
+
+  .forme-card:hover .forme-card__media img {
+    transform: scale(1.04);
+  }
+}
+
+/* Search modal results are Salla's own card (no custom-card option, research R7):
+   styled to match FORME (T028, contracts/product-card.md "Scope"). */
+.s-search-product-card-content-title {
+  color: var(--forme-text, #171717);
+  font-weight: 500;
+}
+
+.s-search-product-card-price-value,
+.s-search-product-card-sale-price {
+  color: var(--forme-text, #171717);
+  font-variant-numeric: tabular-nums;
+}
+
+.s-search-product-card-image {
+  background-color: var(--forme-alt, #eeede9);
+  border-radius: var(--forme-radius, 2px);
+}
+
+.s-search-product-card-promotion-title,
+.s-search-product-card-out-of-stock-label {
+  background-color: var(--forme-text, #171717);
+  color: var(--forme-bg, #f7f6f2);
+  border-radius: 0;
+}
+

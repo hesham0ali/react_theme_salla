@@ -15,6 +15,7 @@ import {
   FeaturedProducts,
   featuredProductsConfig,
   FixedProducts,
+  HeroBlock,
   LatestProducts,
   MainLinks,
   PhotosSlider,
@@ -30,6 +31,7 @@ import {
 import { PhotosSliderWithText } from './components/home/PhotosSliderWithText';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
+import { ProductCard } from './components/product/ProductCard';
 
 const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
@@ -39,10 +41,16 @@ const ProductListPage = lazy(() =>
 registerThemeHooks();
 
 registry.register('product:list-page', ProductListPage);
+
+// The FORME card everywhere the engine renders `ProductCard` (theme lists import it directly).
+// `override` alone is ignored: it needs the `register` first (AGENTS.md).
+registry.register('product:card', ProductCard);
+registry.override('product:card', ProductCard);
 registry.register('product:list-skeleton', ProductListSkeleton);
 
 registerHomeComponents({
   ...DefaultHomeComponents,
+  'forme-hero': HeroBlock,
   brands: Brands,
   'enhanced-slider': EnhancedSlider,
   'custom-testimonials': CustomTestimonials,
