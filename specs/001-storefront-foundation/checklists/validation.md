@@ -1,0 +1,250 @@
+# Validation record
+
+Results of the developer-run demo-store checks (quickstart.md). The agent records them; it does
+not run `pnpm dev`.
+
+## US2 — product card (T034, quickstart V2 and V3)
+
+Agent smoke check before handing over (2026-12-03, read-only headless Chrome against the
+developer's running dev server): `/en/products?source=latest` rendered 16 FORME cards (3 with
+"Choose options", 3 sold out, 5 on sale), 0 `products/{id}/details` requests while the list
+rendered, no errors other than the engine's development `getServerSnapshot` message and a failed
+analytics `track` call. On `/ar` home, the 12 `.s-product-card-entry` elements without
+`.forme-card` were lazy-block loading skeletons (`.s-skeleton-products-slider`), not product
+cards.
+
+### Developer's browser round 1 (2026-12-03) — T034 stays OPEN
+
+**Passed (observed by the developer):**
+- Quick-add from a card succeeded in AR and EN; the header cart count updated without a reload.
+- An out-of-stock card had no add control; its "Notify me" opened the notification dialog.
+- "Choose options" navigated to p1303461379; adding Green + مخطط ثالث + القيمة #٢ succeeded and
+  the cart line showed exactly those three options (V3 navigation flow).
+
+**Defect found:** on discounted cards the merchant promotion badge and the FORME Sale badge
+overlapped at the image corner, AR and EN.
+- Cause: the engine's Tailwind theme (`utilities.json`) makes `.s-product-card-promotion-title`,
+  `.s-product-card-quantity` and `.s-product-card-out-badge` `position: absolute` with their own
+  offsets and transforms (and product.scss adds pill styling), so inside `.forme-card__badges`
+  the promotion badge left the flex row.
+- Fix: `app/styles/04-components/forme-card.scss` resets those three classes inside
+  `.forme-card__badges` (static, no transform or inset) and lets the row wrap with
+  `max-width: calc(100% - 64px)` to stay clear of the wishlist chip.
+- Regression test: `tests/styles/forme-card-badges.test.ts` (4 tests; failed before, pass after).
+- Agent visual check: static pages with the real compiled `app-*.css` and the card markup
+  (two discounted cards with promotion titles "خصم 11 SAR" / "11 SAR off" and "خصم 6%" /
+  "6% off"), screenshots in headless Chrome at 700 px and 390 px, AR and EN. Before the fix
+  (rule removed from the compiled CSS) the badges overlap exactly as reported; after it they sit
+  side by side at the inline-start corner and clear of the heart. **Not yet verified on the live
+  store** — see below.
+
+### Isolated headless live round 2 (2026-12-03) — T034 stays OPEN
+
+The agent used the existing local Chrome/CDP harness against the developer's running server on
+port 5173, with a fresh temporary Chrome profile and no browser package installation. All live
+requests were for dev store **1510890315**; live store 1436297934 was not used. Before loading
+pages, the agent made one availability request to the dev settings endpoint: HTTP 200, no
+`Retry-After`, Cloudflare cache `HIT` (`age: 23915`). It made no further availability probes.
+
+Evidence root: `specs/001-storefront-foundation/checklists/evidence/t034/`. Machine-readable
+measurements and outcomes are in `t034-live-results.json`.
+
+**Passed:**
+
+- [x] Live badge fix in AR and EN at desktop (1440 × 1000) and phone (390 × 844) widths.
+      Products 2106933489 and 627583647 each showed the merchant badge plus the FORME Sale
+      badge in a wrapping flex row with zero pixel overlap. Evidence:
+      `badges-{ar,en}-{desktop,phone}-{2106933489,627583647}.png` (eight screenshots).
+- [x] Non-discounted simple product 95914169: not `.is-sale`, no options, in stock, type
+      `product`; its quick-add emitted `cart::item.added` and the isolated cart count became 1.
+      Evidence: `simple-product-en-desktop-before-add.png` and `t034-live-results.json`.
+- [x] Pointer hover with motion allowed: product 2106933489 image transform changed from `none`
+      to `matrix(1.04, 0, 0, 1.04, 0, 0)`. Evidence:
+      `hover-en-desktop-2106933489.png`.
+- [x] Add-to-cart confirmation colours: background `rgb(247, 246, 242)` (`#F7F6F2`), text
+      `rgb(23, 23, 23)` (`#171717`), progress/accent `rgb(86, 90, 66)` (`#565A42`), and
+      primary button text `rgb(255, 255, 255)` (`#FFFFFF`). Evidence:
+      `toast-en-desktop.png`.
+- [x] Forced add failure for product 95914169. The harness intercepted every matching POST to
+      that product's `/quick-add` endpoint during this test only (two requests were generated
+      with transient cart ids), failed both with `ConnectionRefused`, and left the cart at 0.
+      The card showed the accessible English error “Could not add this product to the cart.
+      Please try again.” and restored a usable Add to cart button. Evidence:
+      `forced-add-failure-en-desktop.png`; final JSON result `passed: true`.
+
+**Theme defect fixed during round 2:** a transport abort emitted the component's `failed` event,
+but the SDK notifier did not render visible UI and the add control could remain collapsed in its
+loading state. `ProductCard.tsx` now renders a translated `role="alert"` fallback, resets the web
+component with React state so retry remains available, avoids duplicating API response messages,
+and covers silent transport failures with an 8 s fallback. The AR/EN locale keys, focused card
+styles, and three regression cases are included; `ProductCard.test.tsx` passes 30/30.
+
+**Still pending — do not mark passed:**
+
+- [ ] In a retained/manual cart session, add product 2106933489 twice and confirm its single cart
+      line shows quantity 2. The isolated validation profile did not share the developer's cart,
+      so this is intentionally left for manual confirmation and does not invalidate the other
+      checks.
+
+The engine's already tracked development `getServerSnapshot` warning appeared in the console;
+no new theme console error was attributed to these checks. T034 remains open only for the
+quantity-2 cart-line evidence.
+
+---
+
+## US1 — header, announcements, mega menu (T044, quickstart V1 and V4)
+
+**Agent implementation checkpoint (2026-12-05) — T035–T043 complete; T044 (dev-store browser
+check) requires the developer.**
+
+### What was implemented
+
+- **T038**: `HeaderMainMenu` now exposes `aria-expanded`/`aria-controls` on a toggle `<button>`
+  beside each root-level link with children; the panel receives a matching `id`. Opens on hover
+  (`onMouseEnter`) or toggle click; Escape closes and returns focus to the toggle button;
+  `onBlur` with `relatedTarget` check closes on Tab-away; mouse-leave closes. `is-open` class
+  drives CSS visibility alongside existing `:hover`/`:focus-within`. Not-applicable: nested
+  items keep CSS hover/focus-within only (contract: top-level items only).
+- **T039**: `PageAdvertisements` now shows one ad at a time. Multiple ads get labelled
+  Previous/Next buttons, an `aria-live="polite"` region, and a visually-hidden position string
+  ("n of m"). Auto-rotation: none. `announcement_is_dark` applies `forme-scheme-dark/light` when
+  no merchant colours are set. Merchant text colour is contrast-corrected via `formePalette`.
+- **T040/T041**: Header bar background and action icon colours updated to FORME tokens
+  (`--forme-bg`, `--forme-text`, `--forme-accent`). Mobile nav drawer changed from bottom-sheet
+  to inline-start panel (T047). Announcement bar section and toggle button added to header.scss.
+- **T042/T049**: New locale keys added to both locales: `blocks.header.announcements`,
+  `previous_announcement`, `next_announcement`, `announcement_position`, `close_announcement`,
+  `submenu_toggle`, `home`, `open_menu`, `close_menu`, `wishlist`, `wishlist_count`.
+- **T043**: `header.scss` is already imported in `critical.scss` (line 23); no additional import
+  needed.
+- **T052/T053**: `WishlistButton` added to header actions: engine `Link` to `/account/wishlist`,
+  badge from `useWishlist().count`, hidden at 0 and before hydration, width reserved via
+  `visibility: hidden` (C4).
+
+### Tests
+
+- T035 (HeaderMainMenu): 10 new tests for disclosure pattern — toggle button with
+  `aria-expanded`/`aria-controls`, hover opens, mouse-leave closes, toggle click toggles,
+  Escape closes + focus, blur-away closes, leaf items have no toggle, More has
+  `aria-expanded`, image-property items render. All pass.
+- T036 (PageAdvertisements): 12 new tests (0 ads → nothing, 1 ad → no nav, many →
+  prev/next, Next advances, Prev wraps, aria-live region, preview rules, closed ads,
+  dark/light scheme, contrast correction, good contrast kept). All pass.
+- T037/T051 (Header): wishlist link present, label at count 0 and >0, badge visibility, width
+  reservation before hydration, RTL/LTR slot structure. All pass.
+
+### Agent browser round 1 (2026-12-05) — partial pass; two bugs fixed
+
+**Bugs found and fixed during this session:**
+
+1. **Footer stacked-menu items concatenated** (`footer.scss` line 103 `--stacked .s-menu-footer-item`
+   had `display: inline-flex` → changed to `display: flex`). Before fix: "المدونةفريق العمل عن
+   المتجر" ran together on one line. After fix: each item stacks on its own row. Verified in
+   AR and EN at 1440 px desktop. Evidence: browser screenshots 2026-12-05.
+
+2. **Header bar z-index not effective over hero** (`.site-header__bar` had `position: static`,
+   so `z-index: 40` via `@apply z-40` was silently ignored; `hero__content` with
+   `position: absolute` painted on top, blocking clicks to the hamburger button). Fix: added
+   `position: relative` to `.site-header__bar` in `header.scss`. After fix: hamburger click
+   at (1328, 38) opens the drawer at page top. Verified in AR 1440 px.
+
+**Configuration finding:** `header_is_sticky` defaults to `false` in `twilight.json`. The sticky
+mechanism is correct (confirmed by forcing `.is-scrolled` via JS: bar becomes `position: fixed`
+at top, solid background, shadow). The developer should enable sticky via the theme editor for the
+V1 "sticky bar" test scenario.
+
+**Passed (agent-verified, AR 1440 px desktop):**
+- [x] Header bar visible at top of home page, transparent over hero (gradient scrim).
+- [x] Hamburger button clickable at top of page (after z-index fix). `aria-expanded` toggles.
+- [x] Nav drawer slides in from inline-start (right in RTL); all menu items listed with drill
+      arrows; logo at drawer top; language/currency row at drawer bottom.
+- [x] Escape closes drawer; focus returns to hamburger button (`aria-expanded → false`).
+- [x] Header sticky state: `position: fixed`, correct background/shadow when `.is-scrolled`
+      forced (mechanism confirmed correct; auto-trigger requires `header_is_sticky: true`).
+- [x] EN home page (1440 px): LTR layout confirmed — hamburger left, logo center, actions right
+      (account, wishlist, cart badge, search). Hero prev/next on right side.
+- [x] Search button opens Salla search modal (RTL, correct layout).
+- [x] Cart icon navigates to `/ar/cart`; header shows solid dark bar on non-hero pages.
+- [x] Wishlist icon triggers auth flow for guest users (correct per V5).
+- [x] Product list page: FORME cards render, badges separate correctly (no regression from US2).
+
+**Still pending (require developer or layout-switch):**
+- [ ] Live announcement bar: demo store has no active ads — configure ≥ 2 ads to test
+      prev/next, position text, merchant colours, `announcement_is_dark`.
+- [ ] Mega menu (default layout): `header_layout: 'default'` required; test Tab-into-panel,
+      Escape-from-panel, hover open/close. The `HeaderMainMenu` disclosure pattern is unit-tested
+      (T035, 10 tests). Developer must switch layout in theme editor.
+- [ ] Logo sizing at desktop and 390 px (manual check needed with actual logo asset).
+- [ ] Wishlist badge live count (requires signed-in session and product added to wishlist).
+- [ ] Mobile layout at 390 px: browser resize blocked; developer must test at phone width.
+
+T044 remains OPEN pending the above items. The two bugs fixed are unblocked.
+
+---
+
+## US5 — footer (T060, quickstart V7)
+
+**Agent implementation checkpoint (2026-12-05) — T056–T059 complete; T060 (dev-store browser
+check) requires the developer.**
+
+### What was implemented
+
+- **T057**: `Footer.tsx` replaces hardcoded `bg-[#0E0F0F]`/`bg-[#F4F7F2]`/`bg-[#1D1F1F]` Tailwind
+  colours with `store-footer--light/dark` modifier classes; `footer.scss` uses FORME tokens
+  (`--forme-alt`, `--forme-bg`, `--forme-border`, `--forme-text`, `--forme-muted`). The
+  `body.footer-is-dark .store-footer` rule in `forme-tokens.scss` already applies the dark
+  scheme variables, so the footer picks up the right palette colours in both modes.
+- **T058**: `footer.scss` updated with FORME token references for background, text, border,
+  headings (`store-footer__heading`), copyright (`store-footer__copyright`), and social links.
+  Dark-mode menu item colours kept as explicit `text-white` / `border-white/10` (the dark
+  muted token is too dim for compact footer links — preserved by the regression test).
+- **T059**: New locale keys added: `blocks.footer.contact`, `follow_us`, `payment_methods`,
+  `social`, `download_apps`, `copyright`.
+
+### Tests
+
+- T056 (Footer): 9 new tests for `store-footer--light/dark` classes, slot structure,
+  `inSheet` skips outer slots, `<footer>` landmark, payment bottom bar, RTL/LTR render.
+  All pass.
+
+### Agent browser round 1 (2026-12-05) — partial pass; one bug fixed
+
+**Bug found and fixed:** `.s-menu-footer-item` in `--stacked` variant used `display: inline-flex`,
+causing all footer menu links to run on a single line ("المدونةفريق العمل عن المتجر"). Fixed to
+`display: flex`. Verified in AR and EN at 1440 px desktop.
+
+**Passed (agent-verified, 1440 px desktop):**
+- [x] Footer AR desktop (dark mode active — `footer-is-dark` body class): all columns present —
+      app download badges, contacts (phone ×2, email, Telegram), important links (7 items now
+      stacked correctly), Salla brand/description/social/trust badges. Payment row + copyright.
+- [x] Footer EN desktop (LTR): columns in correct LTR order. English heading labels
+      ("IMPORTANT LINKS", "CONTACT US", "Download the app"). Copyright in English.
+- [x] Dark background (`--forme-alt` token) ✓; white text on dark links ✓.
+- [x] Social links (YouTube, TikTok, Twitter/X, Instagram): 44×44 bordered circles ✓.
+- [x] VAT badge + Business Platform trust badge ✓.
+- [x] Payment methods row ✓.
+
+### Agent round 2 (2026-12-05) — mobile footer bug fixed
+
+**Root cause found**: `footer.scss` was hiding `.store-footer__inner` and `.store-footer__bottom`
+at `max-width: 767px` with `display: none`, assuming all footer content would reach users via
+the mobile account sheet. This left the page footer completely invisible on mobile for users who
+did not know to open the Account tab.
+
+**Fix**: Removed the `display: none` rules. The page footer is now **always visible** at mobile.
+`padding-bottom: calc(76px + var(--safe-bottom, 0px))` clears the floating bottom bar. When the
+bottom bar is disabled (`body.no-mobile-bottom-bar`), no extra clearance is applied. The account
+sheet footer copy is preserved as an additional access point.
+
+**Agent-verified** (AR desktop 1219px, 2026-12-05 session 2):
+- [x] Footer visible on AR home page at desktop with all columns: app download, contacts,
+      links, Salla brand/social/trust. Copyright + payments row. ✓
+- [x] 791/791 automated tests pass. `pnpm build` clean. `pnpm check:manifest` 0 errors. ✓
+
+**Still pending:**
+- [ ] Footer at 390 px phone with bottom bar visible: verify clearance for bottom bar.
+- [ ] Footer at 390 px with `mobile_bottom_nav: false`: verify no extra padding.
+- [ ] Light mode: `footer_is_dark: false` — toggle in theme editor and verify.
+- [ ] inSheet variant in the mobile account sheet: verify content renders correctly.
+
+T060 remains OPEN but mobile footer content is now always visible (page-level).

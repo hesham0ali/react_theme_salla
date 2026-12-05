@@ -1,0 +1,591 @@
+{
+  "generatedAt": "2026-12-03T18:13:19.741Z",
+  "baseUrl": "http://localhost:5173/dev-vgckq3fssfhjewwi",
+  "chromeTarget": "F9925D21A922A8C915AD1CBE17B674BC",
+  "badgeChecks": [
+    {
+      "language": "ar",
+      "viewport": "desktop",
+      "width": 1440,
+      "checks": [
+        {
+          "productId": "2106933489",
+          "measurement": {
+            "direction": "rtl",
+            "cardTitle": "كرسي كلاسك خشبي بقاعدة جلد",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 11 SAR",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 1270.890625,
+                "right": 1340,
+                "top": 769.921875,
+                "bottom": 791.921875,
+                "width": 69.109375,
+                "height": 22
+              },
+              {
+                "text": "تخفيض",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 1219.578125,
+                "right": 1264.890625,
+                "top": 769.921875,
+                "bottom": 791.921875,
+                "width": 45.3125,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-ar-desktop-2106933489.png",
+          "passed": true
+        },
+        {
+          "productId": "627583647",
+          "measurement": {
+            "direction": "rtl",
+            "cardTitle": "طاولة سفرة متعددة الطوابق",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 6%",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 1031.390625,
+                "right": 1084.8125,
+                "top": 293.921875,
+                "bottom": 315.921875,
+                "width": 53.421875,
+                "height": 22
+              },
+              {
+                "text": "تخفيض",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 980.078125,
+                "right": 1025.390625,
+                "top": 293.921875,
+                "bottom": 315.921875,
+                "width": 45.3125,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-ar-desktop-627583647.png",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "ar",
+      "viewport": "phone",
+      "width": 390,
+      "checks": [
+        {
+          "productId": "2106933489",
+          "measurement": {
+            "direction": "rtl",
+            "cardTitle": "كرسي كلاسك خشبي بقاعدة جلد",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 11 SAR",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 107.890625,
+                "right": 177,
+                "top": 251.96875,
+                "bottom": 273.96875,
+                "width": 69.109375,
+                "height": 22
+              },
+              {
+                "text": "تخفيض",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 131.6875,
+                "right": 177,
+                "top": 279.96875,
+                "bottom": 301.96875,
+                "width": 45.3125,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-ar-phone-2106933489.png",
+          "passed": true
+        },
+        {
+          "productId": "627583647",
+          "measurement": {
+            "direction": "rtl",
+            "cardTitle": "طاولة سفرة متعددة الطوابق",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 6%",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 316.578125,
+                "right": 370,
+                "top": -1219.046875,
+                "bottom": -1197.046875,
+                "width": 53.421875,
+                "height": 22
+              },
+              {
+                "text": "تخفيض",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 265.265625,
+                "right": 310.578125,
+                "top": -1219.046875,
+                "bottom": -1197.046875,
+                "width": 45.3125,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-ar-phone-627583647.png",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": "desktop",
+      "width": 1440,
+      "checks": [
+        {
+          "productId": "2106933489",
+          "measurement": {
+            "direction": "ltr",
+            "cardTitle": "كرسي كلاسك خشبي بقاعدة جلد",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 11 SAR",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 100,
+                "right": 175.09375,
+                "top": 769.921875,
+                "bottom": 791.921875,
+                "width": 75.09375,
+                "height": 22
+              },
+              {
+                "text": "Sale",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 181.09375,
+                "right": 224.078125,
+                "top": 769.921875,
+                "bottom": 791.921875,
+                "width": 42.984375,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-en-desktop-2106933489.png",
+          "passed": true
+        },
+        {
+          "productId": "627583647",
+          "measurement": {
+            "direction": "ltr",
+            "cardTitle": "طاولة سفرة متعددة الطوابق",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 6%",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 355.1875,
+                "right": 409.8125,
+                "top": 297.921875,
+                "bottom": 319.921875,
+                "width": 54.625,
+                "height": 22
+              },
+              {
+                "text": "Sale",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 415.8125,
+                "right": 458.796875,
+                "top": 297.921875,
+                "bottom": 319.921875,
+                "width": 42.984375,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-en-desktop-627583647.png",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "viewport": "phone",
+      "width": 390,
+      "checks": [
+        {
+          "productId": "2106933489",
+          "measurement": {
+            "direction": "ltr",
+            "cardTitle": "كرسي كلاسك خشبي بقاعدة جلد",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 11 SAR",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 213,
+                "right": 288.09375,
+                "top": 251.96875,
+                "bottom": 273.96875,
+                "width": 75.09375,
+                "height": 22
+              },
+              {
+                "text": "Sale",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 213,
+                "right": 255.984375,
+                "top": 279.96875,
+                "bottom": 301.96875,
+                "width": 42.984375,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-en-phone-2106933489.png",
+          "passed": true
+        },
+        {
+          "productId": "627583647",
+          "measurement": {
+            "direction": "ltr",
+            "cardTitle": "طاولة سفرة متعددة الطوابق",
+            "rowDisplay": "flex",
+            "rowFlexWrap": "wrap",
+            "badges": [
+              {
+                "text": "خصم 6%",
+                "className": "forme-card__badge s-product-card-promotion-title",
+                "left": 20,
+                "right": 74.625,
+                "top": -1219.046875,
+                "bottom": -1197.046875,
+                "width": 54.625,
+                "height": 22
+              },
+              {
+                "text": "Sale",
+                "className": "forme-card__badge forme-card__sale",
+                "left": 80.625,
+                "right": 123.609375,
+                "top": -1219.046875,
+                "bottom": -1197.046875,
+                "width": 42.984375,
+                "height": 22
+              }
+            ],
+            "overlaps": []
+          },
+          "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/badges-en-phone-627583647.png",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "hover": {
+    "before": "none",
+    "after": "matrix(1.04, 0, 0, 1.04, 0, 0)",
+    "hoverMedia": true,
+    "motionMedia": true,
+    "cardHovered": true,
+    "imageHovered": false,
+    "technique": "Chrome DevTools CSS.forcePseudoState(:hover)",
+    "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/hover-en-desktop-2106933489.png",
+    "passed": true
+  },
+  "simpleProductAndToast": {
+    "candidate": {
+      "id": "95914169",
+      "name": "كرسي مودرن بأرجل خشبية",
+      "price": "120",
+      "hasButton": true,
+      "productType": "product",
+      "productStatus": "sale"
+    },
+    "candidates": [
+      {
+        "id": "95914169",
+        "name": "كرسي مودرن بأرجل خشبية",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      },
+      {
+        "id": "1476761769",
+        "name": "كرسي تنجيد بأرجل خشبية",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      },
+      {
+        "id": "1679107413",
+        "name": "طاولة سفرة دائرية بأرجل خشبية",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      },
+      {
+        "id": "1182060897",
+        "name": "طاولة سفرة دائرية بأرجل خشبية",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      },
+      {
+        "id": "2066280705",
+        "name": "كرسي قماش بمسند خشبي",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      },
+      {
+        "id": "152827556",
+        "name": "إنارة غرفة الطعام",
+        "price": "120",
+        "hasButton": true,
+        "productType": "product",
+        "productStatus": "sale"
+      }
+    ],
+    "buttonState": {
+      "outerHTML": "<salla-add-product-button fill=\"solid\" width=\"wide\" loader-position=\"center\" class=\"hydrated\" product-id=\"95914169\" product-status=\"sale\" product-type=\"product\"><!----><div class=\"\"><salla-button loader-position=\"center\" class=\"s-button-wrap hydrated\" shape=\"btn\" color=\"primary\" fill=\"solid\" size=\"medium\" width=\"wide\" enable-loader=\"\" type=\"button\"><!----><button loader-position=\"center\" type=\"button\" class=\"s-button-element s-button-btn s-button-solid s-button-wide s-button-primary s-button-loader-center\"><span class=\"s-button-text\">Add to cart</span></button></salla-button></div></salla-add-product-button>",
+      "width": 239.203125,
+      "height": 44,
+      "pointerEvents": "auto",
+      "shadowText": "",
+      "shadowHTML": "",
+      "componentReady": true,
+      "toastMounted": false
+    },
+    "clickPoint": {
+      "x": 975.1953125,
+      "y": 705.84375,
+      "disabled": false,
+      "width": 239.203125,
+      "height": 44,
+      "targetTag": "button",
+      "hitTag": "button",
+      "hitClass": "s-button-element s-button-btn s-button-solid s-button-wide s-button-primary s-button-loader-center"
+    },
+    "observed": true,
+    "countBefore": null,
+    "countAfter": 1,
+    "events": [
+      {
+        "type": "added",
+        "cartCount": 1,
+        "args": [
+          "Added Successfully",
+          "95914169"
+        ]
+      }
+    ],
+    "toast": {
+      "text": "Added to Cart\nكرسي مودرن بأرجل خشبية\n90 \n120 \nCheckout\nView Cart",
+      "root": {
+        "color": "rgb(23, 23, 23)",
+        "backgroundColor": "rgb(247, 246, 242)"
+      },
+      "progress": {
+        "color": "rgb(23, 23, 23)",
+        "backgroundColor": "rgb(86, 90, 66)",
+        "borderColor": "rgb(229, 231, 235)"
+      },
+      "icon": {
+        "color": "rgb(86, 90, 66)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(229, 231, 235)"
+      },
+      "title": {
+        "color": "rgb(23, 23, 23)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(229, 231, 235)"
+      },
+      "primary": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(86, 90, 66)",
+        "borderColor": "rgb(229, 231, 235)"
+      },
+      "tokens": {
+        "bg": "#F7F6F2",
+        "text": "#171717",
+        "accent": "#565A42",
+        "onAccent": "#FFFFFF"
+      }
+    },
+    "beforeScreenshot": "specs/001-storefront-foundation/checklists/evidence/t034/simple-product-en-desktop-before-add.png",
+    "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/toast-en-desktop.png",
+    "addRequest": {
+      "url": "https://api.salla.dev/store/v1/cart/latest?source=&callerName=salla.api.cart.addItem",
+      "method": "OPTIONS",
+      "postData": null
+    },
+    "requests": [
+      {
+        "url": "https://api.salla.dev/store/v1/cart/latest?source=&callerName=salla.api.cart.addItem",
+        "method": "OPTIONS",
+        "postData": null
+      },
+      {
+        "url": "https://api.salla.dev/store/v1/cart/3343401071771238728/item/95914169/quick-add",
+        "method": "OPTIONS",
+        "postData": null
+      },
+      {
+        "url": "https://api.salla.dev/store/v1/cart/3343401071771238728/item/95914169/quick-add",
+        "method": "POST",
+        "postData": "{\"id\":\"95914169\",\"endpoint\":\"quickAdd\",\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"},\"client_touches\":[]}"
+      },
+      {
+        "url": "https://api.salla.dev/store/v1/cart/3343401071771238728?with%5B%5D=options",
+        "method": "OPTIONS",
+        "postData": null
+      },
+      {
+        "url": "https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/track",
+        "method": "POST",
+        "postData": "{\"type\":\"track\",\"event\":\"Product Added\",\"properties\":{\"cart_id\":\"3343401071771238728\",\"product_id\":\"95914169\",\"cart_item_id\":\"4371990169844428998\",\"name\":\"كرسي مودرن بأرجل خشبية\",\"sku\":null,\"category\":\"الإلكترونيات/المنزل\",\"category_id\":\"4719561\",\"brand\":\"هاي\",\"variant\":null,\"price\":120,\"quantity\":1,\"currency\":\"SAR\",\"coupon\":null,\"position\":null,\"url\":\"https://demostore.salla.sa/en/dev-vgckq3fssfhjewwi/كرسي-مودرن-بأرجل-خشبية/p95914169\",\"image_url\":\"https://cdn.salla.sa/mQgZlG/GHE55jhX5K4Ho74DbmmyiQTNpn84XXmtP8jt7izu.jpg\",\"value\":120,\"quantity_added\":1,\"source\":\"latest\",\"source_type\":\"listing\",\"request_id\":null,\"recommendation_source\":null,\"trigger_from\":null,\"app_platform\":\"web\",\"event_id\":\"529864b0-3711-4481-bcf4-17c7ce4cd5ac\"},\"userId\":null,\"anonymousId\":\"f3f474b1-4e38-4ddc-8e24-94fcf05afc8e\",\"timestamp\":\"2026-12-03T17:51:19.018Z\",\"sentAt\":\"2026-12-03T17:51:19.018Z\",\"messageId\":\"1xm5rx24v8a95nw7flgyv\",\"writeKey\":\"yAKBxDDlIeg8c0qsNtlkjo4up1iTv68J:***\",\"context\":{\"library\":{\"name\":\"@jitsu/js\",\"version\":\"2.0.0\",\"env\":\"browser\",\"twilight\":{\"base\":\"3.0.85\",\"twilight\":\"3.0.85\",\"engine\":\"1.0.228\"}},\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"locale\":\"en-US\",\"screen\":{\"width\":1440,\"height\":1000,\"innerWidth\":1440,\"innerHeight\":1000,\"density\":1},\"traits\":{},\"page\":{\"path\":\"/dev-vgckq3fssfhjewwi/en/products\",\"referrer\":\"\",\"referring_domain\":\"\",\"host\":\"localhost:5173\",\"search\":\"?source=latest\",\"title\":\"New arrivals - ثيم رائد\",\"url\":\"https://demostore.salla.sa/en/dev-vgckq3fssfhjewwi/كرسي-مودرن-بأرجل-خشبية/p95914169\",\"encoding\":\"UTF-8\",\"name\":\"product.index.latest\",\"id\":\"\",\"event_id\":\"6ff33c50-44c1-4fc6-b13e-8c8d450bdfc7\"},\"clientIds\":{},\"campaign\":{},\"store_id\":1510890315,\"theme\":{\"name\":\"227379448\",\"version\":\"1658607655\"},\"app\":{\"app_release_tag\":\"2.14.363\",\"platform\":\"browser\"},\"system\":{\"version\":\"1.2041.0\",\"headers\":{\"s-cf-proxy-whitelist-id\":\"019a2f78-a64c-7edb-proxy-whitelist-id-9a3a-17afda90f03a\",\"s-ray\":\"50\",\"s-theme-type\":\"react\"}},\"session_id\":\"3c07ad6a-55ea-476f-b225-95531f92685f\",\"localStorage\":{\"cart_id\":\"3343401071771238728\",\"cart_summary.count\":1},\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"}}}"
+      },
+      {
+        "url": "https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/track",
+        "method": "POST",
+        "postData": "{\"type\":\"track\",\"event\":\"Promotion Applied\",\"properties\":{\"promotion_id\":\"1530095094\",\"promotion_type\":\"fixed_amount\",\"cart_id\":\"3343401071771238728\",\"discount_value\":30,\"event_id\":\"457a4e3f-1b13-4cee-b5c8-f5b2393929e2\"},\"userId\":null,\"anonymousId\":\"f3f474b1-4e38-4ddc-8e24-94fcf05afc8e\",\"timestamp\":\"2026-12-03T17:51:19.019Z\",\"sentAt\":\"2026-12-03T17:51:19.019Z\",\"messageId\":\"q6d7r2oewa3kiyquan1b\",\"writeKey\":\"yAKBxDDlIeg8c0qsNtlkjo4up1iTv68J:***\",\"context\":{\"library\":{\"name\":\"@jitsu/js\",\"version\":\"2.0.0\",\"env\":\"browser\",\"twilight\":{\"base\":\"3.0.85\",\"twilight\":\"3.0.85\",\"engine\":\"1.0.228\"}},\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\",\"locale\":\"en-US\",\"screen\":{\"width\":1440,\"height\":1000,\"innerWidth\":1440,\"innerHeight\":1000,\"density\":1},\"traits\":{},\"page\":{\"path\":\"/dev-vgckq3fssfhjewwi/en/products\",\"referrer\":\"\",\"referring_domain\":\"\",\"host\":\"localhost:5173\",\"search\":\"?source=latest\",\"title\":\"New arrivals - ثيم رائد\",\"url\":\"http://localhost:5173/dev-vgckq3fssfhjewwi/en/products?source=latest\",\"encoding\":\"UTF-8\",\"name\":\"product.index.latest\",\"id\":\"\",\"event_id\":\"6ff33c50-44c1-4fc6-b13e-8c8d450bdfc7\"},\"clientIds\":{},\"campaign\":{},\"store_id\":1510890315,\"theme\":{\"name\":\"227379448\",\"version\":\"1658607655\"},\"app\":{\"app_release_tag\":\"2.14.363\",\"platform\":\"browser\"},\"system\":{\"version\":\"1.2041.0\",\"headers\":{\"s-cf-proxy-whitelist-id\":\"019a2f78-a64c-7edb-proxy-whitelist-id-9a3a-17afda90f03a\",\"s-ray\":\"50\",\"s-theme-type\":\"react\"}},\"session_id\":\"3c07ad6a-55ea-476f-b225-95531f92685f\",\"localStorage\":{\"cart_id\":\"3343401071771238728\",\"cart_summary.count\":1},\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"}}}"
+      }
+    ],
+    "passed": true
+  },
+  "forcedFailure": {
+    "countBefore": 0,
+    "countAfter": 0,
+    "events": [
+      {
+        "type": "failed",
+        "args": [
+          "Network Error",
+          "95914169"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "tag": "p",
+        "className": "forme-card__add-error",
+        "text": "Could not add this product to the cart. Please try again."
+      }
+    ],
+    "fallbackVisible": true,
+    "notifyErrors": [
+      [
+        "Could not add this product to the cart. Please try again."
+      ]
+    ],
+    "componentEvents": [
+      {
+        "type": "native-click"
+      },
+      {
+        "type": "failed",
+        "detail": {
+          "message": "Network Error",
+          "name": "AxiosError",
+          "stack": "AxiosError: Network Error\n    at m.onerror (https://cdn.salla.network/js/twilight/3.0.85/p-CIIZ-g_T.js:4:98715)\n    at Yt.request (https://cdn.salla.network/js/twilight/3.0.85/p-CIIZ-g_T.js:4:106849)",
+          "config": {
+            "transitional": {
+              "silentJSONParsing": true,
+              "forcedJSONParsing": true,
+              "clarifyTimeoutError": false,
+              "legacyInterceptorReqResOrdering": true
+            },
+            "adapter": [
+              "xhr",
+              "http",
+              "fetch"
+            ],
+            "transformRequest": [
+              null
+            ],
+            "transformResponse": [
+              null
+            ],
+            "timeout": 0,
+            "xsrfCookieName": "XSRF-TOKEN",
+            "xsrfHeaderName": "X-XSRF-TOKEN",
+            "maxContentLength": -1,
+            "maxBodyLength": -1,
+            "env": {},
+            "headers": {
+              "Accept": "application/json, text/plain, */*",
+              "Content-Type": "application/json",
+              "X-Requested-With": "XMLHttpRequest",
+              "S-SOURCE": "twilight",
+              "S-APP-VERSION": "3.0.85",
+              "S-APP-OS": "browser",
+              "cache-control": "no-cache",
+              "accept-language": "en",
+              "Store-Identifier": "1510890315",
+              "currency": "SAR",
+              "S-Ray": "50",
+              "s-version-id": "1658607655",
+              "s-anonymous-id": "f3f474b1-4e38-4ddc-8e24-94fcf05afc8e"
+            },
+            "baseURL": "https://api.salla.dev/store/v1/",
+            "method": "post",
+            "url": "https://api.salla.dev/store/v1/cart/3343461348550471009/item/95914169/quick-add",
+            "data": "{\"id\":\"95914169\",\"endpoint\":\"quickAdd\",\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"},\"client_touches\":[]}",
+            "allowAbsoluteUrls": true
+          },
+          "code": "ERR_NETWORK"
+        }
+      }
+    ],
+    "reactCapture": {
+      "propsKey": "__reactProps$ikgrn75ax3",
+      "hasClickCapture": true
+    },
+    "intercepted": [
+      {
+        "url": "https://api.salla.dev/store/v1/cart/3343458527475631202/item/95914169/quick-add",
+        "method": "POST",
+        "postData": "{\"id\":\"95914169\",\"endpoint\":\"quickAdd\",\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"},\"client_touches\":[]}"
+      },
+      {
+        "url": "https://api.salla.dev/store/v1/cart/3343461348550471009/item/95914169/quick-add",
+        "method": "POST",
+        "postData": "{\"id\":\"95914169\",\"endpoint\":\"quickAdd\",\"client_ids\":{\"_gcl_au\":\"1.1.392576376.1796319941\"},\"client_touches\":[]}"
+      }
+    ],
+    "observed": true,
+    "screenshot": "specs/001-storefront-foundation/checklists/evidence/t034/forced-add-failure-en-desktop.png",
+    "passed": true
+  },
+  "consoleErrors": [
+    "The result of getServerSnapshot should be cached to avoid an infinite loop"
+  ]
+}

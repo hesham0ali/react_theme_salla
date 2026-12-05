@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "salla-partners": {
+      "type": "http",
+      "url": "https://partners.mcp.salla.dev"
+    }
+  }
+}

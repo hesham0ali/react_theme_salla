@@ -101,7 +101,7 @@ are capabilities to validate (R2, R7, R12), not assumed implementation choices.
 
 | Gate | What it proves | Blocks | If it fails |
 |---|---|---|---|
-| G1 — duplicate-form reproduction (first technical task) | On a product page, an options sheet for the same product and for another product never adds wrong, missing or cross-form options (R2). | `OptionSelectionSheet`, the card's "Choose options" action | No in-place sheet: "Choose options" navigates to the product page. FR-024 is met by that single flow. |
+| G1 — duplicate-form reproduction (first technical task) — **FAILED 2026-12-03: navigation chosen** | On a product page, an options sheet for the same product and for another product never adds wrong, missing or cross-form options (R2). | `OptionSelectionSheet`, the card's "Choose options" action | No in-place sheet: "Choose options" navigates to the product page. FR-024 is met by that single flow. |
 | G2 — list-path inventory | Which path renders cards on home, category, search, brand, tag, wishlist, product pages and the search modal (R7). | Card registration scope, web-component card work | — (inventory only) |
 | G3 — web-component custom card prototype | `product-card-component` renders a FORME card with working add, wishlist and sold-out in both directions (R7). | Any custom-element card | Style Salla's card to match FORME (C2). |
 | G4 — R12 bulk payload measurement | Payload, time and Lighthouse cost of `images` / `options` per list path, against the R12 rule. | Second-image hover; any inline chips | Main-image hover only; "Choose options" only. |
