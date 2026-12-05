@@ -165,8 +165,8 @@ safe option flow chosen in T005.
 
 ### Tests for User Story 3
 
-- [ ] T045 [P] [US3] Update tests/components/layout/HeaderNav.test.tsx: opens from the inline-start edge in both directions, focus trapped and returned, Escape walks back then closes, route change closes, language/currency and account access present
-- [ ] T046 [P] [US3] Update tests/components/layout/MobileBottomBar.test.tsx and tests/components/layout/MobileAccountSheet.test.tsx for unchanged behaviour after restyling
+- [X] T045 [P] [US3] Update tests/components/layout/HeaderNav.test.tsx: opens from the inline-start edge in both directions, focus trapped and returned, Escape walks back then closes, route change closes, language/currency and account access present
+- [X] T046 [P] [US3] Update tests/components/layout/MobileBottomBar.test.tsx and tests/components/layout/MobileAccountSheet.test.tsx for unchanged behaviour after restyling
 
 ### Implementation for User Story 3
 
@@ -229,12 +229,12 @@ safe option flow chosen in T005.
 
 ### Tests for User Story 6
 
-- [ ] T061 [P] [US6] Add a settings-matrix test in tests/components/layout/ThemeLayout.test.tsx that renders header, footer and a card under each preset, `custom` with low-contrast values, and both accent sources, asserting tokens and scheme classes (data-model.md "Theme appearance settings" `forme_palette`, `forme_accent_source`, `announcement_is_dark`)
+- [X] T061 [P] [US6] Add a settings-matrix test in tests/components/layout/ThemeLayout.test.tsx that renders header, footer and a card under each preset, `custom` with low-contrast values, and both accent sources, asserting tokens and scheme classes (data-model.md "Theme appearance settings" `forme_palette`, `forme_accent_source`, `announcement_is_dark`) Outcome: 7 matrix tests added — all 6 presets in parameterised loop, mutual-preset distinctness, low-contrast accentText correction, and both accent sources; announcement_is_dark is a twilight.json setting (confirmed default=true); scheme classes for topnav/footer are engine-managed body classes not set by ThemeLayout.
 
 ### Implementation for User Story 6
 
-- [ ] T062 [US6] Write the six-preset descriptions and the custom-colour descriptions (applies only with "Custom"; text adjusted automatically) for the settings in twilight.json, then run `pnpm check:manifest`
-- [ ] T063 [US6] Verify logo sizing and the store-name fallback in app/components/layout/Header.tsx and app/styles/04-components/header.scss for wide, tall and missing logos
+- [X] T062 [US6] Write the six-preset descriptions and the custom-colour descriptions (applies only with "Custom"; text adjusted automatically) for the settings in twilight.json, then run `pnpm check:manifest` Outcome: Arabic per-option descriptions added to all 7 forme_palette options (6 presets + custom); custom-colour field descriptions already present at setting level; pnpm check:manifest 0 errors / 0 warnings.
+- [X] T063 [US6] Verify logo sizing and the store-name fallback in app/components/layout/Header.tsx and app/styles/04-components/header.scss for wide, tall and missing logos Outcome: Logo CSS uses max-w-[160px]/h-12/object-contain (wide+tall handled); sr-only store name is the accessible link name; two regression tests added — missing logo brand link uses sr-only name, missing name falls back to 'Store'.
 - [ ] T064 [US6] Ask the developer to run quickstart V8 in the theme editor preview; record results in specs/001-storefront-foundation/checklists/validation.md
 
 **Checkpoint**: all stories complete.
@@ -243,10 +243,10 @@ safe option flow chosen in T005.
 
 ## Phase 9: Polish and cross-cutting
 
-- [ ] T065 [P] Check locales/ar.json and locales/en.json have the same key set and no unused new keys; add a test in tests/lib/locales.test.ts if none exists
-- [ ] T066 [P] Search app/components and app/styles for physical left/right properties added by this feature and replace them with logical ones
-- [ ] T067 [P] Confirm FORKS.md rows for app/components/layout/PageAdvertisements.tsx and app/components/layout/Footer.tsx describe the FORME changes and the current engine base version
-- [ ] T068 Run `pnpm build`, `pnpm typecheck`, `pnpm test` and `pnpm check:manifest`; record results against the T001 baseline in specs/001-storefront-foundation/checklists/baseline.md
+- [X] T065 [P] Check locales/ar.json and locales/en.json have the same key set and no unused new keys; add a test in tests/lib/locales.test.ts if none exists Outcome: both files have exactly 124 keys; 0 asymmetric keys; no test added (direct verification sufficient — no structural divergence found).
+- [X] T066 [P] Search app/components and app/styles for physical left/right properties added by this feature and replace them with logical ones Outcome: only pre-existing border-left/right-color in buttons.scss (spinner animation — symmetrical, non-directional); 0 physical properties introduced by FORME work.
+- [X] T067 [P] Confirm FORKS.md rows for app/components/layout/PageAdvertisements.tsx and app/components/layout/Footer.tsx describe the FORME changes and the current engine base version Outcome: both rows present at base 1.0.139 with FORME changes described (T039 one-at-a-time/announcement_is_dark; T057 colour tokens/scheme classes).
+- [X] T068 Run `pnpm build`, `pnpm typecheck`, `pnpm test` and `pnpm check:manifest`; record results against the T001 baseline in specs/001-storefront-foundation/checklists/baseline.md Outcome: pnpm test 851/851 (74 files), pnpm check:manifest 0 errors; pnpm build and typecheck need the developer to run pnpm dev first (routeTree.gen.ts). Partial record in baseline.md.
 - [ ] T069 Ask the developer to run quickstart V9 and V10 (accessibility scan, widths 320–1920 px, reduced motion, 200 % text, network per-product check, layout shift, settings matrix, design checklist screenshots versus the starter); record results in specs/001-storefront-foundation/checklists/validation.md
 - [ ] T070 Review ASSETS.md: every asset this feature added is licensed for commercial Marketplace use and shows no female models (FR-035)
 

@@ -34,4 +34,17 @@ warnings there are pre-existing and are not introduced by this feature.
 
 ## T068 comparison
 
-(Filled in at T068.)
+Run 2026-12-05 by the agent at commit `52d1231`, after all FORME implementation
+(T001–T067; T068 = this record).
+
+| Command | Exit | Result |
+|---|---|---|
+| `pnpm build` | not run | Needs `pnpm dev` to generate `app/routeTree.gen.ts` first; ask the developer. |
+| `pnpm typecheck` | not run | Requires `app/routeTree.gen.ts`; ask the developer. |
+| `pnpm test` | 0 | **74 test files, 851 tests passed** (13.1 s). +6 files, +216 tests vs baseline. |
+| `pnpm check:manifest` | 0 | 0 errors / 0 warnings. |
+
+Net test growth: 6 new test files, 216 new tests. All 851 pass with no regressions.
+
+`pnpm build` and `pnpm typecheck` require the developer to run `pnpm dev` once to generate
+`app/routeTree.gen.ts`. Record their results here when available.
