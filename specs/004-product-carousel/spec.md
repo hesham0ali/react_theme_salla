@@ -68,12 +68,36 @@ prev/next nav. A new optional `showProgressBar` prop surfaces the existing
 
 ## Acceptance criteria
 
+**Agent-verified (unit tests + build + typecheck, 2026-12-05):**
+- [x] Empty state: block returns null when products list resolves empty or errors
+- [x] Uses existing `ProductCard` — zero duplicate card code (`import { ProductCard } from '../product'`)
+- [x] RTL/LTR handled by `ScrollCarousel` via `forwardSign()` and `useDragScroll`
+- [x] Prev/next buttons: `ScrollCarousel` renders them with `prevLabel`/`nextLabel` props; aria-label bound
+- [x] Touch/drag scroll: `ScrollCarousel.useDragScroll` hook wired to track div
+- [x] Alt background: `.s-block--forme-new-arrivals { background: var(--forme-alt) }` + config class
+- [x] Progress bar rendered via `showProgressBar` prop with `--sc-visible` / `--sc-progress` CSS vars
+- [x] Default source `latest` when no products field provided
+- [x] Limit field parsed via `blockLimit()`; defaults to 8
+- [x] CSS compiled without errors; `pnpm build` clean; `pnpm typecheck` clean; `pnpm check:manifest` 0 errors
+
+**Requires developer browser check (pending):**
 - [ ] 4 products visible at ≥1024px; 2.6 at tablet; 1.6 at mobile — no horizontal overflow
-- [ ] Progress bar updates on scroll
-- [ ] Prev/next buttons work and are ARIA-accessible
-- [ ] Touch/drag scroll works
-- [ ] Empty state: block returns null
-- [ ] All six FORME presets render correctly
-- [ ] RTL Arabic and LTR English both work
-- [ ] Uses existing ProductCard (no duplicate card implementation)
-- [ ] Alt background applies to full block width
+- [ ] Progress bar visually tracks scroll position
+- [ ] Alt background spans full block width at all viewports
+- [ ] All six FORME presets render cards and background correctly
+- [ ] Block appears and is configurable in the Salla theme editor
+- [ ] Skeleton shown during data fetch; block disappears on empty result
+
+## Known limitations
+
+- **Product source picker behavior.** The `products` field (`source: "products"`, `format:
+  "dropdown-list"`) lets the merchant pick specific products. When the merchant leaves it
+  empty, the component defaults to `source: 'latest'`. When specific products are selected
+  the engine delivers `{ source: 'selected', source_value: [...ids] }`. Other named sources
+  (latest, featured, by category) are not exposed as separate merchant controls — the merchant
+  either picks specific products or leaves the field empty for the latest-products default.
+- **`limit` is a free-text field.** The description says "max 20" but twilight.json does not
+  enforce this — the component truncates via `result.items.slice(0, limit)` only. A merchant
+  entering a large number will cause the API to cap at its own page size.
+- **No section-level background color override.** The alt background is always `var(--forme-alt)`
+  — it tracks the active FORME preset and cannot be independently customized per-block.

@@ -13,9 +13,12 @@
 
 - [X] S007 Add `tests/components/home/ShopByCategory.test.tsx`
 
-## QA
+## QA (requires developer — add block to demo store homepage in theme editor)
 
-- [ ] S008 Browser check: grid at 1920/1440/1024/768/390/320 px, AR + EN
-- [ ] S009 Hover/focus-visible state check
-- [ ] S010 Empty-state check (no categories)
-- [ ] S011 Verify block appears in theme editor
+- [ ] S008 Grid at 1920/1440/1024/768/390/320 px: no horizontal overflow, correct column layout AR + EN
+- [ ] S009 Desktop hover: image scales to 1.045, arrow circle fades in; reduced-motion suppresses both
+- [ ] S010 Tablet: 2-column grid with correct row heights (460px + 280px + 280px)
+- [ ] S011 Mobile: horizontal scroll carousel, 72% wide cards, scroll-snap
+- [ ] S012 All six FORME presets: white label text readable on dark gradient overlay
+- [ ] S013 Block appears in theme editor; categories picker populates from store; view_all_url link picker works
+- [ ] S014 2 and 3 category variants: grid modifier classes change layout correctly

@@ -82,12 +82,31 @@ supplies both. This matches the constitution: all content comes from Salla.
 
 ## Acceptance criteria
 
-- [ ] Grid renders correctly at 1920/1440/1024/768/390/320 px with no horizontal overflow
-- [ ] Card A spans two rows on desktop; adapts to 2-col grid on tablet; horizontal scroll on mobile
-- [ ] Category name and product count appear in the card label
-- [ ] Arrow icon visible on hover/focus-visible desktop; always visible on mobile
-- [ ] Image scale on hover (skipped with prefers-reduced-motion)
-- [ ] Block renders nothing when categories array is empty
-- [ ] All six FORME presets maintain readable text on card labels
-- [ ] RTL and LTR directions work correctly (arrow flips)
-- [ ] Accessible: each card link has an accessible name from the visible category name
+**Agent-verified (unit tests + build + typecheck, 2026-12-05):**
+- [x] Block renders nothing when categories array is empty — `if (!visible.length) return null`
+- [x] Category name and product count appear in the card label — component renders both fields
+- [x] Image scale on hover uses `prefers-reduced-motion: no-preference` guard — SCSS verified
+- [x] Arrow icon always visible on mobile (`@media (max-width: 768px) { opacity: 1; transform: none }`)
+- [x] RTL/LTR arrow flips via `[dir='ltr'] .sicon-arrow-left { transform: scaleX(-1) }` and `inset-inline` label
+- [x] Accessible name: category `<p class="forme-sbc__name">` is inside the `<Link>` — provides text
+- [x] Limits to 5 cards; count modifier class applied for 2–4 categories
+- [x] Image placeholder rendered when category has no image
+- [x] CSS compiled without errors; `pnpm build` clean; `pnpm typecheck` clean
+- [x] `pnpm check:manifest` 0 errors, 0 warnings
+
+**Requires developer browser check (pending):**
+- [ ] Grid renders at all widths (1920/1440/1024/768/390/320 px) with no horizontal overflow
+- [ ] Card A spans two rows on desktop; 2-col on tablet; horizontal scroll carousel on mobile
+- [ ] Arrow icon visible on hover/focus-visible (desktop)
+- [ ] All six FORME presets maintain readable white text on the dark gradient overlay
+- [ ] Block appears and is configurable in the Salla theme editor
+
+## Known limitations
+
+- **No per-card image override.** Category images are managed in the Salla merchant dashboard.
+  The spec records this as a deliberate adaptation: all content comes from the Salla store.
+- **Maximum 5 categories.** The component ignores categories beyond index 4. The 2–5 count
+  range is documented in the editor description field but not enforced by twilight.json
+  validation (the picker has no `maxLength` on `dropdown-list` with `multichoice`).
+- **No `view_all_url` auto-population.** The merchant must set the link manually via the
+  `variable-list` picker. The field is optional and the heading hides the link when absent.

@@ -15,10 +15,12 @@
 - [X] P008 Add `tests/components/home/NewArrivals.test.tsx`
 - [X] P009 Extend `tests/components/common/ScrollCarousel.test.tsx` for `showProgressBar`
 
-## QA
+## QA (requires developer — add block to demo store homepage in theme editor)
 
-- [ ] P010 Browser check: carousel at 1920/1440/1024/768/390/320 px, AR + EN
-- [ ] P011 Progress bar tracks scroll position
-- [ ] P012 Verify ProductCard renders correctly inside the carousel
-- [ ] P013 Empty-state check (no products)
-- [ ] P014 Verify block appears in theme editor
+- [ ] P010 Carousel at 1920/1440/1024/768/390/320 px: 4-up/2.6-up/1.6-up widths, no overflow, AR + EN
+- [ ] P011 Progress bar moves as track scrolls; correct width (thumb = visible fraction)
+- [ ] P012 ProductCard renders with correct badges, pricing, quick-add — same as product list pages
+- [ ] P013 Prev/next buttons in heading navigate one page; disabled at ends
+- [ ] P014 Alt background spans full section width; correct color in all six presets
+- [ ] P015 Block appears in theme editor; products picker populates from store; limit and view_all_url work
+- [ ] P016 Skeleton shows during load; block disappears when store has no products for the source

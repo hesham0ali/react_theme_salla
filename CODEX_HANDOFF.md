@@ -1,129 +1,182 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-05 (session 3)
+**Updated:** 2026-12-05 (session 3 — checkpoint)
 **Branch:** `001-storefront-foundation`
-**Verified predecessor:** `3942496`
-**Latest implementation commit:** see below
+**Latest commit:** `4ea5c07` + one-line cleanup (unused import removal)
+**Push status:** remote up to date after session-3 push
+**Working tree:** clean (all changes committed and pushed)
 **Do not merge or force-push `main`.**
 
-## Current implementation state
+---
 
-The Storefront Foundation implementation is stable: FORME tokens and six presets, product cards,
-header/navigation, footer, mobile bottom navigation/account sheet, real Salla commerce entry
-points, and the completed Hero block are present.
+## Automated check results (session 3 final, 2026-12-05)
 
-**New in session 3 (2026-12-05):**
-- `forme-shop-by-category` home block: asymmetric 5-card category grid (desktop) → 2-col
-  grid (tablet) → horizontal scroll carousel (mobile). Merchant picks 2–5 categories from
-  the Salla categories picker. Implements the FORME reference design exactly.
-- `forme-new-arrivals` home block: horizontal product carousel with `--alt` section
-  background, scroll-progress bar, and eyebrow + heading. Reuses `ProductCard` and
-  `ScrollCarousel`. `showProgressBar` prop added to `ScrollCarousel`.
-- 879/879 tests pass across 76 files. Build clean. Manifest 0 errors.
+| Check | Result |
+|---|---|
+| `pnpm typecheck` | ✓ 0 errors |
+| `pnpm test` | ✓ 879/879 across 76 files |
+| `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified in baseline.md) |
+| `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 
-Claude's two uncommitted footer files were preserved. The fix replaces opacity-muted Tax Number
-and SBC “Trusted by” captions with the palette's contrast-corrected `--forme-muted` token at full
-opacity. A compiled-SCSS regression test now guards it.
+---
 
-## Verified in this recovery
+## Implemented blocks
 
-- `pnpm test`: 852/852 across 74 files; the final baseline is recorded in
-  `specs/001-storefront-foundation/checklists/baseline.md`.
-- `pnpm typecheck`: pass.
-- `pnpm build`: pass; existing best-practice warnings remain documented.
-- `pnpm check:manifest`: 0 errors, 0 warnings.
-- T034 retained cart: badge 4, three lines, product `2106933489` appears once at quantity 2.
-- Isolated Chrome matrix: AR/EN home + latest-products at 1440, 768 and 390; 12/12 structural
-  audits pass with exact document widths. Machine-readable evidence is under
-  `specs/001-storefront-foundation/checklists/evidence/t069/`; unlicensed preview captures were
-  deliberately not retained.
-- 390px interactions: RTL start-edge drawer, Escape close, account sheet and Salla search pass.
-- Sticky CSS mechanism: `position: fixed; top: 0; z-index: 40` with the real state class. The
-  active preview setting is off, so automatic setting integration is not claimed.
-- Mobile footer: visible; at full scroll the copyright row clears the bottom nav by 88.27px.
-- T070 repository feature asset review passes for the original no-people SVG placeholder.
+### Block 003 — Shop by Category (`home.forme-shop-by-category`)
 
-Machine-readable browser evidence:
-`specs/001-storefront-foundation/checklists/evidence/t069/storefront-foundation-qa.json`.
+**Files:**
+- `app/components/home/ShopByCategory.tsx`
+- `app/styles/04-components/home-blocks.scss` (`.forme-sbc` block, appended)
+- `specs/003-shop-by-category/spec.md` and `tasks.md`
+- Tests: `tests/components/home/ShopByCategory.test.tsx` (14 tests, all pass)
 
-## Task status
+**Merchant settings:**
 
-Completed in this recovery:
+| Field id | type / format | multilanguage | required | default | purpose |
+|---|---|---|---|---|---|
+| `eyebrow` | string / text | ✓ | no | — | Optional small label above the heading |
+| `title` | string / text | ✓ | no | — | Section h2 |
+| `view_all_url` | items / variable-list | — | no | `[]` | Optional "View all" link in heading |
+| `categories` | items / dropdown-list | — | **yes** | — | 2–5 Salla categories (source: `categories`) |
 
-- T034 — retained-session quantity validation.
-- T070 — Storefront Foundation repository-asset licence review.
+**Data source:** Salla native category picker (`source: "categories"`, `multichoice: true`,
+`searchable: true`). The engine delivers each selected category as `{ id, name, url, image,
+products_count, icon }`. Category images and names come directly from the merchant's
+Salla dashboard — no per-card overrides.
 
-Closed by agent verification in session 2 (2026-12-05):
-- **T044 partial**: announcement 0-ad, sticky mechanism, logo sizing (max-width/object-fit/
-  sr-only accessible name), reduced-motion CSS, mobile keyboard AR/EN at 390px and 320px.
-- **T050 partial**: mobile drawer at 320px AR and EN — opens from inline-start, Escape closes,
-  aria-expanded toggles. Combined with prior 390px pass: viewport checks done.
-- **T069 partial**: extended responsive coverage 320px/1024px/1920px (scrollWidth===pageWidth
-  for all 6 locale×viewport combinations); reduced-motion emulated.
+**Limitations:**
+- Maximum 5 categories displayed; the component ignores any beyond index 4.
+- The `categories` field has `required: true` but twilight.json does not enforce a maximum count
+  via `dropdown-list`; the display limit is enforced by `categories.slice(0, 5)` only.
+- No per-card image, title, or URL override — all content is from the Salla category entity.
+- The view_all_url must be set manually; there is no auto-population from the first category's URL.
 
-Still open (configuration/auth/manual evidence required):
+**Responsive layout:**
 
-- T044 — active announcements (configure ≥ 2 ads in demo store); `header_layout: default`
-  mega-menu keyboard (Tab into panel, Escape from panel); actual sticky scroll-trigger with
-  `header_is_sticky: true`; signed-in wishlist badge count.
-- T050 — settings variants: `mobile_bottom_nav: false` and Categories-tab disabled in theme
-  editor.
-- T055 — signed-in wishlist plus configured language, currency and scope switchers.
-- T060 — `footer_is_dark: false` light mode; `mobile_bottom_nav: false` footer padding; direct
-  inSheet widget inspection.
-- T064 — complete live theme-editor matrix for six presets/custom values and related scheme/logo
-  settings.
-- T069 — 200% text zoom, layout-shift, per-product network, full design comparison with
-  screenshots, and a newly recorded independent axe run.
+| Viewport | Behaviour |
+|---|---|
+| > 992px desktop | Asymmetric grid: `1.25fr 1fr 1fr × 2 rows (360px each)`; card A spans both rows |
+| 480–992px tablet | 2-col grid: row 1 = 440px (A, B), rows 2–3 = 280px (C, D), row 3 = E full width |
+| < 480px mobile | Horizontal scroll carousel, 72% wide cards, `aspect-ratio: 3/4`, scroll-snap |
+
+**CSS modifier for count variants:** `.forme-sbc__grid--2`, `--3`, `--4`, `--5` (automatically applied).
+
+---
+
+### Block 004 — New Arrivals Carousel (`home.forme-new-arrivals`)
+
+**Files:**
+- `app/components/home/NewArrivals.tsx`
+- `app/styles/04-components/home-blocks.scss` (`.forme-na` block + `.scroll-carousel__progress-*`)
+- `app/components/common/ScrollCarousel.tsx` (added `showProgressBar?: boolean` prop)
+- `specs/004-product-carousel/spec.md` and `tasks.md`
+- Tests: `tests/components/home/NewArrivals.test.tsx` (8 tests) + 4 new `ScrollCarousel` tests
+
+**Merchant settings:**
+
+| Field id | type / format | multilanguage | required | default | purpose |
+|---|---|---|---|---|---|
+| `eyebrow` | string / text | ✓ | no | — | Optional small label above the heading |
+| `title` | string / text | ✓ | no | — | Section h2 |
+| `products` | items / dropdown-list | — | no | `[]` | Specific products (source: `products`); empty → `latest` |
+| `limit` | string / text | — | no | `"8"` | Number of products to display |
+| `display_all_url` | items / variable-list | — | no | `[]` | Optional "View all" link in heading |
+
+**Data source:** `product.queries.list()` from the engine API (`@salla.sa/twilight-theme-engine/api/product`).
+When the merchant leaves `products` empty the component falls back to `source: 'latest'`. When specific
+products are selected the engine delivers `{ source: 'selected', source_value: [...ids] }`.
+Supported `ProductsListSource` values: `'brands' | 'categories' | 'json' | 'latest' | 'offers' |
+'recently' | 'related' | 'selected' | 'tags' | 'top-rated' | 'sales' | 'best_selling'` and others.
+
+**Limitations:**
+- Only `latest` and merchant-selected products are exposed through the editor UI. Other sources
+  (`categories`, `tags`, etc.) require manual twilight.json modification — they are not
+  supported merchant-facing configuration in this release.
+- The `limit` field is free-text and not range-validated in twilight.json; the API caps at its own
+  page size regardless.
+- The alt background (`var(--forme-alt)`) is fixed to the active FORME preset; it cannot be
+  customized per-block independently.
+
+**Slide widths:**
+
+| Viewport | Visible cards |
+|---|---|
+| > 992px desktop | 4 |
+| 768–992px tablet | 2.6 (peek of third) |
+| 480–768px narrow tablet | 2.2 |
+| < 480px mobile | 1.6 (peek of second) |
+
+**Progress bar:** `.scroll-carousel__progress-bar` / `.scroll-carousel__progress-thumb` using CSS
+variables `--sc-visible` (thumb width fraction) and `--sc-progress` (0–1 position). Hidden on
+mobile (`< 480px`; `CarouselDots` already serves mobile). Transition: `0.4s var(--forme-ease)`.
+
+---
+
+## Storefront Foundation task status
+
+### Completed (all sessions)
+
+- T034 — retained-session quantity validation (session 1)
+- T070 — repository-asset licence review (session 1)
+- T035–T043, T045–T049, T051–T054, T056–T059, T061–T068 — header/footer/mobile implementation
+  and unit tests (sessions 1–2)
+- T044 partial — announcement 0-ad, sticky mechanism CSS, logo sizing, reduced-motion CSS,
+  mobile keyboard AR/EN at 390px and 320px (session 2)
+- T050 partial — mobile drawer at 320px AR and EN (session 2)
+- T069 partial — 320px/1024px/1920px responsive; reduced-motion emulated (session 2)
+
+### Still open — requires developer in theme editor / browser
+
+**Foundation (T044/T050/T055/T060/T064/T069):**
+
+| Task | What is still needed |
+|---|---|
+| T044 | ≥ 2 active announcements in demo store (prev/next, merchant colours); `header_layout: default` → mega-menu Tab/Escape; `header_is_sticky: true` → actual scroll-trigger; signed-in wishlist badge count |
+| T050 | Settings variants: `mobile_bottom_nav: false`; Categories tab disabled |
+| T055 | Signed-in flow: wishlist count, language/currency switchers |
+| T060 | `footer_is_dark: false` (light mode); `mobile_bottom_nav: false` footer clearance; inSheet widgets |
+| T064 | Full preset/custom-colour matrix in theme editor (all 6 presets, custom low-contrast, both accent sources) |
+| T069 | Browser zoom 200%; independent axe run; layout-shift (CLS) DevTools recording; design checklist screenshots vs. starter |
+
+**New blocks (S008–S014, P010–P016):**
+
+| Task | What is needed |
+|---|---|
+| S008–S014 | Add `forme-shop-by-category` to demo store homepage; verify grid at all widths; hover, tablet, mobile, preset matrix, theme editor |
+| P010–P016 | Add `forme-new-arrivals` to demo store homepage; verify carousel widths, progress bar, ProductCard, alt background, theme editor |
+
+---
 
 ## Release blockers and known external issues
 
-- The current local preview Hero image contains a background female figure. It is merchant/editor
-  preview data, not a shipped theme asset, but it cannot be used in partner-supplied preview or
-  Marketplace material. Replace it and document every Marketplace/preview image in `ASSETS.md`.
-- Preview imagery generally has not been licensed for Marketplace use.
-- Engine development warning: uncached `useWishlist` `getServerSnapshot` (already classified in
-  research R13). Do not mask it in theme code.
-- Owner Chrome pre-hydration modification issue remains external; clean Chrome has no hydration
-  mismatch and one SDK script.
-- Product-page backlog remains out of Foundation scope: 3D poster fallback, notify/buy-now form
-  lookups, intermittent comments error, and recommendations 403.
-- Engine web components reuse `salla-modal`/`contact-slot` ids. Earlier axe runs reported zero
-  violations; the structural runner records but does not treat these engine-owned ids as a theme
-  regression.
+- **Hero preview image**: the current local preview contains a background female figure. It is
+  merchant/editor preview data only, not a shipped asset. Must be replaced before partner
+  preview or Marketplace submission. Record all Marketplace images in `ASSETS.md`.
+- **Preview imagery**: not yet licensed for Marketplace use. Release gate documented in
+  `specs/001-storefront-foundation/quickstart.md` (Release gate section).
+- **Engine `useWishlist` `getServerSnapshot` warning**: development-mode engine warning, already
+  classified in research R13. Not a theme regression; do not mask in theme code.
+- **Product-page backlog** (out of Foundation scope): 3D poster fallback, notify/buy-now form
+  lookups, intermittent comments error, recommendations 403.
+- **Engine duplicate ids**: `salla-modal` / `contact-slot` reused by engine web components. Zero
+  axe violations reported in prior runs; not a theme issue.
 
-## New blocks — merchant settings summary
+---
 
-### forme-shop-by-category
-| twilight.json field id | type | purpose |
-|---|---|---|
-| `eyebrow` | string/text, multilanguage | Optional label above h2 |
-| `title` | string/text, multilanguage | Section heading |
-| `view_all_url` | items/variable-list | Optional "View all" link |
-| `categories` | items/dropdown-list, source:categories | 2–5 Salla categories |
+## Exact next action for the next session
 
-### forme-new-arrivals
-| twilight.json field id | type | purpose |
-|---|---|---|
-| `eyebrow` | string/text, multilanguage | Optional label above h2 |
-| `title` | string/text, multilanguage | Section heading |
-| `products` | items/dropdown-list, source:products | Products (empty → latest) |
-| `limit` | string/text | Product count (default 8) |
-| `display_all_url` | items/variable-list | Optional "View all" link |
+1. Open the demo store theme editor and add `forme-shop-by-category` to the homepage. Select
+   3–5 store categories. Verify the asymmetric grid at desktop and mobile. Record results in
+   `specs/003-shop-by-category/tasks.md` items S008–S014.
 
-## Exact next action
+2. Add `forme-new-arrivals` to the homepage. Verify carousel, progress bar, and product cards.
+   Record results in `specs/004-product-carousel/tasks.md` items P010–P016.
 
-**New blocks — browser QA (priority, do in theme editor):**
-1. Add a `forme-shop-by-category` block to the homepage; select 2–5 categories. Verify the
-   asymmetric grid at 1440px and 390px; verify hover image scale and arrow icon.
-2. Add a `forme-new-arrivals` block; verify carousel scroll, progress bar, and product cards.
-3. Test both blocks with all six FORME presets and in dark/light mode.
+3. While in the theme editor, also complete Foundation tasks T044 (announcements + mega menu),
+   T050 (mobile_bottom_nav off), T055 (signed-in), T060 (light footer), T064 (preset matrix).
 
-**Foundation QA (still open):**
-1. **T044** — Add ≥ 2 active announcements; switch `header_layout` to `default`; enable
-   `header_is_sticky: true`. Sign in and add wishlist item to verify badge count.
-2. **T050** — Toggle `mobile_bottom_nav: false` and Categories-tab disabled variants.
-3. **T055** — Signed-in wishlist plus language/currency switchers.
-4. **T060** — `footer_is_dark: false` light mode; `mobile_bottom_nav: false`; inSheet widgets.
-5. **T064** — Full preset/custom matrix in theme editor.
-6. **T069** — 200% zoom, independent axe run, CLS, design comparison screenshots.
+4. After browser QA is recorded, run `pnpm test` and `pnpm build` once more to confirm the
+   clean baseline, then push a final checkpoint commit.
+
+Do not start the next homepage block (Promo tiles or Story section) until S008–S014 and
+P010–P016 are recorded as complete.
