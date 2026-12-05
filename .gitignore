@@ -10,3 +10,6 @@ coverage/
 tsconfig.tsbuildinfo
 .tanstack/
 app/routeTree.gen.ts
+*.log
+twilight.preview.json
+twilight-preview-assets/
