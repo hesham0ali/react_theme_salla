@@ -246,7 +246,9 @@
       "required": false,
       "value": true,
       "selected": true,
-      "groups": ["header"]
+      "groups": [
+        "header"
+      ]
     },
     {
       "id": "mobile_bottom_nav_categories",
@@ -258,7 +260,9 @@
       "required": false,
       "value": true,
       "selected": true,
-      "groups": ["header"],
+      "groups": [
+        "header"
+      ],
       "conditions": [
         {
           "id": "mobile_bottom_nav",
@@ -277,7 +281,9 @@
       "required": false,
       "value": false,
       "selected": false,
-      "groups": ["header"]
+      "groups": [
+        "header"
+      ]
     },
     {
       "type": "boolean",
@@ -800,15 +806,49 @@
               "format": "dropdown-list",
               "required": false,
               "source": "Manual",
-              "selected": [{"label": "رابط مخصص", "value": "custom", "key": "cta-dest-custom"}],
+              "selected": [
+                {
+                  "label": "رابط مخصص",
+                  "value": "custom",
+                  "key": "cta-dest-custom"
+                }
+              ],
               "options": [
-                {"label": "رابط مخصص (أدخل الرابط أدناه)", "value": "custom", "key": "cta-dest-custom"},
-                {"label": "جميع المنتجات (/products)", "value": "products", "key": "cta-dest-products"},
-                {"label": "الأقسام والفئات (/categories)", "value": "categories", "key": "cta-dest-categories"},
-                {"label": "الماركات (/brands)", "value": "brands", "key": "cta-dest-brands"},
-                {"label": "صفحة تواصل معنا (/contact)", "value": "contact", "key": "cta-dest-contact"},
-                {"label": "مدونة المتجر (/blog)", "value": "blog", "key": "cta-dest-blog"},
-                {"label": "تسجيل الدخول / حسابي (/account)", "value": "account", "key": "cta-dest-account"}
+                {
+                  "label": "رابط مخصص (أدخل الرابط أدناه)",
+                  "value": "custom",
+                  "key": "cta-dest-custom"
+                },
+                {
+                  "label": "جميع المنتجات (/products)",
+                  "value": "products",
+                  "key": "cta-dest-products"
+                },
+                {
+                  "label": "الأقسام والفئات (/categories)",
+                  "value": "categories",
+                  "key": "cta-dest-categories"
+                },
+                {
+                  "label": "الماركات (/brands)",
+                  "value": "brands",
+                  "key": "cta-dest-brands"
+                },
+                {
+                  "label": "صفحة تواصل معنا (/contact)",
+                  "value": "contact",
+                  "key": "cta-dest-contact"
+                },
+                {
+                  "label": "مدونة المتجر (/blog)",
+                  "value": "blog",
+                  "key": "cta-dest-blog"
+                },
+                {
+                  "label": "تسجيل الدخول / حسابي (/account)",
+                  "value": "account",
+                  "key": "cta-dest-account"
+                }
               ],
               "description": "اختر وجهة سريعة أو اختر «رابط مخصص» وأدخل الرابط يدوياً أدناه."
             },
@@ -830,15 +870,49 @@
               "format": "dropdown-list",
               "required": false,
               "source": "Manual",
-              "selected": [{"label": "رابط مخصص", "value": "custom", "key": "cta2-dest-custom"}],
+              "selected": [
+                {
+                  "label": "رابط مخصص",
+                  "value": "custom",
+                  "key": "cta2-dest-custom"
+                }
+              ],
               "options": [
-                {"label": "رابط مخصص (أدخل الرابط أدناه)", "value": "custom", "key": "cta2-dest-custom"},
-                {"label": "جميع المنتجات (/products)", "value": "products", "key": "cta2-dest-products"},
-                {"label": "الأقسام والفئات (/categories)", "value": "categories", "key": "cta2-dest-categories"},
-                {"label": "الماركات (/brands)", "value": "brands", "key": "cta2-dest-brands"},
-                {"label": "صفحة تواصل معنا (/contact)", "value": "contact", "key": "cta2-dest-contact"},
-                {"label": "مدونة المتجر (/blog)", "value": "blog", "key": "cta2-dest-blog"},
-                {"label": "تسجيل الدخول / حسابي (/account)", "value": "account", "key": "cta2-dest-account"}
+                {
+                  "label": "رابط مخصص (أدخل الرابط أدناه)",
+                  "value": "custom",
+                  "key": "cta2-dest-custom"
+                },
+                {
+                  "label": "جميع المنتجات (/products)",
+                  "value": "products",
+                  "key": "cta2-dest-products"
+                },
+                {
+                  "label": "الأقسام والفئات (/categories)",
+                  "value": "categories",
+                  "key": "cta2-dest-categories"
+                },
+                {
+                  "label": "الماركات (/brands)",
+                  "value": "brands",
+                  "key": "cta2-dest-brands"
+                },
+                {
+                  "label": "صفحة تواصل معنا (/contact)",
+                  "value": "contact",
+                  "key": "cta2-dest-contact"
+                },
+                {
+                  "label": "مدونة المتجر (/blog)",
+                  "value": "blog",
+                  "key": "cta2-dest-blog"
+                },
+                {
+                  "label": "تسجيل الدخول / حسابي (/account)",
+                  "value": "account",
+                  "key": "cta2-dest-account"
+                }
               ]
             },
             {
@@ -2895,6 +2969,153 @@
           "searchable": true,
           "minLength": 1,
           "maxLength": 10
+        }
+      ]
+    },
+    {
+      "key": "f3a1b2c4-d5e6-7890-abcd-ef1234567890",
+      "title": {
+        "en": "Shop by Category",
+        "ar": "تسوق حسب التصنيف"
+      },
+      "icon": "sicon-category",
+      "path": "home.forme-shop-by-category",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "sbc-desc",
+          "value": "<div><p>يعرض بطاقات التصنيفات في شبكة غير متماثلة على سطح المكتب وكاروسيل أفقي على الجوال.</p></div>"
+        },
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص صغير فوق العنوان (اختياري)",
+          "multilanguage": true,
+          "value": null,
+          "required": false,
+          "format": "text",
+          "placeholder": "مجموعاتنا",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "عنوان القسم",
+          "multilanguage": true,
+          "value": null,
+          "required": false,
+          "format": "text",
+          "placeholder": "تسوق حسب التصنيف",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "id": "view_all_url",
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "رابط 'عرض الكل' (اختياري)",
+          "value": [],
+          "required": false,
+          "format": "variable-list",
+          "description": "عند ترك الحقل فارغاً يُخفى زر 'عرض الكل'"
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "icon": "sicon-category",
+          "label": "التصنيفات (اختر 2–5)",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": true,
+          "searchable": true,
+          "required": true,
+          "format": "dropdown-list",
+          "description": "يُعرض حتى 5 تصنيفات في الشبكة. يستخدم صورة التصنيف واسمه من لوحة التحكم."
+        }
+      ]
+    },
+    {
+      "key": "a1b2c3d4-e5f6-7890-1234-abcdef567890",
+      "title": {
+        "en": "New Arrivals Carousel",
+        "ar": "وصل حديثاً – كاروسيل"
+      },
+      "icon": "sicon-products",
+      "path": "home.forme-new-arrivals",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "na-desc",
+          "value": "<div><p>كاروسيل أفقي للمنتجات مع خلفية بديلة وشريط تقدم للتمرير.</p></div>"
+        },
+        {
+          "id": "eyebrow",
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص صغير فوق العنوان (اختياري)",
+          "multilanguage": true,
+          "value": null,
+          "required": false,
+          "format": "text",
+          "placeholder": "جديدنا",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "عنوان القسم",
+          "multilanguage": true,
+          "value": null,
+          "required": false,
+          "format": "text",
+          "placeholder": "وصل حديثاً",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "id": "products",
+          "type": "items",
+          "icon": "sicon-products",
+          "label": "المنتجات",
+          "selected": [],
+          "options": [],
+          "source": "products",
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "format": "dropdown-list",
+          "description": "اترك فارغاً لعرض أحدث المنتجات تلقائياً"
+        },
+        {
+          "id": "limit",
+          "type": "string",
+          "icon": "sicon-counter",
+          "label": "عدد المنتجات المعروضة",
+          "value": "8",
+          "required": false,
+          "format": "text",
+          "placeholder": "8",
+          "description": "الحد الأقصى 20 منتجاً"
+        },
+        {
+          "id": "display_all_url",
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "رابط 'عرض الكل' (اختياري)",
+          "value": [],
+          "required": false,
+          "format": "variable-list",
+          "description": "عند ترك الحقل فارغاً يُخفى زر 'عرض الكل'"
         }
       ]
     }

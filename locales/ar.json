@@ -122,5 +122,8 @@
   "blocks.hero.go_slide": "الانتقال إلى الشريحة {n}",
   "blocks.hero.prev": "الشريحة السابقة",
   "blocks.hero.next": "الشريحة التالية",
-  "blocks.hero.nav": "التنقل بين الشرائح"
+  "blocks.hero.nav": "التنقل بين الشرائح",
+  "blocks.home.products_count": "{{count}} منتج",
+  "blocks.home.shop_by_category": "تسوق حسب التصنيف",
+  "blocks.home.new_arrivals": "وصل حديثاً"
 }

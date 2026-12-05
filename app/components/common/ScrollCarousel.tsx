@@ -17,6 +17,8 @@ export interface ScrollCarouselProps {
   nextLabel: string;
   /** Scroll forward one slide on a timer, back to the start at the end. Off by default. */
   autoPlay?: boolean;
+  /** Show a thin progress bar below the track on desktop (hidden when every slide fits). */
+  showProgressBar?: boolean;
 }
 
 /** One slide and the gap after it. */
@@ -83,6 +85,7 @@ export function ScrollCarousel({
   prevLabel,
   nextLabel,
   autoPlay = false,
+  showProgressBar = false,
 }: ScrollCarouselProps) {
   const { t } = useTranslation();
   const track = useRef<HTMLDivElement>(null);
@@ -212,6 +215,23 @@ export function ScrollCarousel({
       </div>
 
       <CarouselDots track={track} visible={rail?.visible ?? 1} progress={rail?.progress ?? 0} />
+
+      {showProgressBar && rail && !rail.fits && (
+        <div
+          className="scroll-carousel__progress-bar"
+          aria-hidden="true"
+        >
+          <span
+            className="scroll-carousel__progress-thumb"
+            style={
+              {
+                '--sc-visible': rail.visible,
+                '--sc-progress': rail.progress,
+              } as React.CSSProperties
+            }
+          />
+        </div>
+      )}
 
       {!heading && nav && <div className="scroll-carousel__foot">{nav}</div>}
     </div>

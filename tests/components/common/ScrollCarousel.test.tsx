@@ -131,10 +131,42 @@ describe('ScrollCarousel layout', () => {
     expect(container.querySelector('.scroll-carousel__foot .scroll-carousel__nav')).toBeTruthy();
   });
 
-  it('has no progress bar', () => {
+  it('has no progress bar by default', () => {
     layout({ scrollWidth: 800, clientWidth: 400 });
     const { container } = carousel();
-    expect(container.querySelector('[class*="progress"]')).toBeNull();
+    expect(container.querySelector('.scroll-carousel__progress-bar')).toBeNull();
+  });
+
+  it('shows progress bar when showProgressBar is true and row scrolls', () => {
+    layout({ scrollWidth: 800, clientWidth: 400 });
+    const { container } = render(
+      <ScrollCarousel prevLabel="Prev" nextLabel="Next" showProgressBar>
+        {slides(8)}
+      </ScrollCarousel>
+    );
+    expect(container.querySelector('.scroll-carousel__progress-bar')).toBeTruthy();
+    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeTruthy();
+  });
+
+  it('does not show progress bar when showProgressBar is true but all slides fit', () => {
+    layout({ scrollWidth: 400, clientWidth: 400 });
+    const { container } = render(
+      <ScrollCarousel prevLabel="Prev" nextLabel="Next" showProgressBar>
+        {slides(4)}
+      </ScrollCarousel>
+    );
+    expect(container.querySelector('.scroll-carousel__progress-bar')).toBeNull();
+  });
+
+  it('progress bar is aria-hidden', () => {
+    layout({ scrollWidth: 800, clientWidth: 400 });
+    const { container } = render(
+      <ScrollCarousel prevLabel="Prev" nextLabel="Next" showProgressBar>
+        {slides(8)}
+      </ScrollCarousel>
+    );
+    const bar = container.querySelector('.scroll-carousel__progress-bar');
+    expect(bar?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('keeps the title in place but hides the arrows until the row is measured', () => {

@@ -1716,3 +1716,468 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     @apply mt-2 text-sm leading-relaxed text-gray-500 line-clamp-2 lg:mt-3 lg:text-base;
   }
 }
+
+// ─── ScrollCarousel: progress bar (used by forme-new-arrivals) ───────────────
+
+.scroll-carousel__progress-bar {
+  margin-top: 24px;
+  height: 2px;
+  background: var(--forme-border);
+  position: relative;
+  overflow: hidden;
+
+  @media (max-width: 480px) {
+    display: none; // mobile uses CarouselDots instead
+  }
+}
+
+.scroll-carousel__progress-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--sc-visible, 1) * 100%);
+  inset-inline-start: calc(
+    var(--sc-progress, 0) * (100% - var(--sc-visible, 1) * 100%)
+  );
+  background: var(--forme-text);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inset-inline-start 0.4s var(--forme-ease),
+      width 0.4s var(--forme-ease);
+  }
+}
+
+// ─── Shop by Category ────────────────────────────────────────────────────────
+
+.s-block--forme-shop-by-category {
+  .container {
+    padding-block: 0;
+  }
+}
+
+.forme-sbc {
+  // Section heading
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+
+    @media (max-width: 768px) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__head-l {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__head-r {
+    display: flex;
+    align-items: center;
+  }
+
+  &__eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forme-accent-text);
+  }
+
+  &__title {
+    font-family: var(--salla-font-heading, inherit);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--forme-text);
+    text-wrap: balance;
+
+    @media (max-width: 768px) {
+      font-size: 28px;
+    }
+  }
+
+  &__view-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forme-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--forme-accent);
+    }
+  }
+
+  // ── Grid ──────────────────────────────────────────────────────────────────
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    grid-template-rows: 360px 360px;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    &--a { grid-row: 1 / 3; }
+    &--b { grid-column: 2; grid-row: 1; }
+    &--c { grid-column: 2; grid-row: 2; }
+    &--d { grid-column: 3; grid-row: 1; }
+    &--e { grid-column: 3; grid-row: 2; }
+  }
+
+  // When fewer than 5 categories: last slot fills remaining space
+  &__grid--4 {
+    .forme-sbc__item--d { grid-column: 3; grid-row: 1 / 3; }
+  }
+
+  &__grid--3 {
+    grid-template-columns: 1.25fr 1fr;
+    .forme-sbc__item--c { grid-column: 2; grid-row: 1 / 3; }
+  }
+
+  &__grid--2 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 440px;
+    .forme-sbc__item--a,
+    .forme-sbc__item--b { grid-row: 1; }
+  }
+
+  // ── Card ──────────────────────────────────────────────────────────────────
+
+  &__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--forme-alt);
+    color: #fff; // always white — on dark overlay
+    isolation: isolate;
+
+    // Bottom gradient overlay
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(15, 14, 12, 0.5),
+        rgba(15, 14, 12, 0) 50%
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    // Image hover scale
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover .forme-sbc__img,
+      &:focus-visible .forme-sbc__img {
+        transform: scale(1.045);
+      }
+    }
+
+    // Arrow visible on hover / focus-visible
+    &:hover .forme-sbc__go,
+    &:focus-visible .forme-sbc__go {
+      opacity: 1;
+      transform: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--forme-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__img,
+  &__img-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--forme-alt);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 1.1s var(--forme-ease);
+    }
+  }
+
+  &__label {
+    position: absolute;
+    inset-inline: 24px;
+    bottom: 20px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+
+    @media (max-width: 480px) {
+      inset-inline: 14px;
+      bottom: 12px;
+    }
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+
+    // Card A gets a larger name
+    .forme-sbc__item--a & {
+      font-size: 40px;
+
+      @media (max-width: 992px) {
+        font-size: 32px;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      font-size: 24px;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 22px;
+    }
+  }
+
+  &__meta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+
+  &__go {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transform: translateX(-6px);
+    opacity: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 0.3s var(--forme-ease),
+        transform 0.4s var(--forme-ease);
+    }
+
+    // Always visible on touch screens
+    @media (max-width: 768px) {
+      opacity: 1;
+      transform: none;
+    }
+
+    // RTL flips the arrow direction
+    [dir='rtl'] & {
+      transform: translateX(6px);
+
+      @media (max-width: 768px) {
+        transform: none;
+      }
+    }
+
+    .sicon-arrow-left {
+      display: block;
+      line-height: 1;
+    }
+
+    // LTR: flip arrow to point right
+    [dir='ltr'] & .sicon-arrow-left {
+      transform: scaleX(-1);
+    }
+  }
+
+  // ── Tablet (768–992px): 2-col grid ────────────────────────────────────────
+
+  @media (max-width: 992px) {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 440px 280px 280px;
+    }
+
+    &__item {
+      &--a { grid-column: 1; grid-row: 1; }
+      &--b { grid-column: 2; grid-row: 1; }
+      &--c { grid-column: 1; grid-row: 2; }
+      &--d { grid-column: 2; grid-row: 2; }
+      &--e { grid-column: 1 / 3; grid-row: 3; }
+    }
+
+    // Reset the 4/3/2 count overrides on tablet — the base layout handles them
+    &__grid--4,
+    &__grid--3 {
+      .forme-sbc__item--d { grid-column: 2; grid-row: 2; grid-row-end: auto; }
+      .forme-sbc__item--c { grid-column: 1; grid-row-end: auto; }
+    }
+  }
+
+  // ── Mobile (< 480px): horizontal scroll carousel ──────────────────────────
+
+  @media (max-width: 480px) {
+    &__grid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    &__item {
+      flex: 0 0 72%;
+      aspect-ratio: 3 / 4;
+
+      // Reset grid placement overrides
+      &--a,
+      &--b,
+      &--c,
+      &--d,
+      &--e {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+
+    &__card {
+      height: 100%;
+    }
+  }
+}
+
+// ─── New Arrivals (Product Carousel) ─────────────────────────────────────────
+
+.s-block--forme-new-arrivals {
+  background: var(--forme-alt);
+
+  .container {
+    padding-block: 0;
+  }
+}
+
+.forme-na {
+  // Heading row
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+
+    @media (max-width: 768px) {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__head-l {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__head-wrap {
+    margin-bottom: 24px;
+  }
+
+  &__eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forme-accent-text);
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--forme-text);
+    text-wrap: balance;
+
+    @media (max-width: 768px) {
+      font-size: 24px;
+    }
+  }
+
+  &__view-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forme-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    .sicon-arrow-left {
+      font-size: 14px;
+      [dir='ltr'] & { transform: scaleX(-1); }
+    }
+
+    &:hover {
+      color: var(--forme-accent);
+    }
+  }
+
+  // ── Carousel slide widths ─────────────────────────────────────────────────
+
+  &__slide {
+    // Desktop: 4 visible
+    flex: 0 0 calc((100% - 48px - 3 * 20px) / 4);
+
+    @media (max-width: 992px) {
+      // Tablet: 2.6 visible
+      flex-basis: calc((100% - 2 * 20px - 2 * 48px) / 2.6);
+    }
+
+    @media (max-width: 768px) {
+      // Narrow tablet: 2.2 visible
+      flex-basis: calc((100% - 1 * 20px - 2 * 24px) / 2.2);
+    }
+
+    @media (max-width: 480px) {
+      // Mobile: 1.6 visible (peek of next card)
+      flex-basis: calc((100% - 24px - 12px) / 1.6);
+    }
+  }
+
+  // Override ScrollCarousel track gap to match reference (20px desktop, 12px mobile)
+  .scroll-carousel__track {
+    gap: 20px;
+
+    @media (max-width: 480px) {
+      gap: 12px;
+    }
+  }
+}

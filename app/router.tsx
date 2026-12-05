@@ -18,8 +18,10 @@ import {
   HeroBlock,
   LatestProducts,
   MainLinks,
+  NewArrivals,
   PhotosSlider,
   ProductsSlider,
+  ShopByCategory,
   SliderProductsWithHeader,
   EnhancedSquareBanners,
 } from './components/home';
@@ -85,6 +87,8 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  'forme-shop-by-category': ShopByCategory,
+  'forme-new-arrivals': NewArrivals,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -94,6 +98,14 @@ registerHomeComponentConfig({
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,
+  'forme-shop-by-category': {
+    className: 's-block s-block--forme-shop-by-category',
+  },
+  'forme-new-arrivals': {
+    className: 's-block s-block--forme-new-arrivals',
+    placeholder: <SliderSkeleton />,
+    height: 'clamp(420px, 36vw, 560px)',
+  },
   // Gray band edge to edge; the height is a card plus the heading and controls.
   blog: {
     className: 's-block s-block--blog s-block--full-bg',
