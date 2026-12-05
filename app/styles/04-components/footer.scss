@@ -14,14 +14,75 @@
   margin-top: 0;
 }
 
-/* `Footer` (`@salla.sa/twilight-theme-engine/layout`) owns its own structure
-   and colors (including footer_is_dark) via Tailwind classNames in the
-   component itself now -- nothing left to add there. What's left here is
-   just the handful of pieces rendered by web components Footer has no markup
-   of its own for, which it explicitly leaves to the consuming theme. */
+/* Footer colours via FORME tokens (T058). The base light scheme comes from
+   `:root` in forme-tokens.scss; `body.footer-is-dark .store-footer` applies the
+   dark scheme (also forme-tokens.scss). Components use `var(--forme-*)` here
+   instead of hardcoded Tailwind colours. */
 .store-footer {
+  background-color: var(--forme-alt);
+  color: var(--forme-muted);
+}
+
+.store-footer__inner {
+  border-color: var(--forme-border);
+}
+
+/* Dark inner section — the content area sits on a slightly lighter dark surface. */
+body.footer-is-dark .store-footer__inner {
+  background-color: var(--forme-alt);
+  border-style: dashed;
+  border-color: var(--forme-border);
+}
+
+/* Headings ("Important links", "Contact us", …): small-cap uppercase 12px with
+   .14em tracking and 18px bottom margin (reference .foot__col h4 exact). */
+.store-footer__heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forme-muted);
+  margin-bottom: 18px;
+}
+
+/* Copyright line */
+.store-footer__copyright {
+  color: var(--forme-muted);
+}
+
+/* Giant decorative store-name watermark (reference `.foot__mark`).
+   18.6cqw in the reference (container query width). We use 18.6vw as the
+   closest viewport-relative approximation; it fills the footer width on a
+   full-width layout. aria-hidden; purely decorative. */
+.store-footer__mark {
+  font-family: var(--font-main, inherit);
+  font-weight: 700;
+  font-size: clamp(48px, 18.6vw, 280px);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+  overflow: hidden;
+  text-align: center;
+  margin: 0 0 -0.14em -0.06em;
+  color: color-mix(in srgb, var(--forme-text) 7%, var(--forme-bg));
+  pointer-events: none;
+}
+
+.store-footer {
+  /* Social icons: 44×44 bordered circles (reference `.foot__socials a` exact). */
   .social-link {
-    @apply flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-sm transition duration-300 hover:opacity-75;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--forme-border-strong);
+    @apply flex items-center justify-center rounded-full text-sm;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.2s, color 0.2s;
+    }
+    &:hover {
+      background-color: var(--forme-text);
+      color: var(--forme-bg);
+    }
   }
 
   /* Footer menu — `<salla-menu source="footer">` renders a bare
@@ -39,11 +100,18 @@
       }
 
       .s-menu-footer-item {
-        @apply block text-[15px] leading-snug text-gray-600;
-        margin-bottom: 0.625rem;
-
-        &:last-child {
-          margin-bottom: 0;
+        display: flex;
+        min-height: 32px;
+        align-items: center;
+        font-size: 15px;
+        leading: 1.4;
+        color: var(--forme-muted);
+        margin-bottom: 0;
+        @media (prefers-reduced-motion: no-preference) {
+          transition: color 0.2s;
+        }
+        &:hover {
+          color: var(--forme-accent-text);
         }
       }
     }
@@ -54,7 +122,13 @@
       }
 
       .s-menu-footer-item {
-        @apply border-e border-gray-300 px-3 text-[15px] leading-none text-gray-600 mb-0;
+        @apply px-3 leading-none mb-0;
+        font-size: 15px;
+        color: var(--forme-muted);
+        border-inline-end: 1px solid var(--forme-border);
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
 
         &:first-child {
           @apply ps-0;
@@ -68,25 +142,27 @@
   }
 }
 
-/* Mobile: no page footer — its widgets live in the bottom bar's account sheet
-   (`MobileAccountSheet`, `.store-footer--sheet`). Same breakpoint as the bar.
-   Hidden with CSS rather than unmounted so the SSR'd footer (links, tax / SBC
-   details) stays in the document. Only the widgets are hidden: the
-   `footer:start` / `footer:end` hook output stays visible for apps. */
+/* Mobile: the page footer is visible. When the mobile bottom bar is active it
+   adds padding-bottom to clear it. The account sheet (`--sheet`) still carries
+   a copy for quick access, but the page footer is no longer hidden.
+   `.no-mobile-bottom-bar` is set on <body> by ThemeLayout when the bar is off. */
 @media (max-width: 767px) {
   .store-footer:not(.store-footer--sheet) {
     margin-top: 0;
+    /* Clear the floating bottom bar (52px pill + 12px gap + 12px breathing room). */
+    padding-bottom: calc(76px + var(--safe-bottom, 0px));
+  }
 
-    > .store-footer__inner,
-    > .store-footer__bottom {
-      display: none;
-    }
+  /* When the bottom bar is disabled, no extra clearance needed. */
+  body.no-mobile-bottom-bar .store-footer:not(.store-footer--sheet) {
+    padding-bottom: 0;
   }
 }
 
-/* `footer_is_dark` darkens `.s-menu-footer-item`'s own border/text too -- the
-   one piece of dark-mode handling still theme-owned, since the two menu
-   variants above are. */
+/* footer_is_dark: footer-menu items need an explicit white override — the dark-scheme
+   token `--forme-muted` resolves to light-grey (#B4B3B0), which is correct for body
+   text but too dim for compact footer links on a dark background. White keeps them at
+   full brightness against the dark surface. The border in the inline row is 10 % white. */
 body.footer-is-dark .store-footer {
   &__menu--stacked .s-menu-footer-item {
     @apply text-white;

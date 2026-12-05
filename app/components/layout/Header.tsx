@@ -6,8 +6,9 @@ import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summary';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
-import { Image } from '@salla.sa/twilight-theme-engine/common';
+import { HookSlot, useIsClient } from '@salla.sa/twilight-theme-engine/hooks';
+import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
+import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
 import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
@@ -25,6 +26,42 @@ const openScopes = () => window.salla?.event?.dispatch('scopes::open');
 // What the component will render: <salla-social> skips WhatsApp.
 const hasSocialLinks = (social?: object) =>
   Object.entries(social ?? {}).some(([key, value]) => Boolean(value) && key !== 'whatsapp');
+
+/**
+ * Wishlist link with live count badge — engine `Link` to the account wishlist
+ * route. The badge hides at 0 and before the page has loaded in the browser;
+ * its width is reserved so the layout doesn't shift when the count appears (C4).
+ */
+function WishlistButton() {
+  const { t } = useTranslation();
+  const wishlist = useWishlist();
+  const isClient = useIsClient();
+  const count = (isClient ? (wishlist.count ?? 0) : 0) as number;
+  const hasCount = isClient && count > 0;
+  const label = hasCount
+    ? t('blocks.header.wishlist_count', 'Wishlist, {count} items').replace(
+        '{count}',
+        String(count)
+      )
+    : t('blocks.header.wishlist', 'Wishlist');
+
+  return (
+    <Link
+      to="/account/wishlist"
+      className="header-action header-action--wishlist"
+      aria-label={label}
+    >
+      <i className="sicon-heart" aria-hidden="true" />
+      {/* Width reserved even at 0 so nothing shifts when the count appears (C4). */}
+      <span
+        className={`header-action__wishlist-badge${hasCount ? ' is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        {isClient ? count || '' : ''}
+      </span>
+    </Link>
+  );
+}
 
 /** Search trigger — opens the Salla search modal via the `search::open` event. */
 function SearchButton({ label }: { label: string }) {
@@ -278,6 +315,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
+              <WishlistButton />
               <SallaCartSummary className="header-action">
                 <ShoppingBagIcon slot="icon" aria-hidden="true" />
               </SallaCartSummary>

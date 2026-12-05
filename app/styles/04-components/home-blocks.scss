@@ -453,7 +453,7 @@
     @screen sm {
       grid-template-columns: repeat(2, minmax(0, 1fr));
 
-      /* descendants: ProductCard wraps each card in a display:contents div */
+      /* descendant selectors: they match whether or not a card has a wrapper element */
       .s-product-card-special {
         grid-column: 1;
         grid-row: 1 / span 3;

@@ -20,15 +20,24 @@
 
 /* A guest's first card: a prompt over a full-width login button. */
 .account-sheet__login-card {
-  @apply mb-4 flex flex-col items-center gap-4 rounded border border-gray-100 bg-white px-4 py-5 text-center;
+  @apply mb-4 flex flex-col items-center gap-4 rounded px-4 py-5 text-center;
+  border: 1px solid var(--forme-border);
+  background-color: var(--forme-bg);
 }
 
 .account-sheet__login-title {
-  @apply text-base font-bold text-gray-900;
+  @apply text-base font-bold;
+  color: var(--forme-text);
 }
 
 .account-sheet__login {
-  @apply flex w-full items-center justify-center rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-reverse transition-opacity hover:opacity-90;
+  @apply flex w-full items-center justify-center rounded-full px-4 py-3 text-sm font-bold;
+  background-color: var(--forme-accent);
+  color: var(--forme-on-accent);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity var(--forme-duration-fast);
+  }
+  &:hover { opacity: 0.9; }
 }
 
 /* Settings card: profile / language / currency / branch / important links.
@@ -51,7 +60,12 @@
    line between the first and second rows: the first has no bottom and
    nothing below it has a top to draw one either. */
 .account-sheet__list-item {
-  @apply flex w-full items-center gap-3 border-x border-b border-gray-100 bg-white px-4 py-3.5 text-start text-sm font-medium text-gray-800 hover:bg-gray-50;
+  @apply flex w-full items-center gap-3 px-4 py-3.5 text-start text-sm font-medium;
+  border-inline: 1px solid var(--forme-border);
+  border-bottom: 1px solid var(--forme-border);
+  background-color: var(--forme-bg);
+  color: var(--forme-text);
+  &:hover { background-color: var(--forme-alt); }
   /* Entrance (opacity/transform, staggered below) alongside the hover
      background-color -- one combined list, same reasoning as the
      important-links sheet's own rows (see that file's comment). */
@@ -63,7 +77,8 @@
     background-color 0.15s ease;
 
   &:first-child {
-    @apply rounded-t border-t;
+    @apply rounded-t;
+    border-top: 1px solid var(--forme-border);
   }
 
   &:last-child {
@@ -72,7 +87,8 @@
 }
 
 .account-sheet__list-icon {
-  @apply flex h-6 w-6 shrink-0 items-center justify-center text-gray-500;
+  @apply flex h-6 w-6 shrink-0 items-center justify-center;
+  color: var(--forme-muted);
 
   svg {
     @apply h-6 w-6;

@@ -40,11 +40,15 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 
 vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
   HookSlot: ({ name }: { name: string }) => <div data-hook-slot={name} />,
+  useIsClient: () => wishlistState.isClient,
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Image: (props: Record<string, unknown>) => (
     <img alt={String(props.alt ?? '')} src={String(props.src ?? '')} />
+  ),
+  Link: ({ to, children, className, 'aria-label': ariaLabel }: Record<string, unknown>) => (
+    <a href={String(to)} className={String(className ?? '')} aria-label={ariaLabel as string | undefined}>{children as React.ReactNode}</a>
   ),
 }));
 
@@ -62,6 +66,11 @@ vi.mock('../../../app/hooks/useNavHasContent', () => ({
 
 vi.mock('../../../app/components/layout/PageAdvertisements', () => ({
   PageAdvertisements: () => <div data-testid="advertisement-bar-render" />,
+}));
+
+const wishlistState = { count: 0, isClient: false };
+vi.mock('@salla.sa/twilight-theme-engine/hooks/useWishlist', () => ({
+  useWishlist: () => ({ count: wishlistState.count }),
 }));
 vi.mock('@salla.sa/twilight-components-react/search', () => ({
   SallaSearch: () => <salla-search />,
@@ -90,6 +99,8 @@ beforeEach(() => {
   state.isHome = true;
   state.routeIds = [];
   nav.hasContent = true;
+  wishlistState.count = 0;
+  wishlistState.isClient = false;
 });
 
 afterEach(() => {
@@ -385,5 +396,78 @@ describe('Header', () => {
     const { getByTestId } = render(<Header />);
 
     expect(getByTestId('advertisement-bar-render').closest('.site-header__ad')).not.toBeNull();
+  });
+
+  describe('wishlist entry (T051 / T052)', () => {
+    it('renders a wishlist link in the header actions', () => {
+      const { container } = render(<Header />);
+      const wishlistLink = container.querySelector('.header-action--wishlist')!;
+      expect(wishlistLink).not.toBeNull();
+      expect(wishlistLink.tagName.toLowerCase()).toBe('a');
+      expect((wishlistLink as HTMLAnchorElement).href).toContain('wishlist');
+    });
+
+    it('labels the wishlist link "Wishlist" when there is no count', () => {
+      wishlistState.isClient = true;
+      wishlistState.count = 0;
+      const { container } = render(<Header />);
+      const link = container.querySelector('.header-action--wishlist')!;
+      expect(link.getAttribute('aria-label')).toBe('Wishlist');
+    });
+
+    it('includes the count in the label when wishlist has items', () => {
+      wishlistState.isClient = true;
+      wishlistState.count = 3;
+      const { container } = render(<Header />);
+      const link = container.querySelector('.header-action--wishlist')!;
+      expect(link.getAttribute('aria-label')).toContain('3');
+    });
+
+    it('hides the badge (not visible) when count is 0', () => {
+      wishlistState.isClient = true;
+      wishlistState.count = 0;
+      const { container } = render(<Header />);
+      const badge = container.querySelector('.header-action__wishlist-badge')!;
+      expect(badge).not.toBeNull();
+      expect(badge.classList.contains('is-visible')).toBe(false);
+    });
+
+    it('shows the badge when wishlist has items', () => {
+      wishlistState.isClient = true;
+      wishlistState.count = 5;
+      const { container } = render(<Header />);
+      const badge = container.querySelector('.header-action__wishlist-badge')!;
+      expect(badge.classList.contains('is-visible')).toBe(true);
+      expect(badge.textContent).toBe('5');
+    });
+
+    it('reserves badge width before hydration (badge present but not visible)', () => {
+      wishlistState.isClient = false;
+      wishlistState.count = 0;
+      const { container } = render(<Header />);
+      // Badge is in the DOM (width reserved) but not visible.
+      expect(container.querySelector('.header-action__wishlist-badge')).not.toBeNull();
+      expect(container.querySelector('.header-action__wishlist-badge.is-visible')).toBeNull();
+    });
+  });
+
+  describe('RTL / LTR (T037)', () => {
+    afterEach(() => {
+      document.documentElement.removeAttribute('dir');
+    });
+
+    it('renders the same slot structure in LTR', () => {
+      document.documentElement.setAttribute('dir', 'ltr');
+      const { container } = render(<Header />);
+      expect(container.querySelector('[data-hook-slot="header:start"]')).not.toBeNull();
+      expect(container.querySelector('[data-hook-slot="header:end"]')).not.toBeNull();
+    });
+
+    it('renders the same slot structure in RTL', () => {
+      document.documentElement.setAttribute('dir', 'rtl');
+      const { container } = render(<Header />);
+      expect(container.querySelector('[data-hook-slot="header:start"]')).not.toBeNull();
+      expect(container.querySelector('[data-hook-slot="header:end"]')).not.toBeNull();
+    });
   });
 });

@@ -71,7 +71,7 @@ function FooterTax({ dark }: { dark: boolean }) {
         </>
       )}
       <div>
-        <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
+        <p className="mb-1 text-sm opacity-70">
           {t('common.elements.tax_number', 'Tax Number')}
         </p>
         <b className="text-sm">{number}</b>
@@ -113,7 +113,7 @@ function FooterSbc({ dark }: { dark: boolean }) {
         className="h-10 w-14 rounded-sm"
       />
       <div>
-        <p className={`text-xs opacity-70 ${dark ? 'text-white' : ''}`}>
+        <p className="text-xs opacity-70">
           {t('blocks.footer.sbc_trusted_by', 'Trusted by')}
         </p>
         <b className="text-sm">{t('blocks.footer.sbc_platform', 'Business Platform')}</b>
@@ -171,7 +171,7 @@ function FooterLinksMenu({
 
   return (
     <div className="store-footer__links">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
+      <h3 className="mb-3 text-lg font-bold lg:mb-5 store-footer__heading">
         {heading}
       </h3>
       {links}
@@ -269,7 +269,7 @@ function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boole
 
   return (
     <div className="store-footer__contact-list">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
+      <h3 className="mb-3 text-lg font-bold lg:mb-5 store-footer__heading">
         {t('blocks.footer.social', 'Contact us')}
       </h3>
       {isClient && <SallaContacts contacts={contacts} hideTitle />}
@@ -374,16 +374,14 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
+      }${isDark ? ' store-footer--dark' : ' store-footer--light'} relative mt-8 sm:mt-16`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
 
       <div
         aria-label="footer"
-        className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
-        }`}
+        className="store-footer__inner border-b py-8 lg:py-16"
       >
         {isCentered ? (
           <FooterCenteredBody inSheet={inSheet} isDark={isDark} />
@@ -392,8 +390,16 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
         )}
       </div>
 
+      {/* Giant decorative store-name watermark — purely presentational,
+          positioned between the content and the bottom bar. aria-hidden. */}
+      {!inSheet && store.name && (
+        <div className="store-footer__mark" aria-hidden="true">
+          {store.name}
+        </div>
+      )}
+
       <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
-        <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
+        <span className="text-sm copyright-text store-footer__copyright">
           <HookSlot
             name="copyright"
             context={{ storeName: store.name }}

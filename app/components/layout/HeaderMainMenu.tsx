@@ -5,11 +5,14 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type FocusEvent,
+  type KeyboardEvent,
   type MouseEvent,
 } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { ChevronDownIcon } from '../icons';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { product } from '@salla.sa/twilight-theme-engine/api/product';
@@ -184,37 +187,62 @@ function MenuItems({ items, root }: { items: MenuItem[]; root: boolean }) {
  * One menu item: its link, and a panel of its children when it has any. With
  * featured products it is a mega panel, which loads them the first time it
  * opens rather than with the page.
+ *
+ * Root-level items with children expose a disclosure button (`aria-expanded`,
+ * `aria-controls`) alongside their link. The panel opens on hover (pointer) or
+ * on keyboard activation of the disclosure button; Escape closes it and returns
+ * focus to the button; Tab past the item and panel closes it (focus-out).
+ * Nested items keep CSS hover / focus-within only (no disclosure needed there).
  */
 function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
+  const { t } = useTranslation();
   const children = item.children ?? [];
   const hasChildren = children.length > 0;
   const productIds = hasChildren ? menuProductIds(item) : [];
   const isMega = productIds.length > 0;
   const isMore = item.id === MORE_MENU_ID;
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(false); // mega: lazy-load flag
+  const [panelOpen, setPanelOpen] = useState(false); // disclosure state
   const [placement, setPlacement] = useState<NestedPlacement>(END_PLACEMENT);
   const [shift, setShift] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   /** The panel's own width, read while it isn't capped to the room beside it. */
   const naturalWidth = useRef(0);
-  // A long list grows sideways rather than past the bottom of the screen, where
-  // a fixed header leaves no way to scroll to it. Every panel, at every level.
   const columns = panelColumns(children.length);
+  const panelId = hasChildren ? `menu-panel-${String(item.id)}` : undefined;
 
-  const onOpen = (event: { currentTarget: HTMLLIElement }) => {
+  const updatePlacement = (event: { currentTarget: HTMLLIElement }) => {
     if (isMega) setOpened(true);
-    // A nested panel opens past its row's end edge (left in Arabic) when it fits
-    // there, else on the other side if it fits there; with room on neither, on
-    // the roomier side, narrowed to fit.
     if (!root && panelRef.current) {
       if (placement.maxWidth === undefined) naturalWidth.current = panelRef.current.offsetWidth;
       setPlacement(placeNested(event.currentTarget, naturalWidth.current));
     }
-    // A first-level panel (a wide one with columns, or "More") is moved back
-    // inside the window when it would cross its edge. A mega panel already
-    // spans the header row.
     if (root && !isMega && panelRef.current) {
       setShift(shiftIntoView(panelRef.current, shift));
+    }
+  };
+
+  const handleOpen = (event: { currentTarget: HTMLLIElement }) => {
+    updatePlacement(event);
+    if (root) setPanelOpen(true);
+  };
+
+  const handleClose = () => {
+    if (root) setPanelOpen(false);
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
+    if (e.key === 'Escape' && panelOpen) {
+      setPanelOpen(false);
+      toggleRef.current?.focus();
+      e.stopPropagation();
+    }
+  };
+
+  const handleFocusOut = (e: FocusEvent<HTMLLIElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+      setPanelOpen(false);
     }
   };
 
@@ -223,6 +251,7 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
     hasChildren && 's-menu-has-children',
     isMega && 's-menu-mega-menu',
     placement.start && 's-menu-opens-start',
+    panelOpen && 'is-open',
   ]
     .filter(Boolean)
     .join(' ');
@@ -231,27 +260,58 @@ function MenuEntry({ item, root }: { item: MenuItem; root: boolean }) {
     <li
       className={className}
       {...(isMore ? { [MORE_MENU_ATTR]: 'true' } : {})}
-      {...(hasChildren ? { onMouseEnter: onOpen, onFocus: onOpen } : {})}
+      {...(hasChildren
+        ? {
+            onMouseEnter: handleOpen,
+            ...(root
+              ? { onMouseLeave: handleClose, onKeyDown: handleKeyDown, onBlur: handleFocusOut }
+              : { onFocus: updatePlacement }),
+          }
+        : {})}
     >
       {isMore ? (
-        <a href="#" role="button" aria-haspopup="true" onClick={preventJump}>
+        <a
+          href="#"
+          role="button"
+          aria-haspopup="true"
+          aria-expanded={panelOpen}
+          aria-controls={panelId}
+          onClick={(e) => {
+            preventJump(e);
+            setPanelOpen((p) => !p);
+          }}
+        >
           <span>{item.title}</span>
         </a>
       ) : (
-        <Link
-          to={item.url}
-          {...(item.target && item.target !== '_self'
-            ? { target: item.target, rel: 'noopener noreferrer' }
-            : {})}
-        >
-          <span>{item.title}</span>
-        </Link>
+        <>
+          <Link
+            to={item.url}
+            {...(item.target && item.target !== '_self'
+              ? { target: item.target, rel: 'noopener noreferrer' }
+              : {})}
+          >
+            <span>{item.title}</span>
+          </Link>
+          {hasChildren && root && (
+            <button
+              ref={toggleRef}
+              type="button"
+              className="s-menu-toggle"
+              aria-expanded={panelOpen}
+              aria-controls={panelId}
+              aria-label={t('blocks.header.submenu_toggle', 'Submenu')}
+              onClick={() => setPanelOpen((p) => !p)}
+            >
+              <ChevronDownIcon className="s-menu-toggle__icon" aria-hidden="true" />
+            </button>
+          )}
+        </>
       )}
       {hasChildren && (
         <div
+          id={panelId}
           ref={panelRef}
-          // A mega panel whose links need columns stacks its products below
-          // them: beside them, the cards would be left too little width.
           className={`s-menu-sub-menu${isMega && columns > 1 ? ' is-stacked' : ''}`}
           {...(shift || placement.maxWidth !== undefined
             ? {

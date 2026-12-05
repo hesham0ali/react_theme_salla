@@ -32,6 +32,8 @@ interface MobileBottomBarProps {
   secondSheetOpen?: boolean;
   /** Close whichever one of those is open. */
   onCloseSecondSheet?: () => void;
+  /** Whether to show the Categories / nav tab (merchant setting `mobile_bottom_nav_categories`). */
+  showCategories?: boolean;
 }
 
 type CartSummary = { count?: number | string | null };
@@ -325,6 +327,7 @@ export function MobileBottomBar({
   onAccountOpenChange,
   secondSheetOpen = false,
   onCloseSecondSheet,
+  showCategories = true,
 }: MobileBottomBarProps) {
   const { t } = useTranslation();
   const cartCount = useCartCount();
@@ -389,7 +392,7 @@ export function MobileBottomBar({
             onClick={() => openTab('home')}
           />
 
-          {navHasContent && (
+          {navHasContent && showCategories && (
             <button
               type="button"
               className={`mobile-bottom-bar__item${active === 'categories' ? ' is-active' : ''}`}

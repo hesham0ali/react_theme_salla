@@ -2,11 +2,14 @@
    Mobile page-title bar — names the current page at the top of the content,
    since the site header is collapsed on mobile away from home. Hidden from
    `md` up, and on the home / product pages (they run their own headers).
+   FORME tokens applied (T048).
    Markup: app/components/layout/MobilePageTitleBar.tsx (mounted in ThemeLayout).
    ========================================================================= */
 
 .mobile-page-title {
-  @apply sticky z-30 flex h-12 items-center gap-1 border-b border-gray-100 bg-white px-2 md:hidden;
+  @apply sticky z-30 flex h-12 items-center gap-1 px-2 md:hidden;
+  border-bottom: 1px solid var(--forme-border);
+  background-color: var(--forme-bg);
   /* Stays at the top while the page scrolls, below the status bar inside the
      Salla app (0 in a browser). The product listing's toolbar pins under it
      (`product-list.scss`). */
@@ -14,7 +17,8 @@
 }
 
 .mobile-page-title__back {
-  @apply -ms-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-700;
+  @apply -ms-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full;
+  color: var(--forme-text);
 
   /* `ArrowRightIcon` is "back" in Arabic; in LTR back points left. */
   svg {
@@ -23,7 +27,8 @@
 }
 
 .mobile-page-title__text {
-  @apply m-0 min-w-0 truncate text-base font-bold text-gray-900;
+  @apply m-0 min-w-0 truncate text-base font-bold;
+  color: var(--forme-text);
 }
 
 /* Home + product pages have their own headers / overlay bar. */

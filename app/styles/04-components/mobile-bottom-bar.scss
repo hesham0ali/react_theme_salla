@@ -9,9 +9,8 @@
 .mobile-bottom-bar {
   --mbb-badge-bg: #b3261e;
   --mbb-badge-text: #ffffff;
-  /* Inactive icons read near-black in the design; nudge the theme text colour
-     darker rather than hard-coding so a light-on-dark theme still works. */
-  --mbb-muted: color-mix(in srgb, var(--color-text, #7c8082) 55%, #000 45%);
+  /* Inactive icons: FORME muted token so it adapts to both light and dark schemes. */
+  --mbb-muted: var(--forme-muted, color-mix(in srgb, var(--color-text, #7c8082) 55%, #000 45%));
 
   /* Above every overlay — the nav side panel (z-200), bottom sheets and the
      user-menu sheet (z-210). Those panels pad their own bottoms to clear it. */
@@ -35,11 +34,12 @@
   @apply fixed inset-x-0 bottom-0 z-[219] md:hidden;
   height: calc(72px + var(--safe-bottom));
   pointer-events: none;
+  /* Use a colour-mix on the FORME bg token so the frost adapts to the palette. */
   background: linear-gradient(
     to top,
-    rgb(255 255 255 / 72%) 0%,
-    rgb(255 255 255 / 52%) 42%,
-    rgb(255 255 255 / 0%) 100%
+    color-mix(in srgb, var(--forme-bg, #F7F6F2) 72%, transparent) 0%,
+    color-mix(in srgb, var(--forme-bg, #F7F6F2) 52%, transparent) 42%,
+    transparent 100%
   );
   backdrop-filter: blur(22px) saturate(180%) brightness(1.06);
   -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.06);
@@ -48,7 +48,8 @@
 }
 
 .mobile-bottom-bar__inner {
-  @apply flex w-full max-w-md items-center justify-between gap-1 bg-white;
+  @apply flex w-full max-w-md items-center justify-between gap-1;
+  background-color: var(--forme-bg);
   height: 52px;
   border-radius: 9999px;
   padding: 0 8px;
@@ -72,20 +73,17 @@
   color: var(--mbb-muted);
   font: inherit;
   cursor: pointer;
-  /* one shared curve + timing for the pill so the grow / colour shift read as
-     a single motion; slower than the label fade so the fill leads. */
-  transition:
-    color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
   &.is-active {
-    /* Fallback: `--color-primary` is only set client-side, in a `useEffect`
-       (engine `applyTheme`) — before that runs (SSR, first paint, early
-       hydration) the property is unset and the pill would render with no
-       background at all, i.e. invisible against the bar's own white. */
-    background: var(--color-primary, #9ca3af);
-    color: var(--color-primary-reverse, #ffffff);
+    /* FORME accent; falls back to engine primary (set by applyTheme on client). */
+    background: var(--forme-accent, var(--color-primary, #9ca3af));
+    color: var(--forme-on-accent, var(--color-primary-reverse, #ffffff));
     padding: 0 10px;
   }
 }
@@ -170,7 +168,7 @@
 }
 
 .mobile-bottom-bar__item.is-active .mobile-bottom-bar__badge {
-  border-color: var(--color-primary, #9ca3af);
+  border-color: var(--forme-accent, var(--color-primary, #9ca3af));
 }
 
 @keyframes mbb-badge-pop {
@@ -200,10 +198,11 @@
 }
 
 /* Reserve room so the floating bar never covers the end of the page. The bar is
-   `md:hidden`, so this only applies on small screens. On the product page the
-   sticky add-to-cart bar adds more room on top of this (see `product.scss`). */
+   `md:hidden`, so this only applies on small screens. When the bar is disabled
+   (`body.no-mobile-bottom-bar`) this reservation is skipped. On the product page
+   the sticky add-to-cart bar adds more room on top (see `product.scss`). */
 @media (max-width: 767px) {
-  .app-inner {
+  body:not(.no-mobile-bottom-bar) .app-inner {
     /* bar (52) + its bottom gap (12) + breathing room (12); body padding
        already covers the app's inset */
     padding-bottom: calc(76px + var(--flow-safe-bottom));

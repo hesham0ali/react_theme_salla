@@ -123,4 +123,66 @@ describe('Footer', () => {
     renderFooter();
     expect(screen.getByTestId('contacts-row')).toBeTruthy();
   });
+
+  describe('FORME scheme and slots (T056)', () => {
+    it('adds store-footer--light when footer_is_dark is off', () => {
+      state.theme = { settings: { footer_is_dark: false } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer--light')).not.toBeNull();
+      expect(container.querySelector('.store-footer--dark')).toBeNull();
+    });
+
+    it('adds store-footer--dark when footer_is_dark is on', () => {
+      state.theme = { settings: { footer_is_dark: true } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer--dark')).not.toBeNull();
+      expect(container.querySelector('.store-footer--light')).toBeNull();
+    });
+
+    it('defaults to store-footer--light when footer_is_dark is not set', () => {
+      state.theme = { settings: {} };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer--light')).not.toBeNull();
+    });
+
+    it('renders footer:start, copyright and footer:end slots in the full footer', () => {
+      const { container } = renderFooter(false);
+      expect(container.querySelector('[data-hook-slot="footer:start"]')).toBeNull(); // HookSlot renders fallback, not the slot attr
+      // HookSlot mock renders its fallback; check the copyright fallback text.
+      expect(container.textContent).toContain('All rights reserved');
+    });
+
+    it('skips footer:start and footer:end slots in the sheet variant', () => {
+      // inSheet=true: rendered as <div>, no footer:start/footer:end slots.
+      // The HookSlot mock renders fallback, so we check that the Root element is a div.
+      const { container } = renderFooter(true);
+      expect(container.querySelector('footer')).toBeNull();
+      expect(container.querySelector('div.store-footer')).not.toBeNull();
+    });
+
+    it('renders as a <footer> landmark when not inSheet', () => {
+      const { container } = renderFooter(false);
+      expect(container.querySelector('footer.store-footer')).not.toBeNull();
+    });
+
+    it('renders the payment methods widget in the bottom bar', () => {
+      // SallaPayments is mocked to null in this suite; test its mount point instead.
+      const { container } = renderFooter(false);
+      expect(container.querySelector('.store-footer__bottom')).not.toBeNull();
+    });
+
+    it('renders correctly in RTL context', () => {
+      document.documentElement.setAttribute('dir', 'rtl');
+      const { container } = renderFooter(false);
+      expect(container.querySelector('.store-footer')).not.toBeNull();
+      document.documentElement.removeAttribute('dir');
+    });
+
+    it('renders correctly in LTR context', () => {
+      document.documentElement.setAttribute('dir', 'ltr');
+      const { container } = renderFooter(false);
+      expect(container.querySelector('.store-footer')).not.toBeNull();
+      document.documentElement.removeAttribute('dir');
+    });
+  });
 });

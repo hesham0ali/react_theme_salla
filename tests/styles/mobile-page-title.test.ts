@@ -25,6 +25,14 @@ function rulesFor(root: Root, selector: string): Rule[] {
   return rules;
 }
 
+function rulesMatching(root: Root, pattern: RegExp): Rule[] {
+  const rules: Rule[] = [];
+  root.walkRules((rule) => {
+    if (rule.selectors.some((sel) => pattern.test(sel))) rules.push(rule);
+  });
+  return rules;
+}
+
 function decl(rule: Rule, prop: string): string | undefined {
   let value: string | undefined;
   rule.walkDecls(prop, (d) => {
@@ -113,7 +121,7 @@ describe('filter bar on phones', () => {
 });
 
 describe('header search on phones', () => {
-  it("is hidden below md, where the bottom bar has its own search tab", async () => {
+  it("is hidden below md when the bottom bar is active (which has its own search tab)", async () => {
     const { css } = sass.compile(`${themeRoot}app/styles/04-components/header.scss`);
     const root = (
       await postcss([tailwindcss({ ...tailwindConfig, content: [{ raw: '' }] })]).process(css, {
@@ -121,8 +129,10 @@ describe('header search on phones', () => {
       })
     ).root;
 
-    const rules = rulesFor(root, '.header-action.site-header__search');
-    expect(rules).toHaveLength(1);
+    // The search button is now hidden via a body-class-scoped selector so the
+    // rule still lives inside a max-width:767px media query.
+    const rules = rulesMatching(root, /body:not\(\.no-mobile-bottom-bar\) \.header-action\.site-header__search/);
+    expect(rules.length).toBeGreaterThanOrEqual(1);
     expect(decl(rules[0], 'display')).toBe('none');
     expect((rules[0].parent as AtRule).params).toBe('(max-width: 767px)');
   });

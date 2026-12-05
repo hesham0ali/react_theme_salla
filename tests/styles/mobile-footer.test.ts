@@ -42,21 +42,32 @@ function decl(rule: Rule, prop: string): string | undefined {
 }
 
 describe('page footer on mobile', () => {
-  it('hides only its widgets, so the footer:start / footer:end hook output stays visible', async () => {
+  it('adds bottom clearance to clear the mobile bottom bar, without hiding content', async () => {
     const root = await compile('footer.scss');
 
+    // Footer content is visible on mobile — only padding-bottom is added.
+    const [rule] = rulesFor(root, '.store-footer:not(.store-footer--sheet)');
+    expect(rule?.parent?.type).toBe('atrule');
+    expect(decl(rule, 'padding-bottom')).toMatch(/calc/);
+    // __inner and __bottom are NOT hidden — the old display:none is gone.
     for (const part of ['__inner', '__bottom']) {
-      const [rule] = rulesFor(
+      const matches = rulesFor(
         root,
         `.store-footer:not(.store-footer--sheet) > .store-footer${part}`
       );
-      expect(rule?.parent?.type).toBe('atrule');
-      expect(decl(rule, 'display')).toBe('none');
+      for (const r of matches) {
+        expect(decl(r, 'display')).not.toBe('none');
+      }
     }
+  });
 
-    for (const rule of rulesFor(root, '.store-footer:not(.store-footer--sheet)')) {
-      expect(decl(rule, 'display')).not.toBe('none');
-    }
+  it('removes bottom clearance when the bottom bar is disabled', async () => {
+    const root = await compile('footer.scss');
+    const [rule] = rulesFor(
+      root,
+      'body.no-mobile-bottom-bar .store-footer:not(.store-footer--sheet)'
+    );
+    expect(decl(rule, 'padding-bottom')).toBe('0');
   });
 });
 

@@ -311,6 +311,125 @@ describe('HeaderMainMenu', () => {
     expect(rootTitles(container)).toHaveLength(5);
   });
 
+  describe('disclosure pattern (T035)', () => {
+    beforeEach(() => {
+      state.items = [
+        { id: 1, title: 'Home', url: '/home' },
+        {
+          id: 2,
+          title: 'Shop',
+          url: '/shop',
+          children: [{ id: 21, title: 'Sofas', url: '/sofas' }],
+        },
+      ];
+    });
+
+    it('adds a toggle button with aria-expanded and aria-controls to root items with children', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const toggle = container.querySelector(
+        '.s-menu-root-level.s-menu-has-children .s-menu-toggle'
+      )!;
+      expect(toggle).not.toBeNull();
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      const panelId = toggle.getAttribute('aria-controls')!;
+      expect(panelId).toBeTruthy();
+      const panel = container.querySelector(`#${panelId}`)!;
+      expect(panel).not.toBeNull();
+      expect(panel.classList.contains('s-menu-sub-menu')).toBe(true);
+    });
+
+    it('sets aria-expanded true on the toggle button when the item is hovered', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const item = container.querySelector('.s-menu-root-level.s-menu-has-children')!;
+      fireEvent.mouseEnter(item);
+      const toggle = item.querySelector('.s-menu-toggle')!;
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(item.classList.contains('is-open')).toBe(true);
+    });
+
+    it('sets aria-expanded false when the pointer leaves the item', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const item = container.querySelector('.s-menu-root-level.s-menu-has-children')!;
+      fireEvent.mouseEnter(item);
+      fireEvent.mouseLeave(item);
+      const toggle = item.querySelector('.s-menu-toggle')!;
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      expect(item.classList.contains('is-open')).toBe(false);
+    });
+
+    it('toggles aria-expanded when the toggle button is clicked', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const toggle = container.querySelector<HTMLElement>('.s-menu-toggle')!;
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      fireEvent.click(toggle);
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      fireEvent.click(toggle);
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('closes the panel and focuses the toggle on Escape', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const item = container.querySelector<HTMLLIElement>('.s-menu-root-level.s-menu-has-children')!;
+      const toggle = item.querySelector<HTMLElement>('.s-menu-toggle')!;
+      fireEvent.mouseEnter(item);
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      fireEvent.keyDown(item, { key: 'Escape', bubbles: true });
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('closes the panel when focus moves outside the item', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const item = container.querySelector<HTMLLIElement>('.s-menu-root-level.s-menu-has-children')!;
+      const toggle = item.querySelector<HTMLElement>('.s-menu-toggle')!;
+      fireEvent.mouseEnter(item);
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      // Simulate focus moving outside — relatedTarget is not inside the li.
+      fireEvent.blur(item, { relatedTarget: document.body });
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('does not add a toggle button to leaf (no-children) root items', () => {
+      const { container } = render(<HeaderMainMenu />);
+      const leaf = Array.from(container.querySelectorAll('.s-menu-root-level')).find(
+        (li) => !li.classList.contains('s-menu-has-children')
+      )!;
+      expect(leaf.querySelector('.s-menu-toggle')).toBeNull();
+    });
+
+    it('adds aria-expanded to the "More" link when items overflow', () => {
+      // Need 5 items so they overflow at 350px and "More" appears.
+      state.items = [1, 2, 3, 4, 5].map((n) => ({
+        id: n,
+        title: `Item ${n}`,
+        url: `/item-${n}`,
+      }));
+      state.available = 350;
+      const { container } = render(<HeaderMainMenu />);
+      const more = container.querySelector('[data-more-menu]')!;
+      expect(more).not.toBeNull();
+      const link = more.querySelector('a')!;
+      expect(link.getAttribute('aria-expanded')).toBe('false');
+      fireEvent.mouseEnter(more);
+      expect(link.getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('renders items with an image property (menu images)', () => {
+      state.items = [
+        {
+          id: 1,
+          title: 'Home',
+          url: '/home',
+          image: 'https://cdn.test/home.png',
+          children: [{ id: 11, title: 'Living', url: '/living' }],
+        },
+      ];
+      const { container } = render(<HeaderMainMenu />);
+      // Desktop mega menu renders the item's link; images are in the drawer (HeaderNav).
+      // This test confirms the item renders without errors when image is present.
+      expect(container.querySelector('.s-menu-root-level')).not.toBeNull();
+    });
+  });
+
   it('lets the menu wrap, with no "More", when enable_more_menu is off', () => {
     state.settings = { enable_more_menu: false };
     state.available = 350;
