@@ -42,8 +42,9 @@ function installLang(messages: Record<string, string>) {
   const unsubscribe = vi.fn();
   const lang = {
     get: (key: string) => messages[key] ?? key,
+    // The active pack is Arabic: only an `ar` value changes what `get` returns.
     add: vi.fn((key: string, values: Record<string, string>) => {
-      messages[key] = values.ar;
+      if (values.ar !== undefined) messages[key] = values.ar;
     }),
     subscribe: vi.fn((fn: () => void) => {
       listener = fn;
@@ -69,10 +70,9 @@ describe("ThemeLayout's component translations", () => {
 
     packLoaded();
 
-    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', {
-      ar: 'الإجمالي',
-      en: 'Total',
-    });
+    // One locale per call, so a locale whose pack is missing cannot block the others.
+    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', { ar: 'الإجمالي' });
+    expect(lang.add).toHaveBeenCalledWith('blocks.order_options.total', { en: 'Total' });
     expect(lang.get('blocks.order_options.total')).toBe('الإجمالي');
   });
 
@@ -177,5 +177,91 @@ describe('ThemeLayout square photos image size', () => {
   it('covers when the merchant asks for it, as a saved dropdown or a plain string', () => {
     expect(hasCover({ squar_photo_bg_image_size: [{ value: 'cover' }] })).toBe(true);
     expect(hasCover({ squar_photo_bg_image_size: 'cover' })).toBe(true);
+  });
+});
+
+// T019 (specs/001-storefront-foundation): the FORME palette reaches :root from the server render.
+describe('ThemeLayout FORME tokens', () => {
+  const themed = theme as typeof theme & { color?: { primary?: string } };
+
+  afterEach(() => {
+    theme.settings = {};
+    delete themed.color;
+    cleanup();
+  });
+
+  /** The `:root{…}` declarations FormeTokens rendered, as a name → value map. */
+  const tokensIn = (html: string) => {
+    const css = /<style id="forme-tokens">:root\{([^<]*)\}<\/style>/.exec(html)?.[1] ?? '';
+    return Object.fromEntries(
+      css
+        .split(';')
+        .filter(Boolean)
+        .map((declaration) => {
+          const [name, ...value] = declaration.split(':');
+          return [name, value.join(':')];
+        })
+    );
+  };
+
+  it('server-renders the default olive palette before the page', () => {
+    const html = renderToString(<ThemeLayout>page</ThemeLayout>);
+    expect(html.indexOf('id="forme-tokens"')).toBeLessThan(html.indexOf('app-inner'));
+    const tokens = tokensIn(html);
+    expect(tokens['--forme-l-bg']).toBe('#F7F6F2');
+    expect(tokens['--forme-l-accent']).toBe('#565A42');
+    expect(tokens['--forme-d-bg']).toBe('#171717');
+  });
+
+  it('follows the chosen preset', () => {
+    theme.settings = { forme_palette: [{ value: 'ocean' }] };
+    const tokens = tokensIn(renderToString(<ThemeLayout>page</ThemeLayout>));
+    expect(tokens['--forme-l-accent']).toBe('#176799');
+    expect(tokens['--forme-l-alt']).toBe('#E7EFF6');
+  });
+
+  it('ignores invalid custom colours and keeps the olive values for them', () => {
+    theme.settings = {
+      forme_palette: 'custom',
+      forme_color_background: 'javascript:alert(1)',
+      forme_color_text: '#222',
+    };
+    const html = renderToString(<ThemeLayout>page</ThemeLayout>);
+    expect(html).not.toContain('javascript');
+    const tokens = tokensIn(html);
+    expect(tokens['--forme-l-bg']).toBe('#F7F6F2');
+    expect(tokens['--forme-l-text']).toBe('#222222');
+  });
+
+  it("sets the engine's primary colours only when the palette accent is used", () => {
+    themed.color = { primary: '#AA3366' };
+    let tokens = tokensIn(renderToString(<ThemeLayout>page</ThemeLayout>));
+    expect(tokens['--color-primary']).toBe('#565A42 !important');
+
+    theme.settings = { forme_accent_source: 'store' };
+    tokens = tokensIn(renderToString(<ThemeLayout>page</ThemeLayout>));
+    expect(tokens['--color-primary']).toBeUndefined();
+    expect(tokens['--forme-l-accent']).toBe('#AA3366');
+  });
+
+  it('declares every FORME setting it reads in twilight.json, with its default', () => {
+    const settings = new Map(manifest.settings.map((s) => [s.id, s as Record<string, unknown>]));
+    expect(
+      (settings.get('forme_palette')?.selected as { value: string }[] | undefined)?.[0]?.value
+    ).toBe('olive');
+    expect(
+      (settings.get('forme_accent_source')?.selected as { value: string }[] | undefined)?.[0]
+        ?.value
+    ).toBe('palette');
+    for (const id of [
+      'forme_color_background',
+      'forme_color_surface',
+      'forme_color_text',
+      'forme_color_muted',
+      'forme_color_accent',
+    ]) {
+      expect(settings.get(id)?.format, id).toBe('color');
+    }
+    expect(settings.get('announcement_is_dark')?.value).toBe(true);
   });
 });

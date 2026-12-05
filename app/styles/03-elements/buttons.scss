@@ -19,7 +19,16 @@ salla-button {
 }
 
 .btn {
-  @apply transition duration-300 flex-1 inline-flex justify-center items-center px-6 pb-2.5 pt-2 text-sm font-bold rounded hover:opacity-80 whitespace-nowrap;
+  @apply flex-1 inline-flex justify-center items-center px-6 pb-2.5 pt-2 text-sm whitespace-nowrap;
+  // FORME (design checklist §2): token colours, 2px radius, semibold; the reference's
+  // uppercase tracking in Latin only. Sizes stay as they were until the component restyles.
+  border-radius: var(--forme-radius);
+  font-weight: 600;
+  @include forme-motion(background-color, color, border-color, opacity);
+
+  &:focus-visible {
+    @include forme-focus-ring;
+  }
 
   .loader {
     width: 0;
@@ -119,7 +128,9 @@ salla-button {
 
   /* Disabled state */
   &.btn:disabled {
-    @apply text-gray-300 bg-transparent hover:bg-transparent shadow-sm border border-gray-200 cursor-default;
+    @apply bg-transparent hover:bg-transparent border cursor-default;
+    border-color: var(--forme-border);
+    color: var(--forme-muted);
   }
 
   &:disabled {
@@ -130,19 +141,53 @@ salla-button {
 
   /* Button Variants */
   &--danger {
-    @apply bg-red-400 text-white hover:opacity-80;
+    // `--forme-error` is AA against the page background, so the background reads on it.
+    background-color: var(--forme-error);
+    color: var(--forme-bg);
+  }
+
+  &--primary,
+  &--outline-primary,
+  &--outline {
+    @apply border;
+
+    [dir='ltr'] & {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
   }
 
   &--primary {
-    @apply text-primary-reverse border border-primary bg-primary;
+    background-color: var(--forme-accent);
+    border-color: var(--forme-accent);
+    color: var(--forme-on-accent);
+
+    &:hover {
+      background-color: var(--forme-accent-hover);
+      border-color: var(--forme-accent-hover);
+    }
   }
 
   &--outline-primary {
-    @apply border border-primary text-primary hover:bg-primary hover:text-primary-reverse;
+    border-color: var(--forme-accent);
+    color: var(--forme-accent-text);
+
+    &:hover {
+      background-color: var(--forme-accent);
+      color: var(--forme-on-accent);
+    }
   }
 
   &--outline {
-    @apply text-gray-400 bg-white hover:bg-primary hover:text-white hover:border-primary shadow-sm border border-gray-200;
+    background-color: transparent;
+    border-color: var(--forme-border-strong);
+    color: var(--forme-text);
+
+    &:hover {
+      background-color: var(--forme-accent);
+      border-color: var(--forme-accent);
+      color: var(--forme-on-accent);
+    }
 
     &.light {
       @apply bg-transparent text-white border-white;
@@ -185,7 +230,12 @@ salla-button {
 */
 .link {
   &--primary {
-    @apply text-primary hover:text-primary-d transition;
+    color: var(--forme-accent-text);
+    @include forme-motion(color);
+
+    &:hover {
+      color: var(--forme-accent-hover);
+    }
   }
 }
 

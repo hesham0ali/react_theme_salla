@@ -2,6 +2,11 @@
 
 Opened from a card's "Choose options" button for a product with `has_options === true`.
 
+> **Chosen flow (gate G1, 2026-12-03): product-page navigation.** G1 failed: two forms for one
+> product render identical option ids, and choosing in the second form changed the first
+> (research R2). "Choose options" is an engine `Link` to `product.url`; no sheet ships. The
+> sections below describe the rejected in-place sheet and are kept for the record only.
+
 ## One safe flow, chosen by gate G1
 
 The first technical task reproduces the duplicate-form risk on a product page (research R2):

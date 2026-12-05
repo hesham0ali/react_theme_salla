@@ -16,13 +16,33 @@ input[type="text"]:disabled {
 }
 
 .form-label {
-  @apply block text-sm font-bold text-gray-700 mb-2.5 md:mb-0 sm:mt-px;
+  @apply block text-sm mb-2.5 md:mb-0 sm:mt-px;
+  font-weight: 600;
+  color: var(--forme-text);
 }
 
+// FORME (design checklist §1): token colours, 2px radius, the focus ring on keyboard focus.
 .form-input {
-  @apply w-full h-10 transition-colors duration-300 focus:ring-transparent focus:border-primary dark:focus:border-primary text-sm border-gray-200 dark:bg-gray-600 dark:border-gray-600 rounded;
+  @apply w-full h-10 text-sm focus:ring-transparent;
   appearance: none;
   -webkit-appearance: none;
+  background-color: var(--forme-bg);
+  border-color: var(--forme-border-strong);
+  border-radius: var(--forme-radius);
+  color: var(--forme-text);
+  @include forme-motion(border-color);
+
+  &:focus {
+    border-color: var(--forme-focus);
+  }
+
+  &:focus-visible {
+    @include forme-focus-ring;
+  }
+
+  &::placeholder {
+    color: var(--forme-muted);
+  }
 }
 
 textarea.form-input {
@@ -30,7 +50,7 @@ textarea.form-input {
 }
 
 .has-error {
-  @apply border-red-400 focus:border-red-500;
+  border-color: var(--forme-error);
 }
 
 .has-success {

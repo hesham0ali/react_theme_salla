@@ -51,6 +51,7 @@
 // Note: Tailwind directives are in app.css, not here
 
 @import './01-settings/global';
+@import './01-settings/forme-tokens';
 @import './01-settings/breakpoints';
 
 @import './02-generic/reset';
@@ -81,9 +82,11 @@
 @import './04-components/user-menu';
 @import './04-components/mobile-account-sheet';
 @import './04-components/user-pages';
+@import './04-components/hero';
 @import './04-components/home-blocks';
 @import './04-components/slider';
 @import './04-components/product';
+@import './04-components/forme-card';
 @import './04-components/product-list';
 @import './04-components/cart';
 @import './04-components/options-panel';

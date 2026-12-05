@@ -1,8 +1,11 @@
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
+import formePlaceholder from '../assets/forme-placeholder.svg?url';
 
-/** The Twig Raed theme's placeholder, shown for a product with no photo yet. */
-export const PRODUCT_IMAGE_PLACEHOLDER =
-  'https://cdn.assets.salla.network/themes/1247874246/1.379.0/images/placeholder.png';
+/**
+ * FORME's own placeholder for a product with no photo yet: an image-free hanger mark, no
+ * people or text (constitution VIII; recorded in ASSETS.md). Replaces the Raed theme's PNG.
+ */
+export const PRODUCT_IMAGE_PLACEHOLDER: string = formePlaceholder;
 
 /**
  * The product with a photo to show, picked as the Twig card does: its image, its

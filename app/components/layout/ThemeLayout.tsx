@@ -6,12 +6,14 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
 import { Footer } from './Footer';
+import { FormeTokens } from './FormeTokens';
 import { Header } from './Header';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
+import { computeEffectiveHeaderBtn } from '../../lib/mobileNav';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -42,6 +44,14 @@ const SallaLocalizationModal = lazy(() =>
     default: m.SallaLocalizationModal,
   }))
 );
+
+// Dev-only: the gate G1 options-form harness (`?forme-g1=<productId>`); tree-shaken from
+// production builds, like the dev settings widget in `__root.tsx`.
+const G1OptionsHarness = import.meta.env.DEV
+  ? lazy(() =>
+      import('../product/G1OptionsHarness').then((m) => ({ default: m.G1OptionsHarness }))
+    )
+  : null;
 
 export interface ThemeLayoutProps {
   children: ReactNode;
@@ -128,20 +138,25 @@ function GlobalModals() {
 
 export function ThemeLayout({ children }: ThemeLayoutProps) {
   const { theme } = useTwilight();
+  // Mobile nav settings. Defaults: bottom bar on, header btn off, categories tab on.
+  const settings = theme?.settings as Record<string, unknown> | undefined;
+  const bottomBarEnabled = settings?.mobile_bottom_nav !== false;
+  const headerMenuBtn = settings?.mobile_header_menu_btn === true;
+  const bottomBarCategories = settings?.mobile_bottom_nav_categories !== false;
+  // Safe fallback: the hamburger must be available whenever there is no other accessible
+  // navigation entry. See lib/mobileNav.ts for the full rule set.
+  const effectiveHeaderBtn = computeEffectiveHeaderBtn({ headerMenuBtn, bottomBarEnabled, bottomBarCategories });
+
   // Owned here so the header's nav drawer and the mobile bottom bar's Categories
   // tab drive the same slide-in panel.
   const [navOpen, setNavOpen] = useState(false);
   // The mobile bottom bar's My Account tab opens this sheet (the customer's
-  // links, settings, contacts and the footer widgets, which the page footer
-  // doesn't show on mobile).
+  // links, settings, contacts and the footer widgets).
   const [accountOpen, setAccountOpen] = useState(false);
-  // Its own "Important links" row opens this one in turn -- a second
-  // full-screen sheet for the footer menu, not a drill-in within the first.
+  // Its own "Important links" row opens this one in turn.
   const [importantLinksOpen, setImportantLinksOpen] = useState(false);
 
-  // Close every sheet/drawer on any route change — a bottom-bar tab (Home,
-  // Cart) or a link inside one of them navigates without touching their own
-  // state, so they would otherwise stay open over the new page.
+  // Close every sheet/drawer on any route change.
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
     setNavOpen(false);
@@ -149,8 +164,17 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
     setImportantLinksOpen(false);
   }, [pathname]);
 
+  // Apply body classes for mobile nav settings (CSS uses them for conditional rules).
+  useEffect(() => {
+    document.body.classList.toggle('no-mobile-bottom-bar', !bottomBarEnabled);
+    document.body.classList.toggle('mobile-header-btn', effectiveHeaderBtn);
+    return () => {
+      document.body.classList.remove('no-mobile-bottom-bar', 'mobile-header-btn');
+    };
+  }, [bottomBarEnabled, effectiveHeaderBtn]);
+
   // Fill the web components' strings the store's pack lacks from the theme's
-  // locale files, each time a pack loads (`subscribe` also runs at once when one already has).
+  // locale files, each time a pack loads.
   useEffect(() => {
     const lang = window.salla?.lang as
       | (ComponentLang & { subscribe?: (fn: () => void) => () => void })
@@ -166,6 +190,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
   return (
     <>
+      {/* The FORME palette on :root, before the page so portalled UI inherits it too. */}
+      <FormeTokens />
       <div
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning
@@ -175,20 +201,19 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        {/* Not in a Suspense boundary, so the footer hydrates with the page. App snippets run
-            once the SDK is ready, which can be before a boundary hydrates, and some insert next
-            to `.store-footer` (a "recently viewed" section on agran): inside a boundary still
-            waiting, React found their nodes, failed to hydrate (React #418) and dropped them. */}
         <Footer />
-        <MobileBottomBar
-          navOpen={navOpen}
-          onOpenNav={() => setNavOpen(true)}
-          onCloseNav={() => setNavOpen(false)}
-          accountOpen={accountOpen}
-          onAccountOpenChange={setAccountOpen}
-          secondSheetOpen={importantLinksOpen}
-          onCloseSecondSheet={() => setImportantLinksOpen(false)}
-        />
+        {bottomBarEnabled && (
+          <MobileBottomBar
+            navOpen={navOpen}
+            onOpenNav={() => setNavOpen(true)}
+            onCloseNav={() => setNavOpen(false)}
+            accountOpen={accountOpen}
+            onAccountOpenChange={setAccountOpen}
+            secondSheetOpen={importantLinksOpen}
+            onCloseSecondSheet={() => setImportantLinksOpen(false)}
+            showCategories={bottomBarCategories}
+          />
+        )}
       </div>
 
       <MobileAccountSheet
@@ -203,6 +228,12 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       <ImportantLinksSheet open={importantLinksOpen} onClose={() => setImportantLinksOpen(false)} />
 
       <GlobalModals />
+
+      {G1OptionsHarness && (
+        <Suspense fallback={null}>
+          <G1OptionsHarness />
+        </Suspense>
+      )}
     </>
   );
 }

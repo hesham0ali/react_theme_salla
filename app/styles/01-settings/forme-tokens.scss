@@ -1,0 +1,116 @@
+/*
+ * FORME design tokens — the semantic layer (specs/001-storefront-foundation/contracts/design-tokens.md).
+ *
+ * Layer 1, the scheme values `--forme-l-*` / `--forme-d-*`, is computed from the merchant's
+ * palette by `app/lib/formePalette.ts` and rendered on :root by `FormeTokens`. The fallbacks
+ * below are the default (olive) palette's computed values, so styles stay correct if that
+ * style is not there yet. Components use only the layer-2 tokens defined here.
+ */
+
+@mixin forme-scheme($scheme) {
+  @if $scheme == 'light' {
+    --forme-bg: var(--forme-l-bg, #f7f6f2);
+    --forme-alt: var(--forme-l-alt, #eeede9);
+    --forme-text: var(--forme-l-text, #171717);
+    --forme-muted: var(--forme-l-muted, #5b5b52);
+    --forme-accent: var(--forme-l-accent, #565a42);
+    --forme-accent-hover: var(--forme-l-accent-hover, #484c37);
+    --forme-on-accent: var(--forme-l-on-accent, #ffffff);
+    --forme-accent-text: var(--forme-l-accent-text, #565a42);
+    --forme-focus: var(--forme-l-focus, #565a42);
+    --forme-sale: var(--forme-l-sale, #9c3f2a);
+    --forme-on-sale: var(--forme-l-on-sale, #ffffff);
+    --forme-error: var(--forme-l-error, #a3321f);
+  } @else {
+    --forme-bg: var(--forme-d-bg, #171717);
+    --forme-alt: var(--forme-d-alt, #272726);
+    --forme-text: var(--forme-d-text, #f7f6f2);
+    --forme-muted: var(--forme-d-muted, #b4b3b0);
+    --forme-accent: var(--forme-d-accent, #717460);
+    --forme-accent-hover: var(--forme-d-accent-hover, #5f6151);
+    --forme-on-accent: var(--forme-d-on-accent, #ffffff);
+    --forme-accent-text: var(--forme-d-accent-text, #8e9180);
+    --forme-focus: var(--forme-d-focus, #717460);
+    --forme-sale: var(--forme-d-sale, #c9958a);
+    --forme-on-sale: var(--forme-d-on-sale, #171717);
+    --forme-error: var(--forme-d-error, #f08a75);
+  }
+
+  // Hairlines: the reference's `--line` / `--line-strong`, mixed from text and background.
+  --forme-border: color-mix(in srgb, var(--forme-text) 12%, var(--forme-bg));
+  --forme-border-strong: color-mix(in srgb, var(--forme-text) 28%, var(--forme-bg));
+}
+
+:root,
+.forme-scheme-light {
+  @include forme-scheme('light');
+}
+
+// Dark areas: an explicit `.forme-scheme-dark`, and the merchant's dark footer and top bar,
+// which the engine marks on <body> (`footer_is_dark`, `topnav_is_dark`).
+.forme-scheme-dark,
+body.footer-is-dark .store-footer,
+body.topnav-is-dark .site-header__topnav {
+  @include forme-scheme('dark');
+}
+
+:root {
+  /* Type: the merchant's font (`--font-main`, decision Q3) with the reference's scale. */
+  --forme-display-weight: 600;
+  --forme-display-tracking: -0.03em;
+  --forme-display-leading: 0.98;
+  --forme-h2-size: 44px;
+  --forme-h2-tracking: -0.028em;
+  --forme-h2-leading: 1.02;
+  --forme-label-size: 12px;
+  --forme-label-weight: 600;
+  --forme-label-tracking: 0.14em;
+  --forme-lede-size: 17px;
+  --forme-lede-leading: 1.6;
+
+  /* Layout */
+  --forme-gutter: 48px;
+  --forme-section: 112px;
+  --forme-max-width: 1440px;
+  --forme-radius: 2px;
+
+  /* Focus ring */
+  --forme-focus-width: 2px;
+  --forme-focus-offset: 3px;
+
+  /* Motion: used only under prefers-reduced-motion: no-preference. */
+  --forme-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --forme-duration-fast: 0.2s;
+  --forme-duration: 0.35s;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --forme-gutter: 20px;
+    --forme-section: 72px;
+    --forme-h2-size: 32px;
+  }
+}
+
+/* Arabic: no letter-spacing or case changes, looser display leading (reference [dir=rtl] rule). */
+[dir='rtl'] {
+  --forme-display-tracking: 0;
+  --forme-display-leading: 1.12;
+  --forme-h2-tracking: 0;
+  --forme-label-tracking: 0;
+}
+
+/** The FORME focus ring, for components to include on :focus-visible. */
+@mixin forme-focus-ring {
+  outline: var(--forme-focus-width) solid var(--forme-focus);
+  outline-offset: var(--forme-focus-offset);
+}
+
+/** A transition that only runs when the shopper allows motion. */
+@mixin forme-motion($properties...) {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: $properties;
+    transition-duration: var(--forme-duration-fast);
+    transition-timing-function: var(--forme-ease);
+  }
+}

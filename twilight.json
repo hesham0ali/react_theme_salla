@@ -237,6 +237,49 @@
       ]
     },
     {
+      "id": "mobile_bottom_nav",
+      "label": "شريط التنقل السفلي في الجوال",
+      "description": "يعرض شريط تنقل ثابتاً في أسفل الشاشة على الأجهزة المحمولة (الرئيسية · الفئات · البحث · السلة · الحساب). عند تعطيله يعود التنقل إلى القائمة في رأس الصفحة.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": ["header"]
+    },
+    {
+      "id": "mobile_bottom_nav_categories",
+      "label": "عرض تبويب الفئات في شريط التنقل السفلي",
+      "description": "يظهر فقط عند تفعيل شريط التنقل السفلي.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": ["header"],
+      "conditions": [
+        {
+          "id": "mobile_bottom_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "mobile_header_menu_btn",
+      "label": "عرض زر القائمة في رأس الصفحة على الجوال",
+      "description": "يتيح الوصول للقائمة مباشرةً من رأس الصفحة. يُنصح بتفعيله عند تعطيل شريط التنقل السفلي.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": ["header"]
+    },
+    {
       "type": "boolean",
       "icon": "sicon-toggle-off",
       "label": "شريط علوي داكن",
@@ -474,9 +517,597 @@
       "required": false,
       "value": false,
       "selected": false
+    },
+    {
+      "type": "static",
+      "id": "static-line-forme-colours",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-forme-colours",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> ألوان FORME</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "id": "forme_palette",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "لوحة الألوان",
+      "description": "ست لوحات جاهزة، أو «مخصص» لاختيار ألوانك. تبقى النصوص والأزرار مقروءة في الأقسام الفاتحة والداكنة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "زيتوني (الافتراضي)",
+          "value": "olive",
+          "key": "forme-palette-olive"
+        }
+      ],
+      "options": [
+        {
+          "label": "أحادي اللون",
+          "value": "monochrome",
+          "key": "forme-palette-monochrome"
+        },
+        {
+          "label": "غابة",
+          "value": "forest",
+          "key": "forme-palette-forest"
+        },
+        {
+          "label": "فخامة",
+          "value": "luxury",
+          "key": "forme-palette-luxury"
+        },
+        {
+          "label": "محيط",
+          "value": "ocean",
+          "key": "forme-palette-ocean"
+        },
+        {
+          "label": "زهري",
+          "value": "bloom",
+          "key": "forme-palette-bloom"
+        },
+        {
+          "label": "زيتوني (الافتراضي)",
+          "value": "olive",
+          "key": "forme-palette-olive"
+        },
+        {
+          "label": "مخصص",
+          "value": "custom",
+          "key": "forme-palette-custom"
+        }
+      ]
+    },
+    {
+      "id": "forme_accent_source",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "اللون المميز (الأزرار والروابط)",
+      "description": "لون اللوحة المختارة، أو اللون الأساسي للمتجر كما في لوحة التحكم. يُحسب لون النص فوقه تلقائيًا.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "لون لوحة FORME (الافتراضي)",
+          "value": "palette",
+          "key": "forme-accent-source-palette"
+        }
+      ],
+      "options": [
+        {
+          "label": "لون لوحة FORME (الافتراضي)",
+          "value": "palette",
+          "key": "forme-accent-source-palette"
+        },
+        {
+          "label": "اللون الأساسي للمتجر من لوحة التحكم",
+          "value": "store",
+          "key": "forme-accent-source-store"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون الخلفية",
+      "id": "forme_color_background",
+      "format": "color",
+      "required": false,
+      "value": "#F7F6F2",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون الأسطح والبطاقات",
+      "id": "forme_color_surface",
+      "format": "color",
+      "required": false,
+      "value": "#EEEDE9",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون النص الأساسي",
+      "id": "forme_color_text",
+      "format": "color",
+      "required": false,
+      "value": "#171717",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون النص الثانوي",
+      "id": "forme_color_muted",
+      "format": "color",
+      "required": false,
+      "value": "#5B5B52",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "اللون المميز المخصص",
+      "id": "forme_color_accent",
+      "format": "color",
+      "required": false,
+      "value": "#565A42",
+      "description": "يُستخدم مع «لون لوحة FORME» في إعداد اللون المميز. يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
+    },
+    {
+      "id": "announcement_is_dark",
+      "label": "الشريط الإعلاني داكن",
+      "description": "للأشرطة الإعلانية التي لم تُحدَّد لها ألوان في لوحة التحكم.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
     }
   ],
   "components": [
+    {
+      "key": "d4e7f2a1-8b3c-4f56-9d0e-1a2b3c4d5e6f",
+      "title": {
+        "en": "FORME Hero",
+        "ar": "بطل (FORME)"
+      },
+      "icon": "sicon-image",
+      "path": "home.forme-hero",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "hero-desc",
+          "value": "<div>بطل بكامل الشاشة مع تأثيرات انتقالية وتلاشي متدرج — صمم ليظهر في موضع 1 من الصفحة الرئيسية مع رأس الصفحة الشفاف.</div>"
+        },
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 3,
+          "label": null,
+          "item_label": "شريحة",
+          "value": [
+            {
+              "slides.image": "",
+              "slides.eyebrow": "",
+              "slides.title": "",
+              "slides.subtitle": "",
+              "slides.cta_text": "",
+              "slides.cta_url": "/",
+              "slides.align": "start"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.image",
+              "label": "صورة الخلفية",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "صورة بالعرض الكامل — المقاس المناسب 1920×1080 بكسل."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.mobile_image",
+              "label": "صورة الجوال (اختياري)",
+              "format": "image",
+              "required": false,
+              "placeholder": null,
+              "description": "قصاصة مخصصة للشاشات الصغيرة ≤ 640 بكسل. إذا لم تُحدد تُستخدم الصورة الرئيسية."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "id": "slides.eyebrow",
+              "label": "نص صغير (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "خريف / شتاء 2026",
+              "description": "يظهر فوق العنوان بحجم صغير.",
+              "minLength": 0,
+              "maxLength": 60
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "value": null,
+              "id": "slides.title",
+              "label": "العنوان الرئيسي",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "عنوان الحملة",
+              "description": "سطر جديد يُعرض كسطر جديد على الشاشة.",
+              "minLength": 0,
+              "maxLength": 120
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "value": null,
+              "id": "slides.subtitle",
+              "label": "النص الوصفي (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "جملة داعمة قصيرة",
+              "minLength": 0,
+              "maxLength": 160
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "value": null,
+              "id": "slides.cta_text",
+              "label": "نص الزر الرئيسي (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "اكتشف المجموعة",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "id": "slides.cta_dest",
+              "label": "وجهة الزر الرئيسي",
+              "format": "dropdown-list",
+              "required": false,
+              "source": "Manual",
+              "selected": [{"label": "رابط مخصص", "value": "custom", "key": "cta-dest-custom"}],
+              "options": [
+                {"label": "رابط مخصص (أدخل الرابط أدناه)", "value": "custom", "key": "cta-dest-custom"},
+                {"label": "جميع المنتجات (/products)", "value": "products", "key": "cta-dest-products"},
+                {"label": "الأقسام والفئات (/categories)", "value": "categories", "key": "cta-dest-categories"},
+                {"label": "الماركات (/brands)", "value": "brands", "key": "cta-dest-brands"},
+                {"label": "صفحة تواصل معنا (/contact)", "value": "contact", "key": "cta-dest-contact"},
+                {"label": "مدونة المتجر (/blog)", "value": "blog", "key": "cta-dest-blog"},
+                {"label": "تسجيل الدخول / حسابي (/account)", "value": "account", "key": "cta-dest-account"}
+              ],
+              "description": "اختر وجهة سريعة أو اختر «رابط مخصص» وأدخل الرابط يدوياً أدناه."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-link",
+              "value": null,
+              "id": "slides.cta_url",
+              "label": "رابط الزر الرئيسي (رابط مخصص)",
+              "format": "url",
+              "required": false,
+              "description": "يُستخدم فقط عند اختيار «رابط مخصص» أعلاه. رابط نسبي (/products) أو رابط خارجي كامل."
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "id": "slides.cta2_dest",
+              "label": "وجهة الزر الثاني",
+              "format": "dropdown-list",
+              "required": false,
+              "source": "Manual",
+              "selected": [{"label": "رابط مخصص", "value": "custom", "key": "cta2-dest-custom"}],
+              "options": [
+                {"label": "رابط مخصص (أدخل الرابط أدناه)", "value": "custom", "key": "cta2-dest-custom"},
+                {"label": "جميع المنتجات (/products)", "value": "products", "key": "cta2-dest-products"},
+                {"label": "الأقسام والفئات (/categories)", "value": "categories", "key": "cta2-dest-categories"},
+                {"label": "الماركات (/brands)", "value": "brands", "key": "cta2-dest-brands"},
+                {"label": "صفحة تواصل معنا (/contact)", "value": "contact", "key": "cta2-dest-contact"},
+                {"label": "مدونة المتجر (/blog)", "value": "blog", "key": "cta2-dest-blog"},
+                {"label": "تسجيل الدخول / حسابي (/account)", "value": "account", "key": "cta2-dest-account"}
+              ]
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "value": null,
+              "id": "slides.cta2_text",
+              "label": "نص الزر الثاني (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "تسوّق الآن",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "string",
+              "icon": "sicon-link",
+              "value": null,
+              "id": "slides.cta2_url",
+              "label": "رابط الزر الثاني",
+              "format": "url",
+              "required": false,
+              "description": "رابط نسبي (مثال: /products أو /categories/slug) أو رابط خارجي كامل. يعمل في العربية والإنجليزية."
+            },
+            {
+              "type": "items",
+              "icon": "sicon-layout-01",
+              "id": "slides.align",
+              "label": "موضع النص",
+              "format": "dropdown-list",
+              "required": false,
+              "source": "Manual",
+              "selected": [
+                {
+                  "label": "يسار/يمين الشاشة",
+                  "value": "start",
+                  "key": "hero-align-start"
+                }
+              ],
+              "options": [
+                {
+                  "label": "يسار/يمين الشاشة",
+                  "value": "start",
+                  "key": "hero-align-start"
+                },
+                {
+                  "label": "الطرف الآخر",
+                  "value": "end",
+                  "key": "hero-align-end"
+                }
+              ]
+            },
+            {
+              "type": "static",
+              "id": "slides.colors-title",
+              "format": "title",
+              "value": "ألوان الشريحة (اختياري)"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.eyebrow_color",
+              "label": "لون النص الصغير (Eyebrow)",
+              "format": "color",
+              "required": false,
+              "description": "اتركه فارغاً لاستخدام الأبيض الشفاف الافتراضي."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.heading_color",
+              "label": "لون العنوان",
+              "format": "color",
+              "required": false,
+              "description": "اتركه فارغاً لاستخدام الأبيض الافتراضي."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.sub_color",
+              "label": "لون النص الوصفي",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.cta_bg",
+              "label": "خلفية الزر الرئيسي",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.cta_color",
+              "label": "لون نص الزر الرئيسي",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.cta2_bg",
+              "label": "خلفية الزر الثاني",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.cta2_color",
+              "label": "لون نص الزر الثاني",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.cta2_border_color",
+              "label": "لون حدود الزر الثاني",
+              "format": "color",
+              "required": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-paint-bucket",
+              "value": null,
+              "id": "slides.overlay_color",
+              "label": "لون طبقة التعتيم",
+              "format": "color",
+              "required": false,
+              "description": "لون يُضاف فوق الصورة لتحسين قراءة النص. اتركه فارغاً للتعتيم التلقائي."
+            },
+            {
+              "type": "number",
+              "icon": "sicon-layers-01",
+              "value": null,
+              "id": "slides.overlay_opacity",
+              "label": "شفافية التعتيم (0–100)",
+              "format": "number",
+              "required": false,
+              "minLength": 0,
+              "maxLength": 100,
+              "description": "يُفعَّل فقط عند تحديد لون التعتيم."
+            }
+          ]
+        },
+        {
+          "type": "static",
+          "id": "hero-anim-title",
+          "format": "title",
+          "value": "الحركة والانتقالات"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-move",
+          "id": "hero_animate",
+          "label": "تفعيل الحركة والانتقالات",
+          "description": "مفتاح رئيسي لجميع التأثيرات المتحركة. عند التعطيل لا تظهر أي حركة بصرف النظر عن الإعدادات الفردية أدناه.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-play",
+          "id": "hero_autoplay",
+          "label": "التشغيل التلقائي للشرائح",
+          "description": "يُقدِّم الشرائح تلقائيًا. يتوقف عند حركة المؤشر أو تركيز لوحة المفاتيح.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "number",
+          "icon": "sicon-clock",
+          "id": "hero_slide_duration",
+          "label": "مدة عرض كل شريحة (ثوانٍ)",
+          "format": "number",
+          "required": false,
+          "value": 7,
+          "minLength": 2,
+          "maxLength": 30,
+          "description": "يُطبَّق فقط عند تفعيل التشغيل التلقائي."
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-move",
+          "id": "hero_ken_burns",
+          "label": "تأثير التكبير التدريجي للصورة (Ken Burns)",
+          "description": "حركة بطيئة للتكبير على الصور. لا تظهر عند تفضيل المستخدم لتقليل الحركة.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-layers-01",
+          "id": "hero_crossfade",
+          "label": "انتقال بالتلاشي بين الشرائح",
+          "description": "تلاشٍ سلس عند الانتقال. لا تظهر عند تفضيل المستخدم لتقليل الحركة.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "number",
+          "icon": "sicon-clock",
+          "id": "hero_transition_duration",
+          "label": "مدة انتقال التلاشي (ثوانٍ)",
+          "format": "number",
+          "required": false,
+          "value": 1.1,
+          "minLength": 0.3,
+          "maxLength": 5,
+          "description": "سرعة التلاشي بين الشرائح. الافتراضي 1.1 ثانية."
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-move-horizontal",
+          "id": "hero_animate_text",
+          "label": "تحريك ظهور نصوص الشريحة",
+          "description": "النصوص والأزرار تظهر بحركة انزلاق تدريجية. لا تظهر عند تفضيل المستخدم لتقليل الحركة.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "static",
+          "id": "hero-controls-title",
+          "format": "title",
+          "value": "أدوات التحكم (أشرطة التقدم والأسهم)"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-paint-bucket",
+          "value": null,
+          "id": "hero_control_color",
+          "label": "لون أشرطة التقدم والأسهم",
+          "format": "color",
+          "required": false,
+          "description": "اتركه فارغاً لاستخدام الأبيض الافتراضي."
+        },
+        {
+          "type": "static",
+          "id": "hero-layout-title",
+          "format": "title",
+          "value": "التخطيط والرأس"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-layout-01",
+          "id": "hero_header_overlap",
+          "label": "رأس الصفحة شفاف فوق البطل",
+          "description": "يجعل رأس الصفحة يمتد فوق صورة البطل بخلفية شفافة. عند التعطيل يظهر رأس الصفحة فوق البطل بخلفيته الاعتيادية.",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        }
+      ]
+    },
     {
       "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
       "title": {
