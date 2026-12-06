@@ -99,20 +99,23 @@ makes them pass.
 
 ## Phase 5: Verification
 
-- [ ] FA012 Run `pnpm test` — expect all 20 new tests to pass, existing tests unchanged
-       Record total passing test count.
+- [X] FA012 Run `pnpm test` — expect all 20 new tests to pass, existing tests unchanged
+       Outcome: 900/900 pass (77 test files). 21 new FAQ tests (FA-T01–FA-T20 + FA-T16b). No regressions.
 
-- [ ] FA013 Run `pnpm typecheck` — expect 0 errors
+- [X] FA013 Run `pnpm typecheck` — expect 0 errors
+       Outcome: `tsc --noEmit` exits 0, 0 errors.
 
-- [ ] FA014 Run `pnpm build` — expect 0 new errors (pre-existing warnings are acceptable)
+- [X] FA014 Run `pnpm build` — expect 0 new errors (pre-existing warnings are acceptable)
+       Outcome: 14 pre-existing best-practices warnings (unchanged). 0 errors. Client + server built successfully.
 
-- [ ] FA015 Run `pnpm check:manifest` — expect 0 errors
+- [X] FA015 Run `pnpm check:manifest` — expect 0 errors
+       Outcome: `twilight.json: 0 error(s), 0 warning(s)`.
 
-- [ ] FA016 Commit: `docs: 005 FAQ Accordion spec, plan, tasks`
-       (spec + plan + tasks only — no application code)
+- [X] FA016 Commit: `docs: 005 FAQ Accordion spec, plan, tasks`
+       Delivered as part of combined commit 57ea835 (spec + plan + tasks shipped together with implementation).
 
-- [ ] FA017 Commit: `feat: 005 FaqBlock component, SCSS, tests, twilight.json, router, locales`
-       (all implementation files in one checkpoint commit, or split per git strategy in plan.md)
+- [X] FA017 Commit: `feat: 005 FaqBlock component, SCSS, tests, twilight.json, router, locales`
+       Outcome: commit 57ea835 — 12 files changed, 1586 insertions. All gates recorded above.
 
 ---
 
