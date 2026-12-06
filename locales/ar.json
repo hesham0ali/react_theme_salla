@@ -125,5 +125,11 @@
   "blocks.hero.nav": "التنقل بين الشرائح",
   "blocks.home.products_count": "{{count}} منتج",
   "blocks.home.shop_by_category": "تسوق حسب التصنيف",
-  "blocks.home.new_arrivals": "وصل حديثاً"
+  "blocks.home.new_arrivals": "وصل حديثاً",
+  "blocks.faq.title": "معلومات تهمّك",
+  "blocks.faq.eyebrow": "المساعدة",
+  "blocks.faq.lede": "لم تجد ما تبحث عنه؟ يرد فريقنا خلال ساعات قليلة.",
+  "blocks.faq.contact": "تواصل مع الدعم",
+  "blocks.faq.expand": "عرض إجابة: {question}",
+  "blocks.faq.collapse": "إخفاء إجابة: {question}"
 }

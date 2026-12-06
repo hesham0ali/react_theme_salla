@@ -1,0 +1,246 @@
+// ─── FAQ Accordion Block ──────────────────────────────────────────────────────
+// Block key: forme-faq  |  home.forme-faq
+// Reference: hesham0ali/shopify-salla-theme — public/assets/css/forme-theme.css .faq* .acc*
+
+// --- Section -----------------------------------------------------------------
+
+.s-block--forme-faq {
+  background: var(--forme-alt);
+  padding-block: var(--forme-section);
+}
+
+// --- FAQ layout (12-column grid inside .container) ---------------------------
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+// Split (default): head in cols 1–4 (sticky), list in cols 6–13
+.faq__head {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: start;
+  position: sticky;
+  top: 110px;
+}
+
+.faq__list {
+  grid-column: 6 / 13;
+  border-top: 1px solid var(--forme-border-strong);
+}
+
+// Stacked variant: both full-width, no sticky
+.faq--stacked {
+  .faq__head,
+  .faq__list {
+    grid-column: 1 / 13;
+    position: static;
+  }
+}
+
+// --- Head typography (scoped to avoid global leakage) ------------------------
+
+.faq__head .eyebrow {
+  font-size: var(--forme-label-size, 12px);
+  font-weight: var(--forme-label-weight, 600);
+  letter-spacing: var(--forme-label-tracking, 0.14em);
+  text-transform: uppercase;
+  color: var(--forme-accent-text);
+  margin: 0;
+}
+
+.faq__head .h2 {
+  font-family: var(--salla-font-heading, inherit);
+  font-size: var(--forme-h2-size, 44px);
+  font-weight: 600;
+  letter-spacing: var(--forme-h2-tracking, -0.028em);
+  line-height: var(--forme-h2-leading, 1.02);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.faq__head .lede {
+  font-size: var(--forme-lede-size, 17px);
+  line-height: var(--forme-lede-leading, 1.6);
+  color: var(--forme-muted);
+  text-wrap: pretty;
+  max-width: 46ch;
+  margin: 0;
+}
+
+.faq__head .link-u {
+  display: inline;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--forme-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--forme-accent);
+  }
+
+  &:focus-visible {
+    @include forme-focus-ring;
+  }
+}
+
+// --- Accordion item ----------------------------------------------------------
+
+.acc {
+  border-bottom: 1px solid var(--forme-border-strong);
+}
+
+.acc__btn {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: start;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 12px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+
+  &:hover {
+    color: var(--forme-accent-text);
+  }
+
+  &:focus-visible {
+    @include forme-focus-ring;
+  }
+}
+
+// --- Circle icon: draws + (two lines at 90°), becomes — on open --------------
+
+.acc__ic {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--forme-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 1.5px;
+    background: currentColor;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.35s var(--forme-ease);
+    }
+  }
+
+  // Vertical bar of the + sign
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+
+.acc.is-open .acc__ic {
+  background: var(--forme-accent);
+  color: var(--forme-on-accent);
+  border-color: var(--forme-accent);
+}
+
+// Vertical bar rotates to 0° → forms the — sign
+.acc.is-open .acc__ic::after {
+  transform: rotate(0deg);
+}
+
+// --- Panel expand / collapse (grid-template-rows trick) ----------------------
+
+.acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows 0.4s var(--forme-ease);
+  }
+}
+
+.acc.is-open .acc__panel {
+  grid-template-rows: 1fr;
+}
+
+.acc__panel > div {
+  overflow: hidden;
+}
+
+.acc__panel p {
+  padding-block-end: 28px;
+  padding-inline-end: 64px;
+  color: var(--forme-muted);
+  line-height: 1.65;
+  max-width: 62ch;
+  white-space: pre-line;
+  margin: 0;
+}
+
+// --- Tablet (≤ 1024px): full-width columns, no sticky ------------------------
+
+@media (max-width: 1024px) {
+  .faq__head {
+    grid-column: 1 / 13;
+    position: static;
+  }
+
+  .faq__list {
+    grid-column: 1 / 13;
+  }
+}
+
+// --- Mobile (≤ 640px): flex column, slightly smaller question font -----------
+
+@media (max-width: 640px) {
+  .faq {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .acc__btn {
+    font-size: 16px;
+    min-height: 68px;
+  }
+
+  .acc__panel p {
+    padding-inline-end: 0;
+  }
+}
+
+// --- Motion suppression ------------------------------------------------------
+
+// prefers-reduced-motion: handled per-property above with the no-preference guard.
+// G4 global no-animate body class (Phase 2 — selector is inert until Phase 2 lands):
+body.no-animate {
+  .acc__ic,
+  .acc__ic::before,
+  .acc__ic::after,
+  .acc__panel {
+    transition: none !important;
+  }
+}

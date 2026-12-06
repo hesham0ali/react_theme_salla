@@ -12,6 +12,7 @@ import {
   Brands,
   CustomTestimonials,
   EnhancedSlider,
+  FaqBlock,
   FeaturedProducts,
   featuredProductsConfig,
   FixedProducts,
@@ -89,6 +90,7 @@ registerHomeComponents({
   blog: Blog,
   'forme-shop-by-category': ShopByCategory,
   'forme-new-arrivals': NewArrivals,
+  'forme-faq': FaqBlock,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -100,6 +102,9 @@ registerHomeComponentConfig({
   'featured-products-special-product': featuredProductsConfig,
   'forme-shop-by-category': {
     className: 's-block s-block--forme-shop-by-category',
+  },
+  'forme-faq': {
+    className: 's-block s-block--forme-faq',
   },
   'forme-new-arrivals': {
     className: 's-block s-block--forme-new-arrivals',

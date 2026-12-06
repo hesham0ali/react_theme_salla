@@ -3118,6 +3118,154 @@
           "description": "عند ترك الحقل فارغاً يُخفى زر 'عرض الكل'"
         }
       ]
+    },
+    {
+      "key": "52ba4d44-3376-4d62-b39c-a5f97a22fa36",
+      "title": {
+        "en": "FAQ Accordion",
+        "ar": "أسئلة شائعة"
+      },
+      "icon": "sicon-message-question",
+      "path": "home.forme-faq",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "faq-desc",
+          "value": "<div>قسم أسئلة شائعة بأكورديون — يظهر في الصفحة الرئيسية مع رأس ثابت (split) أو فوق الأكورديون (stacked).</div>"
+        },
+        {
+          "id": "layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "تخطيط القسم",
+          "description": "Split: رأس ثابت في عمود + الأكورديون بجانبه (desktop). Stacked: الرأس فوق الأكورديون على جميع الشاشات.",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "Split (رأس ثابت)",
+              "value": "split",
+              "key": "faq-layout-split"
+            }
+          ],
+          "options": [
+            {
+              "label": "Split (رأس ثابت)",
+              "value": "split",
+              "key": "faq-layout-split"
+            },
+            {
+              "label": "Stacked (رأس فوق)",
+              "value": "stacked",
+              "key": "faq-layout-stacked"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "id": "eyebrow",
+          "label": "نص صغير (Eyebrow)",
+          "format": "text",
+          "required": false,
+          "placeholder": "المساعدة",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "title",
+          "label": "عنوان القسم",
+          "format": "text",
+          "required": false,
+          "placeholder": "معلومات تهمّك",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "lede",
+          "label": "وصف القسم (اختياري)",
+          "format": "textarea",
+          "required": false,
+          "placeholder": "لم تجد ما تبحث عنه؟",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-type-square",
+          "id": "cta_text",
+          "label": "نص رابط التواصل (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "تواصل مع الدعم",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "id": "cta_url",
+          "label": "رابط التواصل (اختياري)",
+          "format": "url",
+          "required": false,
+          "description": "رابط نسبي (/contact) أو خارجي. يظهر فقط عند ملء كلا الحقلين."
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 20,
+          "label": null,
+          "item_label": "سؤال",
+          "value": [
+            {
+              "items.question": "ما سياسة الإرجاع؟",
+              "items.answer": "يمكنك إرجاع المنتجات خلال 14 يوماً من تاريخ الاستلام بشرط أن تكون بحالتها الأصلية مع وسوم السعر."
+            },
+            {
+              "items.question": "متى يصل طلبي؟",
+              "items.answer": "تُشحن الطلبات خلال 1–2 يوم عمل. يصلك بريد تأكيد مع رابط تتبع فور مغادرة الطلب للمستودع."
+            },
+            {
+              "items.question": "كيف أتواصل مع خدمة العملاء؟",
+              "items.answer": "يمكنك التواصل معنا عبر صفحة \"اتصل بنا\" أو عبر البريد الإلكتروني. يرد الفريق خلال ساعات قليلة."
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-message-question",
+              "id": "items.question",
+              "label": "السؤال",
+              "format": "text",
+              "required": true,
+              "placeholder": "أدخل السؤال هنا...",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.answer",
+              "label": "الإجابة",
+              "format": "textarea",
+              "required": true,
+              "placeholder": "أدخل الإجابة هنا...",
+              "minLength": 1,
+              "maxLength": 600
+            }
+          ]
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

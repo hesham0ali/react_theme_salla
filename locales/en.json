@@ -125,5 +125,11 @@
   "blocks.hero.nav": "Slide navigation",
   "blocks.home.products_count": "{{count}} products",
   "blocks.home.shop_by_category": "Shop by Category",
-  "blocks.home.new_arrivals": "New Arrivals"
+  "blocks.home.new_arrivals": "New Arrivals",
+  "blocks.faq.title": "Good to Know",
+  "blocks.faq.eyebrow": "Help",
+  "blocks.faq.lede": "Can't find what you're looking for? Our team replies within a few hours.",
+  "blocks.faq.contact": "Contact support",
+  "blocks.faq.expand": "Expand answer: {question}",
+  "blocks.faq.collapse": "Collapse answer: {question}"
 }
