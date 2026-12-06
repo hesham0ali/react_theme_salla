@@ -1,0 +1,139 @@
+// ─── Benefits & Perks Block ───────────────────────────────────────────────────
+// Block key: forme-perks  |  home.forme-perks
+// Reference: hesham0ali/shopify-salla-theme — public/assets/css/forme-theme.css .perks* .perk*
+
+// --- Section -----------------------------------------------------------------
+
+.s-block--forme-perks {
+  background: var(--forme-bg);
+}
+
+// --- Bordered strip (top + bottom hairlines) ---------------------------------
+
+.perks-wrap {
+  border-top: 1px solid var(--forme-border);
+  border-bottom: 1px solid var(--forme-border);
+  padding-block: 44px;
+}
+
+// --- Grid (column count driven by .perks--{n}) --------------------------------
+
+.perks {
+  display: grid;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.perks--1 { grid-template-columns: 1fr; }
+.perks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.perks--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.perks--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+// --- Perk item ---------------------------------------------------------------
+
+.perk {
+  min-width: 0;
+}
+
+.perk__inner {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: start;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.perk__inner {
+  &:hover .perk__title {
+    color: var(--forme-accent-text);
+  }
+
+  &:focus-visible {
+    @include forme-focus-ring;
+    border-radius: var(--forme-radius);
+    outline-offset: 4px;
+  }
+}
+
+// --- Icon circle -------------------------------------------------------------
+
+.perk__i {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--forme-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forme-accent-text);
+  font-size: 20px;
+  flex: none;
+}
+
+// --- Text --------------------------------------------------------------------
+
+.perk__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.perk__title {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.perk__desc {
+  color: var(--forme-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+// --- Tablet (≤ 1024px): cap at 2 columns ------------------------------------
+
+@media (max-width: 1024px) {
+  .perks--3,
+  .perks--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+}
+
+// --- Mobile (≤ 640px): 1 column, icon stacks above text ---------------------
+
+@media (max-width: 640px) {
+  .perks-wrap {
+    padding-block: 36px;
+  }
+
+  .perks--2,
+  .perks--3,
+  .perks--4 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .perk__inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .perk__i {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .perk__title {
+    font-size: 14px;
+  }
+
+  .perk__desc {
+    font-size: 13px;
+  }
+}

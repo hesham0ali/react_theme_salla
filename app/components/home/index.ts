@@ -13,3 +13,4 @@ export { ShopByCategory } from './ShopByCategory';
 export { SliderProductsWithHeader } from './SliderProductsWithHeader';
 export { EnhancedSquareBanners } from './EnhancedSquareBanners';
 export { FaqBlock } from './FaqBlock';
+export { PerksBlock } from './PerksBlock';

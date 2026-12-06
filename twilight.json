@@ -3266,6 +3266,98 @@
           ]
         }
       ]
+    },
+    {
+      "key": "ec3892e7-60e1-43a9-9754-524dcad3f6d6",
+      "title": {
+        "en": "Benefits & Perks",
+        "ar": "مزايا وفوائد"
+      },
+      "icon": "sicon-award",
+      "path": "home.forme-perks",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "perks-desc",
+          "value": "<div>شريط مزايا ثقة أفقي — أيقونة + عنوان + وصف اختياري لكل ميزة.</div>"
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 8,
+          "label": null,
+          "item_label": "ميزة",
+          "value": [
+            {
+              "items.icon": "sicon-truck",
+              "items.title": "شحن مجاني",
+              "items.description": "توصيل عادي مجاني للطلبات فوق 400 ر.س."
+            },
+            {
+              "items.icon": "sicon-refresh-cw-01",
+              "items.title": "استرجاع سهل",
+              "items.description": "14 يومًا لاستبدال المنتجات المؤهلة أو استرجاعها."
+            },
+            {
+              "items.icon": "sicon-shield-01",
+              "items.title": "دفع آمن",
+              "items.description": "مدفوعات مشفّرة بجميع الطرق الرئيسية."
+            },
+            {
+              "items.icon": "sicon-headphone",
+              "items.title": "دعم مخصص",
+              "items.description": "فريق حقيقي طوال أيام الأسبوع عبر المحادثة أو البريد."
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-star",
+              "id": "items.icon",
+              "label": "الأيقونة",
+              "format": "icon",
+              "required": true,
+              "value": "sicon-star"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.title",
+              "label": "العنوان",
+              "format": "text",
+              "required": true,
+              "placeholder": "أدخل العنوان هنا...",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.description",
+              "label": "الوصف (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "جملة وصفية قصيرة...",
+              "minLength": 0,
+              "maxLength": 120
+            },
+            {
+              "type": "string",
+              "icon": "sicon-link",
+              "id": "items.url",
+              "label": "الرابط (اختياري)",
+              "format": "url",
+              "required": false,
+              "description": "الميزة كاملة تصبح رابطاً عند الملء. اتركه فارغاً لإبقائها غير قابلة للنقر."
+            }
+          ]
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

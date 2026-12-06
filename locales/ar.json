@@ -131,5 +131,6 @@
   "blocks.faq.lede": "لم تجد ما تبحث عنه؟ يرد فريقنا خلال ساعات قليلة.",
   "blocks.faq.contact": "تواصل مع الدعم",
   "blocks.faq.expand": "عرض إجابة: {question}",
-  "blocks.faq.collapse": "إخفاء إجابة: {question}"
+  "blocks.faq.collapse": "إخفاء إجابة: {question}",
+  "blocks.perks.aria": "مزايا المتجر"
 }

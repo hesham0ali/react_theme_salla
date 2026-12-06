@@ -131,5 +131,6 @@
   "blocks.faq.lede": "Can't find what you're looking for? Our team replies within a few hours.",
   "blocks.faq.contact": "Contact support",
   "blocks.faq.expand": "Expand answer: {question}",
-  "blocks.faq.collapse": "Collapse answer: {question}"
+  "blocks.faq.collapse": "Collapse answer: {question}",
+  "blocks.perks.aria": "Store benefits"
 }

@@ -14,6 +14,7 @@ import {
   EnhancedSlider,
   FaqBlock,
   FeaturedProducts,
+  PerksBlock,
   featuredProductsConfig,
   FixedProducts,
   HeroBlock,
@@ -91,6 +92,7 @@ registerHomeComponents({
   'forme-shop-by-category': ShopByCategory,
   'forme-new-arrivals': NewArrivals,
   'forme-faq': FaqBlock,
+  'forme-perks': PerksBlock,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -105,6 +107,9 @@ registerHomeComponentConfig({
   },
   'forme-faq': {
     className: 's-block s-block--forme-faq',
+  },
+  'forme-perks': {
+    className: 's-block s-block--forme-perks',
   },
   'forme-new-arrivals': {
     className: 's-block s-block--forme-new-arrivals',
