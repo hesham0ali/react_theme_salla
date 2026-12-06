@@ -1,217 +1,206 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-05 (session 3 — editor registration debug)
+**Updated:** 2026-12-06 (session 4 — FAQ Accordion + Benefits & Perks blocks)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `5840bb1`
-**Push status:** remote up to date
-**Working tree:** clean (all changes committed and pushed)
-**Do not merge or force-push `main`.**
+**Latest commit:** `b1e3bf6`
+**Push status:** pending (all commits local only as of this update)
+**Working tree:** clean after docs/ commit
 
 ---
 
-## Automated check results (session 3 final, 2026-12-05)
+## Automated check results (session 4 final, 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 879/879 across 76 files |
-| `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified in baseline.md) |
+| `pnpm test` | ✓ 918/918 across 78 files |
+| `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified) |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 
 ---
 
-## Editor registration investigation (2026-12-05)
+## Implemented blocks (all sessions to date)
 
-**Reported symptom:** `forme-shop-by-category` and `forme-new-arrivals` did not appear in the
-local dev editor's "Add Component" panel; `forme-hero` appeared correctly.
+### Block 001 — Storefront Foundation (`specs/001-storefront-foundation/`)
 
-**Root cause: browser-side stale schema cache — no code defect.**
+Header, footer, mobile nav, product card, design token system, palette presets, merchant settings.
+65/71 tasks complete; 6 browser-only tasks open (T044/T050/T055/T060/T064/T069).
 
-Investigation confirmed:
-1. The dev server correctly serves the updated schema with all 14 components. Fetching
-   `http://localhost:5173/@id/__x00__virtual:twilight/schema` returns both new components.
-2. The vite plugin (`twilight:schema`) watches `twilight.json`, invalidates
-   `virtual:twilight/schema`, and sends `server.ws.send({ type: "full-reload" })` when the
-   file changes.
-3. `twilight.json` was last modified at **20:09** (when the components were added in session 3).
-   `twilight.preview.json` was last saved at **13:48** — confirming the editor browser was not
-   connected to the dev server WebSocket at the time of the change. The `full-reload` signal
-   was sent to zero connected clients.
-4. The editor browser retains the schema from before 20:09 (12 components, not 14).
+### Block 002 — Hero Carousel (`home.forme-hero`)
 
-**Fix: reload the editor browser.**
-
-Navigate to `http://localhost:5173/__twilight/editor` (or reload the existing tab).
-Vite serves virtual modules with `no-cache` headers; a reload re-fetches
-`virtual:twilight/schema` and both new components appear in the "Add Component" panel
-immediately.
-
-**No code, manifest, or twilight.json change is required.** `pnpm check:manifest` confirms
-0 errors; the schema structure of the new components matches the Hero (which works).
-
-**To prevent this in future sessions:** whenever a session adds components to `twilight.json`
-without the editor browser open, do a simple reload of the editor before testing. The vite
-watcher handles all subsequent in-session changes automatically.
-
----
-
-## Implemented blocks
+**Files:** `app/components/home/HeroBlock.tsx`, `app/styles/04-components/hero.scss`
+**Tests:** `HeroBlock.test.tsx` (H001–H016, automated)
+**QA open:** HQ01–HQ45 (manual browser)
 
 ### Block 003 — Shop by Category (`home.forme-shop-by-category`)
 
-**Files:**
-- `app/components/home/ShopByCategory.tsx`
-- `app/styles/04-components/home-blocks.scss` (`.forme-sbc` block, appended)
-- `specs/003-shop-by-category/spec.md` and `tasks.md`
-- Tests: `tests/components/home/ShopByCategory.test.tsx` (14 tests, all pass)
-
-**Merchant settings:**
-
-| Field id | type / format | multilanguage | required | default | purpose |
-|---|---|---|---|---|---|
-| `eyebrow` | string / text | ✓ | no | — | Optional small label above the heading |
-| `title` | string / text | ✓ | no | — | Section h2 |
-| `view_all_url` | items / variable-list | — | no | `[]` | Optional "View all" link in heading |
-| `categories` | items / dropdown-list | — | **yes** | — | 2–5 Salla categories (source: `categories`) |
-
-**Data source:** Salla native category picker (`source: "categories"`, `multichoice: true`,
-`searchable: true`). The engine delivers each selected category as `{ id, name, url, image,
-products_count, icon }`. Category images and names come directly from the merchant's
-Salla dashboard — no per-card overrides.
-
-**Limitations:**
-- Maximum 5 categories displayed; the component ignores any beyond index 4.
-- The `categories` field has `required: true` but twilight.json does not enforce a maximum count
-  via `dropdown-list`; the display limit is enforced by `categories.slice(0, 5)` only.
-- No per-card image, title, or URL override — all content is from the Salla category entity.
-- The view_all_url must be set manually; there is no auto-population from the first category's URL.
-
-**Responsive layout:**
-
-| Viewport | Behaviour |
-|---|---|
-| > 992px desktop | Asymmetric grid: `1.25fr 1fr 1fr × 2 rows (360px each)`; card A spans both rows |
-| 480–992px tablet | 2-col grid: row 1 = 440px (A, B), rows 2–3 = 280px (C, D), row 3 = E full width |
-| < 480px mobile | Horizontal scroll carousel, 72% wide cards, `aspect-ratio: 3/4`, scroll-snap |
-
-**CSS modifier for count variants:** `.forme-sbc__grid--2`, `--3`, `--4`, `--5` (automatically applied).
-
----
+**Files:** `app/components/home/ShopByCategory.tsx`
+**Tests:** `ShopByCategory.test.tsx` (14 tests)
+**QA open:** S008–S014 (manual browser)
 
 ### Block 004 — New Arrivals Carousel (`home.forme-new-arrivals`)
 
+**Files:** `app/components/home/NewArrivals.tsx`, `app/components/common/ScrollCarousel.tsx`
+**Tests:** `NewArrivals.test.tsx` (8 tests) + 4 `ScrollCarousel` tests
+**QA open:** P010–P016 (manual browser)
+
+### Block 005 — FAQ Accordion (`home.forme-faq`) ← NEW in session 4
+
 **Files:**
-- `app/components/home/NewArrivals.tsx`
-- `app/styles/04-components/home-blocks.scss` (`.forme-na` block + `.scroll-carousel__progress-*`)
-- `app/components/common/ScrollCarousel.tsx` (added `showProgressBar?: boolean` prop)
-- `specs/004-product-carousel/spec.md` and `tasks.md`
-- Tests: `tests/components/home/NewArrivals.test.tsx` (8 tests) + 4 new `ScrollCarousel` tests
+- `app/components/home/FaqBlock.tsx`
+- `app/styles/04-components/_faq.scss`
+- `specs/005-faq-accordion/spec.md`, `plan.md`, `tasks.md`
+- `tests/components/home/FaqBlock.test.tsx` (21 tests, all pass)
 
-**Merchant settings:**
+**Key implementation details:**
+- `collection` field (1–20 Q&A items), plain text
+- Two layout variants: `split` (sticky head + accordion, default) / `stacked` (head above list)
+- Single-open accordion, first item open by default
+- CSS `grid-template-rows: 0fr → 1fr` transition
+- Circle +/— icon (pseudo-element, fills with `--forme-accent` when open)
+- JSON-LD `FAQPage` structured data embedded server-side
+- Multiple instances supported (independent state)
+- RTL: `text-align: start`, `padding-inline-end`
+- G4 + `prefers-reduced-motion` suppression
+- Commits: `57ea835` (implementation) + `48fcc81` (verification)
 
-| Field id | type / format | multilanguage | required | default | purpose |
-|---|---|---|---|---|---|
-| `eyebrow` | string / text | ✓ | no | — | Optional small label above the heading |
-| `title` | string / text | ✓ | no | — | Section h2 |
-| `products` | items / dropdown-list | — | no | `[]` | Specific products (source: `products`); empty → `latest` |
-| `limit` | string / text | — | no | `"8"` | Number of products to display |
-| `display_all_url` | items / variable-list | — | no | `[]` | Optional "View all" link in heading |
+**Merchant settings (block-level fields):**
 
-**Data source:** `product.queries.list()` from the engine API (`@salla.sa/twilight-theme-engine/api/product`).
-When the merchant leaves `products` empty the component falls back to `source: 'latest'`. When specific
-products are selected the engine delivers `{ source: 'selected', source_value: [...ids] }`.
-Supported `ProductsListSource` values: `'brands' | 'categories' | 'json' | 'latest' | 'offers' |
-'recently' | 'related' | 'selected' | 'tags' | 'top-rated' | 'sales' | 'best_selling'` and others.
+| Field | Type | Required | Default |
+|---|---|---|---|
+| `layout` | dropdown-list | no | `split` |
+| `eyebrow` | text | no | — |
+| `title` | text | no | locale default |
+| `lede` | textarea | no | — |
+| `cta_text` | text | no | — |
+| `cta_url` | url | no | — |
+| `items` | collection (1–20) | yes | 3 sample Q&As |
+| `items.question` | text (max 160) | yes | — |
+| `items.answer` | textarea (max 600) | yes | — |
 
-**Limitations:**
-- Only `latest` and merchant-selected products are exposed through the editor UI. Other sources
-  (`categories`, `tags`, etc.) require manual twilight.json modification — they are not
-  supported merchant-facing configuration in this release.
-- The `limit` field is free-text and not range-validated in twilight.json; the API caps at its own
-  page size regardless.
-- The alt background (`var(--forme-alt)`) is fixed to the active FORME preset; it cannot be
-  customized per-block independently.
-
-**Slide widths:**
-
-| Viewport | Visible cards |
-|---|---|
-| > 992px desktop | 4 |
-| 768–992px tablet | 2.6 (peek of third) |
-| 480–768px narrow tablet | 2.2 |
-| < 480px mobile | 1.6 (peek of second) |
-
-**Progress bar:** `.scroll-carousel__progress-bar` / `.scroll-carousel__progress-thumb` using CSS
-variables `--sc-visible` (thumb width fraction) and `--sc-progress` (0–1 position). Hidden on
-mobile (`< 480px`; `CarouselDots` already serves mobile). Transition: `0.4s var(--forme-ease)`.
+**QA open:** FA-QA01–FA-QA15 (manual browser — all marked open in tasks.md)
 
 ---
 
-## Storefront Foundation task status
+### Block 006 — Benefits & Perks (`home.forme-perks`) ← NEW in session 4
 
-### Completed (all sessions)
+**Files:**
+- `app/components/home/PerksBlock.tsx`
+- `app/styles/04-components/_perks.scss`
+- `specs/006-perks-block/spec.md`, `plan.md`, `tasks.md`
+- `tests/components/home/PerksBlock.test.tsx` (18 tests, all pass)
 
-- T034 — retained-session quantity validation (session 1)
-- T070 — repository-asset licence review (session 1)
-- T035–T043, T045–T049, T051–T054, T056–T059, T061–T068 — header/footer/mobile implementation
-  and unit tests (sessions 1–2)
-- T044 partial — announcement 0-ad, sticky mechanism CSS, logo sizing, reduced-motion CSS,
-  mobile keyboard AR/EN at 390px and 320px (session 2)
-- T050 partial — mobile drawer at 320px AR and EN (session 2)
-- T069 partial — 320px/1024px/1920px responsive; reduced-motion emulated (session 2)
+**Key implementation details:**
+- `collection` field (1–8 items, default 4)
+- Auto-columns: `min(item_count, 4)` on desktop → 2-col tablet → 1-col mobile
+- Icon: `sicon-` font icon (required), fallback `sicon-star`
+- Optional `url` per item — when set, entire perk card becomes an `<a>`
+- Bordered strip: `border-top/bottom: 1px solid var(--forme-border)`
+- Icon circle: 48px desktop / 40px mobile, `--forme-alt` background, `--forme-accent-text` color
+- Trust strip with no section heading (pure visual trust signal)
+- Multiple instances supported
+- Commit: `b1e3bf6`
 
-### Still open — requires developer in theme editor / browser
+**Merchant settings (block-level fields):**
 
-**Foundation (T044/T050/T055/T060/T064/T069):**
+| Field | Type | Required | Default |
+|---|---|---|---|
+| `items` | collection (1–8) | yes | 4 sample perks |
+| `items.icon` | icon | yes | `sicon-star` |
+| `items.title` | text (max 60) | yes | — |
+| `items.description` | text (max 120) | no | — |
+| `items.url` | url | no | — |
+
+**QA open:** PK-QA01–PK-QA12 (manual browser — all marked open in tasks.md)
+
+---
+
+## Test count progression
+
+| Session | Tests | Files |
+|---|---|---|
+| Session 1 | 790 | — |
+| Session 2 | 852 → 879 (corrected) | 76 |
+| Session 3 | 879 | 76 |
+| Session 4 | 918 | 78 |
+
+New tests this session: 21 (FAQ) + 18 (Perks) = **39**
+
+---
+
+## twilight.json components (current state)
+
+| Key | Path | Added |
+|---|---|---|
+| `d4e7f2a1-...` | `home.forme-hero` | Session 2 |
+| `f3a1b2c4-...` | `home.forme-shop-by-category` | Session 3 |
+| `a1b2c3d4-...` | `home.forme-new-arrivals` | Session 3 |
+| `52ba4d44-...` | `home.forme-faq` | Session 4 |
+| `ec3892e7-...` | `home.forme-perks` | Session 4 |
+
+Plus 4 engine-managed blocks (enhanced-slider, photos-slider, etc.)
+
+---
+
+## Open browser-only QA tasks (all require `pnpm dev` + demo store)
+
+### Foundation (001)
 
 | Task | What is still needed |
 |---|---|
-| T044 | ≥ 2 active announcements in demo store (prev/next, merchant colours); `header_layout: default` → mega-menu Tab/Escape; `header_is_sticky: true` → actual scroll-trigger; signed-in wishlist badge count |
-| T050 | Settings variants: `mobile_bottom_nav: false`; Categories tab disabled |
+| T044 | ≥ 2 active announcements; `header_layout: default` mega-menu Tab/Escape; sticky scroll; signed-in wishlist badge |
+| T050 | `mobile_bottom_nav: false` variant |
 | T055 | Signed-in flow: wishlist count, language/currency switchers |
-| T060 | `footer_is_dark: false` (light mode); `mobile_bottom_nav: false` footer clearance; inSheet widgets |
-| T064 | Full preset/custom-colour matrix in theme editor (all 6 presets, custom low-contrast, both accent sources) |
-| T069 | Browser zoom 200%; independent axe run; layout-shift (CLS) DevTools recording; design checklist screenshots vs. starter |
+| T060 | `footer_is_dark: false`; footer 390px + no bottom bar; inSheet widgets |
+| T064 | Full 6-preset + custom-colour matrix in theme editor |
+| T069 | Browser 200% zoom; independent axe run; CLS measurement; design checklist screenshots |
 
-**New blocks (S008–S014, P010–P016):**
+### New Arrivals carousel (004)
 
-| Task | What is needed |
-|---|---|
-| S008–S014 | Add `forme-shop-by-category` to demo store homepage; verify grid at all widths; hover, tablet, mobile, preset matrix, theme editor |
-| P010–P016 | Add `forme-new-arrivals` to demo store homepage; verify carousel widths, progress bar, ProductCard, alt background, theme editor |
+P010–P016: Add `forme-new-arrivals` to demo store homepage; verify carousel widths, progress bar,
+ProductCard, alt background, theme editor.
 
----
+### Shop by Category (003)
 
-## Release blockers and known external issues
+S008–S014: Add `forme-shop-by-category` to demo store homepage; verify grid at all widths,
+hover, tablet, mobile, preset matrix, theme editor.
 
-- **Hero preview image**: the current local preview contains a background female figure. It is
-  merchant/editor preview data only, not a shipped asset. Must be replaced before partner
-  preview or Marketplace submission. Record all Marketplace images in `ASSETS.md`.
-- **Preview imagery**: not yet licensed for Marketplace use. Release gate documented in
-  `specs/001-storefront-foundation/quickstart.md` (Release gate section).
-- **Engine `useWishlist` `getServerSnapshot` warning**: development-mode engine warning, already
-  classified in research R13. Not a theme regression; do not mask in theme code.
-- **Product-page backlog** (out of Foundation scope): 3D poster fallback, notify/buy-now form
-  lookups, intermittent comments error, recommendations 403.
-- **Engine duplicate ids**: `salla-modal` / `contact-slot` reused by engine web components. Zero
-  axe violations reported in prior runs; not a theme issue.
+### FAQ Accordion (005)
+
+FA-QA01–FA-QA15: defined in `specs/005-faq-accordion/plan.md` §"Browser / manual QA".
+
+### Benefits & Perks (006)
+
+PK-QA01–PK-QA12: defined in `specs/006-perks-block/plan.md` §"Browser / manual QA".
 
 ---
 
-## Exact next action for the next session
+## Release blockers
 
-1. Open the demo store theme editor and add `forme-shop-by-category` to the homepage. Select
-   3–5 store categories. Verify the asymmetric grid at desktop and mobile. Record results in
-   `specs/003-shop-by-category/tasks.md` items S008–S014.
+1. **twilight.json metadata:** `name = "Salla React Draft"`, `author_email = "support@salla.sa"`,
+   `repository = "https://github.com/SallaApp/theme-raed-react"` — all still placeholder values.
+   Must be corrected (Phase 1A) before any partner preview or Marketplace submission.
+2. **Hero preview image:** background female figure in preview content — Constitution Principle VIII.
+3. **No licensed Marketplace screenshots** (Phase 8).
+4. **7 unbuilt reference sections** still not started: Story, Lookbook, Social Gallery, Newsletter,
+   Promotional Tiles, Customer Reviews (partial fork exists), + completed FAQ + Perks = 2 done.
 
-2. Add `forme-new-arrivals` to the homepage. Verify carousel, progress bar, and product cards.
-   Record results in `specs/004-product-carousel/tasks.md` items P010–P016.
+---
 
-3. While in the theme editor, also complete Foundation tasks T044 (announcements + mega menu),
-   T050 (mobile_bottom_nav off), T055 (signed-in), T060 (light footer), T064 (preset matrix).
+## Exact next actions
 
-4. After browser QA is recorded, run `pnpm test` and `pnpm build` once more to confirm the
-   clean baseline, then push a final checkpoint commit.
+**Immediate (before any new feature work):**
+1. ✅ Push all local commits to `origin/001-storefront-foundation` — this checkpoint.
 
-Do not start the next homepage block (Promo tiles or Story section) until S008–S014 and
-P010–P016 are recorded as complete.
+**Browser QA (requires `pnpm dev` + demo store):**
+2. Add `forme-faq` block to the demo store homepage and run FA-QA01–FA-QA15.
+3. Add `forme-perks` block to the demo store homepage and run PK-QA01–PK-QA12.
+4. While in editor: also complete T044, T050, T055, T060, T064, T069 (Foundation), S008–S014 (SBC), P010–P016 (New Arrivals).
+
+**Next planned features (Phase 6, in priority order):**
+5. `007-story-section` — editorial two-column layout (next spec to build)
+6. `008-lookbook` — shoppable image with hotspots (complex)
+7. `009-customer-reviews` — existing partial fork (`CustomTestimonials.tsx`) needs FORME styling
+8. Remaining: Newsletter, Promotional Tiles, Social Gallery
+
+**Do not start any new feature before completing the browser QA tasks above.**
