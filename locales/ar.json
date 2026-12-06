@@ -137,5 +137,13 @@
   "blocks.reviews.heading": "محبوبة من أول ارتداء",
   "blocks.reviews.verified": "شراء موثّق",
   "blocks.reviews.stars_label": "{stars} من 5 نجوم",
-  "blocks.reviews.aria": "آراء العملاء"
+  "blocks.reviews.aria": "آراء العملاء",
+  "blocks.lookbook.heading": "ارتدِها على طريقتك",
+  "blocks.lookbook.eyebrow": "لوك بوك",
+  "blocks.lookbook.shop_now": "تسوّق الآن",
+  "blocks.lookbook.close": "إغلاق",
+  "blocks.lookbook.open_product": "عرض {name}",
+  "blocks.lookbook.unavailable": "المنتج غير متوفر",
+  "blocks.lookbook.loading": "جارٍ التحميل",
+  "blocks.lookbook.aria": "صورة قابلة للتسوّق"
 }

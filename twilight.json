@@ -3769,6 +3769,146 @@
           ]
         }
       ]
+    },
+    {
+      "key": "ed14c3f4-f358-4b71-aa64-dea5d9a7cad5",
+      "title": { "en": "Lookbook", "ar": "لوك بوك" },
+      "icon": "sicon-image",
+      "path": "home.forme-lookbook",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "lookbook-desc",
+          "value": "<div>صورة قابلة للتسوّق: نقاط تفاعلية على الصورة تعرض بيانات المنتج من متجرك.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "image",
+          "label": "الصورة الرئيسية",
+          "format": "image",
+          "required": true,
+          "description": "صورة بنسبة 4:5 — المقاس المثالي 800×1000 بكسل."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "id": "eyebrow",
+          "label": "نص صغير (Eyebrow)",
+          "format": "text",
+          "required": false,
+          "placeholder": "لوك بوك",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "heading",
+          "label": "عنوان القسم",
+          "format": "text",
+          "required": false,
+          "placeholder": "ارتدِها على طريقتك",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "lede",
+          "label": "وصف القسم (اختياري)",
+          "format": "textarea",
+          "required": false,
+          "placeholder": "جملة وصفية...",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-type-square",
+          "id": "cta_text",
+          "label": "نص زر الكل (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "تسوّق الإطلالة كاملة",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "id": "cta_url",
+          "label": "رابط الزر (اختياري)",
+          "format": "url",
+          "required": false
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "total_label",
+          "label": "بادئة مجموع السعر (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "تسوّق الإطلالة —",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "إذا مُلئ تظهر قيمة المجموع بعده تلقائياً."
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5,
+          "item_label": "نقطة",
+          "value": [
+            { "items.product": null, "items.x": 44, "items.y": 24 },
+            { "items.product": null, "items.x": 66, "items.y": 48 },
+            { "items.product": null, "items.x": 47, "items.y": 84 }
+          ],
+          "fields": [
+            {
+              "id": "items.product",
+              "type": "items",
+              "format": "dropdown-list",
+              "icon": "sicon-t-shirt",
+              "label": "المنتج",
+              "source": "products",
+              "searchable": true,
+              "required": true,
+              "selected": [],
+              "options": []
+            },
+            {
+              "type": "number",
+              "icon": "sicon-move-horizontal",
+              "id": "items.x",
+              "label": "الموضع الأفقي (0=يسار، 100=يمين)",
+              "format": "number",
+              "required": true,
+              "value": 50,
+              "minLength": 0,
+              "maxLength": 100,
+              "description": "نسبة مئوية من الحافة اليسرى للصورة."
+            },
+            {
+              "type": "number",
+              "icon": "sicon-move",
+              "id": "items.y",
+              "label": "الموضع العمودي (0=أعلى، 100=أسفل)",
+              "format": "number",
+              "required": true,
+              "value": 50,
+              "minLength": 0,
+              "maxLength": 100,
+              "description": "نسبة مئوية من أعلى الصورة."
+            }
+          ]
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

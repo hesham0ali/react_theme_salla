@@ -14,6 +14,7 @@ import {
   EnhancedSlider,
   FaqBlock,
   FeaturedProducts,
+  LookbookBlock,
   PerksBlock,
   ReviewsBlock,
   StoryBlock,
@@ -97,6 +98,7 @@ registerHomeComponents({
   'forme-perks': PerksBlock,
   'forme-story': StoryBlock,
   'forme-customer-reviews': ReviewsBlock,
+  'forme-lookbook': LookbookBlock,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -120,6 +122,9 @@ registerHomeComponentConfig({
   },
   'forme-customer-reviews': {
     className: 's-block s-block--forme-reviews',
+  },
+  'forme-lookbook': {
+    className: 's-block s-block--forme-lookbook',
   },
   'forme-new-arrivals': {
     className: 's-block s-block--forme-new-arrivals',

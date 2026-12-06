@@ -137,5 +137,13 @@
   "blocks.reviews.heading": "Loved Beyond the First Wear",
   "blocks.reviews.verified": "Verified purchase",
   "blocks.reviews.stars_label": "{stars} out of 5 stars",
-  "blocks.reviews.aria": "Customer reviews"
+  "blocks.reviews.aria": "Customer reviews",
+  "blocks.lookbook.heading": "Wear It Your Way",
+  "blocks.lookbook.eyebrow": "Lookbook",
+  "blocks.lookbook.shop_now": "Shop now",
+  "blocks.lookbook.close": "Close",
+  "blocks.lookbook.open_product": "View {name}",
+  "blocks.lookbook.unavailable": "Product unavailable",
+  "blocks.lookbook.loading": "Loading",
+  "blocks.lookbook.aria": "Shoppable lookbook"
 }

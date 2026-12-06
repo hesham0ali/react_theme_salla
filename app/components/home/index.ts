@@ -16,3 +16,4 @@ export { FaqBlock } from './FaqBlock';
 export { PerksBlock } from './PerksBlock';
 export { StoryBlock } from './StoryBlock';
 export { ReviewsBlock } from './ReviewsBlock';
+export { LookbookBlock } from './LookbookBlock';
