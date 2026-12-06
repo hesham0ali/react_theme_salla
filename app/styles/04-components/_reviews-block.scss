@@ -1,0 +1,283 @@
+// ─── Customer Reviews Block ───────────────────────────────────────────────────
+// Block key: forme-customer-reviews  |  home.forme-customer-reviews
+// Reference: hesham0ali/shopify-salla-theme — public/assets/css/forme-theme.css .revs* .rev* .stars*
+// NOTE: file is _reviews-block.scss (not _reviews.scss) to avoid collision with
+// the existing 04-components/reviews.scss (product-page review components).
+
+// --- Section -----------------------------------------------------------------
+
+.s-block--forme-reviews {
+  background: var(--forme-bg);
+}
+
+// --- Section header ----------------------------------------------------------
+
+.shead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.shead__l {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+}
+
+.shead__l .eyebrow {
+  color: var(--forme-accent-text);
+}
+
+.shead__r {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+// --- Aggregate rating --------------------------------------------------------
+
+.rev-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rev-summary strong {
+  font-family: var(--salla-font-heading, inherit);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.rev-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rev-summary span {
+  font-size: 13px;
+  color: var(--forme-muted);
+}
+
+// --- Star component ----------------------------------------------------------
+
+.stars {
+  display: flex;
+  gap: 1px;
+  color: var(--forme-text);
+}
+
+.stars svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.stars .star--empty {
+  color: var(--forme-border-strong);
+}
+
+// Aggregate summary: slightly larger stars
+.rev-summary .stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+// --- Reviews grid ------------------------------------------------------------
+
+.revs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--forme-border);
+  border-bottom: 1px solid var(--forme-border);
+}
+
+// --- Review card -------------------------------------------------------------
+
+.rev {
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-inline-start: 1px solid var(--forme-border);
+}
+
+.rev:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.rev q {
+  quotes: none;
+  font-family: var(--salla-font-heading, inherit);
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  text-wrap: pretty;
+  display: block;
+}
+
+// --- Reviewer info -----------------------------------------------------------
+
+.rev__who {
+  margin-top: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.rev__who > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rev__who strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rev__who span {
+  font-size: 13px;
+  color: var(--forme-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// --- Avatar ------------------------------------------------------------------
+
+.rev__thumb {
+  width: 44px;
+  height: 55px;
+  object-fit: cover;
+  flex: none;
+  background: var(--forme-alt);
+}
+
+.rev__thumb--initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--forme-muted);
+  border-radius: 2px;
+}
+
+// --- Verified badge ----------------------------------------------------------
+
+.ok {
+  color: var(--forme-accent-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.ok svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+// --- Footer note -------------------------------------------------------------
+
+.revs-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--forme-muted);
+}
+
+// --- Tablet (≤ 1024px): 2 columns -------------------------------------------
+
+@media (max-width: 1024px) {
+  .revs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shead {
+    margin-bottom: 40px;
+  }
+
+  // 3rd card: remove inline-start border, add top border
+  .rev:nth-child(3) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--forme-border);
+    padding-top: 36px;
+  }
+
+  // 4th card: add top border
+  .rev:nth-child(4) {
+    border-top: 1px solid var(--forme-border);
+    padding-top: 36px;
+  }
+}
+
+// --- Mobile (≤ 640px): horizontal scroll carousel ---------------------------
+
+@media (max-width: 640px) {
+  .revs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -10px;
+    padding-inline: 10px;
+    scroll-padding-inline: 10px;
+    border: 0;
+    gap: 12px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // All cards get full border and uniform padding on mobile
+  .rev,
+  .rev:first-child,
+  .rev:nth-child(3),
+  .rev:nth-child(4) {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    border: 1px solid var(--forme-border);
+    border-top: 1px solid var(--forme-border);
+    padding: 28px 24px;
+    padding-inline-start: 24px;
+  }
+
+  .rev q {
+    font-size: 18px;
+  }
+
+  .rev__thumb {
+    width: 40px;
+    height: 50px;
+  }
+
+  .shead {
+    margin-bottom: 24px;
+    gap: 14px;
+  }
+
+  .shead__l {
+    gap: 10px;
+  }
+}

@@ -3540,6 +3540,235 @@
           ]
         }
       ]
+    },
+    {
+      "key": "be5f04ca-05db-4ea1-b4ec-d67dddc4baba",
+      "title": {
+        "en": "Customer Reviews",
+        "ar": "آراء العملاء"
+      },
+      "icon": "sicon-star-01",
+      "path": "home.forme-customer-reviews",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "reviews-desc",
+          "value": "<div>شبكة آراء عملاء منظّمة — 4 بطاقات مع نجوم وتقييم تجميعي.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "id": "eyebrow",
+          "label": "نص صغير (Eyebrow)",
+          "format": "text",
+          "required": false,
+          "placeholder": "آراء العملاء",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "heading",
+          "label": "عنوان القسم",
+          "format": "text",
+          "required": false,
+          "placeholder": "محبوبة من أول ارتداء",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-star-01",
+          "id": "avg_rating",
+          "label": "متوسط التقييم (اختياري، مثل 4.8)",
+          "format": "text",
+          "required": false,
+          "placeholder": "4.8",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        {
+          "id": "avg_stars",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-star-01",
+          "label": "نجوم المتوسط",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "5 نجوم",
+              "value": "5",
+              "key": "avg-stars-5"
+            }
+          ],
+          "options": [
+            {
+              "label": "5 نجوم",
+              "value": "5",
+              "key": "avg-stars-5"
+            },
+            {
+              "label": "4 نجوم",
+              "value": "4",
+              "key": "avg-stars-4"
+            },
+            {
+              "label": "3 نجوم",
+              "value": "3",
+              "key": "avg-stars-3"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "avg_label",
+          "label": "وصف التقييم (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "من تقييمات العملاء",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "footer_note",
+          "label": "ملاحظة أسفل الشبكة (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "تقييمات مختارة من العملاء الحقيقيين.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "label": null,
+          "item_label": "تقييم",
+          "value": [
+            {
+              "items.text": "القصة مثالية — منظمة بما يكفي للعمل، ومريحة بما يكفي لنهاية الأسبوع. أرتديه يومياً تقريباً.",
+              "items.stars": "5",
+              "items.name": "أميرة ك.",
+              "items.verified": true
+            },
+            {
+              "items.text": "أثقل ودافئ أكثر مما توقعت للسعر. الأكتاف مناسبة تماماً ويبدو رائعاً فوق هودي.",
+              "items.stars": "5",
+              "items.name": "دانيال ر.",
+              "items.verified": true
+            },
+            {
+              "items.text": "أخيراً تيشيرت أبيض ليس شفافاً ويحافظ على شكله بعد الغسيل. طلبت ثلاثة أخرى.",
+              "items.stars": "5",
+              "items.name": "صوفيا ل.",
+              "items.verified": true
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.text",
+              "label": "نص التقييم",
+              "format": "textarea",
+              "required": true,
+              "placeholder": "أدخل نص التقييم...",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            {
+              "id": "items.stars",
+              "type": "items",
+              "format": "dropdown-list",
+              "icon": "sicon-star-01",
+              "label": "التقييم بالنجوم",
+              "source": "Manual",
+              "required": true,
+              "selected": [
+                {
+                  "label": "5 نجوم ★★★★★",
+                  "value": "5",
+                  "key": "rev-stars-5"
+                }
+              ],
+              "options": [
+                {
+                  "label": "5 نجوم ★★★★★",
+                  "value": "5",
+                  "key": "rev-stars-5"
+                },
+                {
+                  "label": "4 نجوم ★★★★☆",
+                  "value": "4",
+                  "key": "rev-stars-4"
+                },
+                {
+                  "label": "3 نجوم ★★★☆☆",
+                  "value": "3",
+                  "key": "rev-stars-3"
+                },
+                {
+                  "label": "2 نجوم ★★☆☆☆",
+                  "value": "2",
+                  "key": "rev-stars-2"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "icon": "sicon-user-circle",
+              "id": "items.name",
+              "label": "اسم المراجع",
+              "format": "text",
+              "required": true,
+              "placeholder": "أدخل الاسم...",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "id": "items.avatar",
+              "label": "صورة رمزية (اختياري)",
+              "format": "image",
+              "required": false,
+              "description": "44×55 بكسل — طولية قليلاً."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-tag-01",
+              "id": "items.product",
+              "label": "اسم المنتج (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "مثال: معطف صوف واسع",
+              "minLength": 0,
+              "maxLength": 80
+            },
+            {
+              "type": "boolean",
+              "icon": "sicon-shield-01",
+              "id": "items.verified",
+              "label": "شراء موثّق",
+              "format": "switch",
+              "description": "يعرض شارة ✓ شراء موثّق أسفل الاسم.",
+              "required": false,
+              "value": false,
+              "selected": false
+            }
+          ]
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

@@ -133,5 +133,9 @@
   "blocks.faq.expand": "Expand answer: {question}",
   "blocks.faq.collapse": "Collapse answer: {question}",
   "blocks.perks.aria": "Store benefits",
-  "blocks.story.aria": "Brand story"
+  "blocks.story.aria": "Brand story",
+  "blocks.reviews.heading": "Loved Beyond the First Wear",
+  "blocks.reviews.verified": "Verified purchase",
+  "blocks.reviews.stars_label": "{stars} out of 5 stars",
+  "blocks.reviews.aria": "Customer reviews"
 }

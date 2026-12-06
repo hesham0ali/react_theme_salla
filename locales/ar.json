@@ -133,5 +133,9 @@
   "blocks.faq.expand": "عرض إجابة: {question}",
   "blocks.faq.collapse": "إخفاء إجابة: {question}",
   "blocks.perks.aria": "مزايا المتجر",
-  "blocks.story.aria": "قصة المتجر"
+  "blocks.story.aria": "قصة المتجر",
+  "blocks.reviews.heading": "محبوبة من أول ارتداء",
+  "blocks.reviews.verified": "شراء موثّق",
+  "blocks.reviews.stars_label": "{stars} من 5 نجوم",
+  "blocks.reviews.aria": "آراء العملاء"
 }
