@@ -1,19 +1,19 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-06 (session 5 — Story Section + Customer Reviews planning)
+**Updated:** 2026-12-06 (session 6 — Customer Reviews + Lookbook planning)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `764c787`
-**Push status:** pushed to origin
+**Latest commit:** `d3bd608`
+**Push status:** pending
 **Working tree:** clean
 
 ---
 
-## Automated check results (session 5 final, 2026-12-06)
+## Automated check results (session 6 final, 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 943/943 across 79 files |
+| `pnpm test` | ✓ 968/968 across 80 files |
 | `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified) |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 
@@ -79,6 +79,29 @@ Header, footer, mobile nav, product card, design token system, palette presets, 
 | `items.answer` | textarea (max 600) | yes | — |
 
 **QA open:** FA-QA01–FA-QA15 (manual browser — all marked open in tasks.md)
+
+---
+
+### Block 008 — Customer Reviews (`home.forme-customer-reviews`) ← NEW in session 6
+
+**Files:**
+- `app/components/home/ReviewsBlock.tsx`
+- `app/styles/04-components/_reviews-block.scss`
+- `specs/008-customer-reviews/spec.md`, `plan.md`, `tasks.md`
+- `tests/components/home/ReviewsBlock.test.tsx` (25 tests, all pass)
+
+**Key implementation details:**
+- Merchant-managed collection (1–4 items) — native `salla-reviews` researched but limited fields
+- 4-column CSS grid desktop → 2-col tablet → horizontal scroll mobile
+- Inline SVG stars (N filled / 5-N unfilled) based on `items.stars` dropdown
+- Aggregate rating row: merchant-entered number + stars + optional label
+- Full card: text, stars, name, avatar/initial fallback, optional product, optional verified badge
+- Optional footer note below grid
+- RTL-safe: `border-inline-start` for card separators
+- File named `_reviews-block.scss` to avoid collision with existing `reviews.scss`
+- Commit: `d3bd608`
+
+**QA open:** RV-QA01–RV-QA12 (manual browser)
 
 ---
 
@@ -150,7 +173,8 @@ Header, footer, mobile nav, product card, design token system, palette presets, 
 | Session 5 | 943 | 79 |
 
 New tests session 4: 21 (FAQ) + 18 (Perks) = 39
-New tests session 5: 25 (Story) = **25**
+New tests session 5: 25 (Story) = 25
+New tests session 6: 25 (Customer Reviews) = **25**
 
 ---
 
@@ -164,6 +188,7 @@ New tests session 5: 25 (Story) = **25**
 | `52ba4d44-...` | `home.forme-faq` | Session 4 |
 | `ec3892e7-...` | `home.forme-perks` | Session 4 |
 | `81b1146a-...` | `home.forme-story` | Session 5 |
+| `be5f04ca-...` | `home.forme-customer-reviews` | Session 6 |
 
 Plus 4 engine-managed blocks (enhanced-slider, photos-slider, etc.)
 
@@ -204,6 +229,10 @@ PK-QA01–PK-QA12: defined in `specs/006-perks-block/plan.md` §"Browser / manua
 
 ST-QA01–ST-QA14: defined in `specs/007-story-section/plan.md` §"Browser / manual QA".
 
+### Customer Reviews (008)
+
+RV-QA01–RV-QA12: defined in `specs/008-customer-reviews/plan.md` §"Browser / manual QA".
+
 ---
 
 ## Release blockers
@@ -229,7 +258,7 @@ ST-QA01–ST-QA14: defined in `specs/007-story-section/plan.md` §"Browser / man
 4. While in editor: also complete T044, T050, T055, T060, T064, T069 (Foundation), S008–S014 (SBC), P010–P016 (New Arrivals).
 
 **Next planned features (Phase 6, in priority order):**
-5. `008-customer-reviews` — FORME-styled reviews grid (planning in progress)
+5. `009-lookbook` — shoppable image with hotspots (planning in progress)
 6. `008-lookbook` — shoppable image with hotspots (complex)
 7. `009-customer-reviews` — existing partial fork (`CustomTestimonials.tsx`) needs FORME styling
 8. Remaining: Newsletter, Promotional Tiles, Social Gallery
