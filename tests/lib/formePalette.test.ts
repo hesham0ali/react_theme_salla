@@ -12,6 +12,7 @@ import {
   formeTokensCss,
   formeLayoutCss,
   resolveScheme,
+  resolveScrollMode,
   normalizeHex,
   paletteChoice,
   readChoice,
@@ -437,5 +438,49 @@ describe('resolveScheme edge cases (T043)', () => {
 
   it('reads dropdown array format for setting', () => {
     expect(resolveScheme([{ value: 'dark' }], undefined)).toBe('dark');
+  });
+});
+
+// T044 (specs/010-theme-settings Phase 8): resolveScrollMode edge cases.
+
+describe('resolveScrollMode edge cases (T044)', () => {
+  it("returns 'compact' for raw='compact'", () => {
+    expect(resolveScrollMode('compact', undefined)).toBe('compact');
+  });
+
+  it("returns 'smart-hide' for raw='smart-hide'", () => {
+    expect(resolveScrollMode('smart-hide', undefined)).toBe('smart-hide');
+  });
+
+  it("returns 'sticky' for raw='sticky'", () => {
+    expect(resolveScrollMode('sticky', undefined)).toBe('sticky');
+  });
+
+  it("returns 'static' for raw='static'", () => {
+    expect(resolveScrollMode('static', undefined)).toBe('static');
+  });
+
+  it("returns 'sticky' when raw undefined + legacySticky true (backward compat)", () => {
+    expect(resolveScrollMode(undefined, true)).toBe('sticky');
+  });
+
+  it("returns 'static' when raw undefined + legacySticky false", () => {
+    expect(resolveScrollMode(undefined, false)).toBe('static');
+  });
+
+  it("returns 'static' when both raw and legacySticky are undefined (FORME default)", () => {
+    expect(resolveScrollMode(undefined, undefined)).toBe('static');
+  });
+
+  it("returns 'static' for invalid raw value (safe fallback)", () => {
+    expect(resolveScrollMode('invalid-mode', undefined)).toBe('static');
+  });
+
+  it('reads dropdown array format [{ value }]', () => {
+    expect(resolveScrollMode([{ value: 'compact' }], undefined)).toBe('compact');
+  });
+
+  it("explicit raw takes precedence over legacySticky", () => {
+    expect(resolveScrollMode('compact', true)).toBe('compact');
   });
 });

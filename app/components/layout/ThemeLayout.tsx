@@ -14,7 +14,7 @@ import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 import { computeEffectiveHeaderBtn } from '../../lib/mobileNav';
-import { readChoice } from '../../lib/formePalette';
+import { readChoice, resolveScrollMode } from '../../lib/formePalette';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -184,6 +184,28 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       document.body.classList.remove('colour-mode-dark', 'no-animate');
     };
   }, [isDark, noAnimate]);
+
+  // Header scroll / layout body classes (Phase 5+6).
+  const scrollDesktop = resolveScrollMode(settings?.header_scroll_desktop, settings?.header_is_sticky);
+  const scrollMobile = resolveScrollMode(settings?.header_scroll_mobile, settings?.header_is_sticky);
+  const compactEnabled = scrollDesktop === 'compact' || scrollMobile === 'compact';
+  const smartHideEnabled = scrollDesktop === 'smart-hide' || scrollMobile === 'smart-hide';
+  const fullWidth = settings?.header_full_width === true;
+  const showShadow = settings?.header_show_shadow === true;
+  useEffect(() => {
+    document.body.classList.toggle('header-compact-on-scroll', compactEnabled);
+    document.body.classList.toggle('header-smart-hide', smartHideEnabled);
+    document.body.classList.toggle('header-full-width', fullWidth);
+    document.body.classList.toggle('header-shadow', showShadow);
+    return () => {
+      document.body.classList.remove(
+        'header-compact-on-scroll',
+        'header-smart-hide',
+        'header-full-width',
+        'header-shadow',
+      );
+    };
+  }, [compactEnabled, smartHideEnabled, fullWidth, showShadow]);
 
   // Fill the web components' strings the store's pack lacks from the theme's
   // locale files, each time a pack loads.

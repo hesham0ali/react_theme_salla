@@ -9,7 +9,8 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { HookSlot, useIsClient } from '@salla.sa/twilight-theme-engine/hooks';
 import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
 import { useWishlist } from '@salla.sa/twilight-theme-engine/hooks/useWishlist';
-import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
+import { MapPinIcon, SearchIcon, ShoppingBagIcon, ShoppingCartIcon, ShoppingBasketIcon } from '../icons';
+import { resolveScrollMode, resolveScheme, readChoice } from '../../lib/formePalette';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
@@ -155,7 +156,6 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const { store, theme } = useTwilight();
   const { t } = useTranslation();
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
-  const stickyEnabled = theme?.settings?.header_is_sticky !== false;
   const navHasContent = useNavHasContent();
   const [navOpenState, setNavOpenState] = useState(false);
   const navOpen = navOpenProp ?? navOpenState;
@@ -164,6 +164,34 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     onNavOpenChange?.(open);
   };
   const [scrolled, setScrolled] = useState(false);
+
+  // 010 theme settings
+  const tmSettings = theme?.settings as Record<string, unknown> | undefined;
+  const scrollDesktop = resolveScrollMode(tmSettings?.header_scroll_desktop, tmSettings?.header_is_sticky);
+  const scrollMobile = resolveScrollMode(tmSettings?.header_scroll_mobile, tmSettings?.header_is_sticky);
+  const logoDark = tmSettings?.header_logo_dark as string | null | undefined;
+  const logoTransparent = tmSettings?.header_logo_transparent as string | null | undefined;
+  const headerScheme = resolveScheme(tmSettings?.header_scheme, tmSettings?.topnav_is_dark);
+  const schemeClass = headerScheme === 'dark' ? ' forme-scheme-dark' : headerScheme === 'light' ? ' forme-scheme-light' : '';
+  const cartIconType = readChoice(tmSettings?.header_cart_icon) ?? 'bag';
+  const CartIcon = cartIconType === 'cart' ? ShoppingCartIcon : cartIconType === 'basket' ? ShoppingBasketIcon : ShoppingBagIcon;
+
+  // Viewport detection: defaults false (mobile-first SSR-safe), corrects after hydration.
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mql.matches);
+    sync();
+    mql.addEventListener('change', sync);
+    return () => mql.removeEventListener('change', sync);
+  }, []);
+
+  const activeScrollMode = isDesktop ? scrollDesktop : scrollMobile;
+  const stickyEnabled = activeScrollMode !== 'static';
+
+  // Smart-hide: tracks scroll direction; hides header on scroll-down, reveals on scroll-up.
+  const [smartHidden, setSmartHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   // Route match, not the `body` route class (`ROUTE_CLASS_MAP`, set from a
   // client effect) — during a pending client-side navigation *into* the
   // product page the body class can still read the *previous* route for a
@@ -195,6 +223,31 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   // Inside the Salla app the pinned bar sits below the status bar, so it must
   // pin when the sentinel reaches that line, not the screen's top edge.
   const safeTop = useAppSafeAreaTop();
+
+  useEffect(() => {
+    if (activeScrollMode !== 'smart-hide') {
+      setSmartHidden(false);
+      return;
+    }
+    lastScrollYRef.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollYRef.current;
+      if (Math.abs(delta) < 10) return;
+      const isSearchOpen = !!document.querySelector('salla-modal.s-search-modal[visible]');
+      if (delta > 0 && y > 100 && !navOpen && !isSearchOpen) {
+        setSmartHidden(true);
+      } else if (delta < 0) {
+        setSmartHidden(false);
+      }
+      lastScrollYRef.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      setSmartHidden(false);
+    };
+  }, [activeScrollMode, navOpen]);
 
   // Pin the main bar on scroll.
   //  - lite: near-immediately, once the page moves off the top;
@@ -233,7 +286,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     <header
       className={`site-header site-header--${isDefaultLayout ? 'default' : 'lite'}${
         isProductPage ? ' site-header--product' : ''
-      }${isHomePage ? ' site-header--home' : ''}`}
+      }${isHomePage ? ' site-header--home' : ''}${schemeClass}${smartHidden ? ' site-header--hidden' : ''}`}
       suppressHydrationWarning
     >
       {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
@@ -289,13 +342,34 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
             </div>
 
             <a className="site-header__brand" href={store?.url || '/'}>
-              <Image
-                src={store?.logo}
-                alt=""
-                priority
-                width={140}
-                height={48}
-              />
+              <div className="site-header__logo-wrap">
+                <Image
+                  src={store?.logo}
+                  alt=""
+                  priority
+                  className="header-logo--default"
+                  width={160}
+                  height={48}
+                />
+                {logoDark && (
+                  <Image
+                    src={logoDark}
+                    alt=""
+                    className="header-logo--dark"
+                    width={160}
+                    height={48}
+                  />
+                )}
+                {logoTransparent && (
+                  <Image
+                    src={logoTransparent}
+                    alt=""
+                    className="header-logo--transparent"
+                    width={160}
+                    height={48}
+                  />
+                )}
+              </div>
               {/* With no intro row, the home page's only `<h1>` is the store name here,
                   as in the engine Header. */}
               <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
@@ -317,7 +391,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               )}
               <WishlistButton />
               <SallaCartSummary className="header-action">
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
+                <CartIcon slot="icon" aria-hidden="true" />
               </SallaCartSummary>
               <SearchButton label={searchLabel} />
             </div>

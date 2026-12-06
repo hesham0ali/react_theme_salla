@@ -362,6 +362,25 @@ export interface FormeLayoutSettings {
   header_border_color_dark?: unknown;
 }
 
+const SCROLL_MODES = ['static', 'sticky', 'compact', 'smart-hide'] as const;
+export type ScrollMode = (typeof SCROLL_MODES)[number];
+
+/**
+ * Resolve a `header_scroll_desktop` / `header_scroll_mobile` dropdown
+ * (static | sticky | compact | smart-hide) with backward compat fallback
+ * to the legacy `header_is_sticky` boolean.
+ * - `header_is_sticky: true` → `'sticky'`
+ * - `header_is_sticky: false` → `'static'`
+ * - Both absent → `'static'` (FORME default — no sticky)
+ */
+export function resolveScrollMode(raw: unknown, legacySticky: unknown): ScrollMode {
+  const v = readChoice(raw);
+  if (v && (SCROLL_MODES as readonly string[]).includes(v)) return v as ScrollMode;
+  if (legacySticky === true) return 'sticky';
+  if (legacySticky === false) return 'static';
+  return 'static';
+}
+
 /**
  * Resolve a `header_scheme` / `footer_scheme` dropdown (inherit | light | dark)
  * with fallback to the legacy boolean (`topnav_is_dark` / `footer_is_dark`).

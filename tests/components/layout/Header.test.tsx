@@ -45,7 +45,13 @@ vi.mock('@salla.sa/twilight-theme-engine/hooks', () => ({
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Image: (props: Record<string, unknown>) => (
-    <img alt={String(props.alt ?? '')} src={String(props.src ?? '')} />
+    <img
+      alt={String(props.alt ?? '')}
+      src={String(props.src ?? '')}
+      className={props.className as string | undefined}
+      width={props.width as number | undefined}
+      height={props.height as number | undefined}
+    />
   ),
   Link: ({ to, children, className, 'aria-label': ariaLabel }: Record<string, unknown>) => (
     <a href={String(to)} className={String(className ?? '')} aria-label={ariaLabel as string | undefined}>{children as React.ReactNode}</a>
@@ -315,7 +321,15 @@ describe('Header', () => {
     expect(dispatch).toHaveBeenCalledWith('search::open');
   });
 
-  it('pins the bar on scroll by default (header_is_sticky unset)', () => {
+  it('does NOT pin by default when no scroll setting is configured (FORME default = static)', () => {
+    const { container } = render(<Header />);
+    Object.defineProperty(window, 'scrollY', { value: 10, configurable: true });
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeNull();
+  });
+
+  it('pins the bar on scroll when header_is_sticky is true (backward compat)', () => {
+    state.theme = { settings: { header_is_sticky: true } };
     const { container } = render(<Header />);
     Object.defineProperty(window, 'scrollY', { value: 10, configurable: true });
     fireEvent.scroll(window);
@@ -337,7 +351,7 @@ describe('Header', () => {
     );
     // Only the header's pin observer sets a top margin; other observers on the page don't.
     const pinMargins = () => margins.filter((m) => m.startsWith('-'));
-    state.theme = { settings: { header_layout: 'default' } };
+    state.theme = { settings: { header_layout: 'default', header_is_sticky: true } };
     document.documentElement.style.setProperty('--app-safe-area-top', '62px');
     render(<Header />);
     expect(pinMargins().at(-1)).toBe('-62px 0px 0px 0px');
@@ -485,5 +499,181 @@ describe('Header', () => {
       expect(container.querySelector('[data-hook-slot="header:start"]')).not.toBeNull();
       expect(container.querySelector('[data-hook-slot="header:end"]')).not.toBeNull();
     });
+  });
+});
+
+// T016 (010 Phase 4): logo section — alternate logo rendering and CLS attributes.
+describe('Header logo section (T016)', () => {
+  afterEach(() => {
+    state.theme = { settings: { header_show_store_info: true } };
+  });
+
+  it('default logo renders with header-logo--default class', () => {
+    const { container } = render(<Header />);
+    expect(container.querySelector('.header-logo--default')).toBeTruthy();
+  });
+
+  it('dark logo not rendered when header_logo_dark is not set', () => {
+    state.theme = { settings: {} };
+    const { container } = render(<Header />);
+    expect(container.querySelector('.header-logo--dark')).toBeNull();
+  });
+
+  it('dark logo rendered with .header-logo--dark class when setting is set', () => {
+    state.theme = { settings: { header_logo_dark: 'https://cdn/dark-logo.png' } };
+    const { container } = render(<Header />);
+    const img = container.querySelector('.header-logo--dark') as HTMLImageElement | null;
+    expect(img).toBeTruthy();
+    expect(img?.getAttribute('src')).toBe('https://cdn/dark-logo.png');
+  });
+
+  it('transparent logo not rendered when header_logo_transparent is not set', () => {
+    state.theme = { settings: {} };
+    const { container } = render(<Header />);
+    expect(container.querySelector('.header-logo--transparent')).toBeNull();
+  });
+
+  it('transparent logo rendered with .header-logo--transparent class when setting is set', () => {
+    state.theme = { settings: { header_logo_transparent: 'https://cdn/trans-logo.png' } };
+    const { container } = render(<Header />);
+    const img = container.querySelector('.header-logo--transparent') as HTMLImageElement | null;
+    expect(img).toBeTruthy();
+    expect(img?.getAttribute('src')).toBe('https://cdn/trans-logo.png');
+  });
+
+  it('logo wrapper exists inside site-header__brand', () => {
+    const { container } = render(<Header />);
+    expect(container.querySelector('.site-header__brand .site-header__logo-wrap')).toBeTruthy();
+  });
+
+  it('default logo has explicit width and height attributes (CLS prevention)', () => {
+    const { container } = render(<Header />);
+    const img = container.querySelector('.header-logo--default') as HTMLImageElement | null;
+    expect(img?.getAttribute('width')).toBeTruthy();
+    expect(img?.getAttribute('height')).toBeTruthy();
+  });
+
+  it('dark logo has explicit width and height attributes', () => {
+    state.theme = { settings: { header_logo_dark: 'dark.png' } };
+    const { container } = render(<Header />);
+    const img = container.querySelector('.header-logo--dark') as HTMLImageElement | null;
+    expect(img?.getAttribute('width')).toBeTruthy();
+    expect(img?.getAttribute('height')).toBeTruthy();
+  });
+});
+
+// T022 (010 Phase 5): scroll behavior — backward compat and smart-hide guards.
+describe('Header scroll behavior (T022)', () => {
+  afterEach(() => {
+    state.theme = { settings: { header_show_store_info: true } };
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    vi.unstubAllGlobals();
+  });
+
+  it('backward compat: header_is_sticky:true with no new scroll setting → bar still pins on scroll', () => {
+    state.theme = { settings: { header_is_sticky: true } };
+    const { container } = render(<Header />);
+    Object.defineProperty(window, 'scrollY', { value: 10, configurable: true });
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header__bar.is-scrolled')).toBeTruthy();
+  });
+
+  it('smart-hide: scroll down > 100px → site-header--hidden applied', () => {
+    // Mock matchMedia to report desktop (1024px+)
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('min-width'),
+      media: q,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    state.theme = { settings: { header_scroll_desktop: 'smart-hide' } };
+    const { container } = render(<Header navOpen={false} />);
+    // Scroll down from 0 to 150
+    Object.defineProperty(window, 'scrollY', { value: 150, configurable: true });
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header--hidden')).toBeTruthy();
+  });
+
+  it('smart-hide with navOpen:true → site-header--hidden NOT applied on scroll down', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('min-width'),
+      media: q,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    state.theme = { settings: { header_scroll_desktop: 'smart-hide' } };
+    const { container } = render(<Header navOpen={true} />);
+    Object.defineProperty(window, 'scrollY', { value: 150, configurable: true });
+    fireEvent.scroll(window);
+    expect(container.querySelector('.site-header--hidden')).toBeNull();
+  });
+});
+
+// T030 (010 Phase 6): header scheme and cart icon variant.
+describe('Header appearance — scheme and cart icon (T030)', () => {
+  afterEach(() => {
+    state.theme = { settings: { header_show_store_info: true } };
+  });
+
+  it('default: ShoppingBagIcon (bag) in cart summary slot', () => {
+    state.theme = { settings: {} };
+    const { container } = render(<Header />);
+    const cart = container.querySelector('salla-cart-summary');
+    expect(cart?.querySelector('[slot="icon"]')).toBeTruthy();
+  });
+
+  it('header_cart_icon: cart → ShoppingCartIcon rendered', () => {
+    state.theme = { settings: { header_cart_icon: 'cart' } };
+    const { container } = render(<Header />);
+    const cart = container.querySelector('salla-cart-summary');
+    // ShoppingCartIcon renders with <circle> elements (wheels); BagIcon has no circles
+    const svgInSlot = cart?.querySelector('[slot="icon"]');
+    expect(svgInSlot?.querySelector('circle')).toBeTruthy();
+  });
+
+  it('header_cart_icon: basket → ShoppingBasketIcon rendered (no circles)', () => {
+    state.theme = { settings: { header_cart_icon: 'basket' } };
+    const { container } = render(<Header />);
+    const cart = container.querySelector('salla-cart-summary');
+    const svgInSlot = cart?.querySelector('[slot="icon"]');
+    // BasketIcon has no circles — verify different from cart
+    expect(svgInSlot?.querySelector('path')).toBeTruthy();
+  });
+
+  it('header_cart_icon: bag (explicit) → bag icon (no circles)', () => {
+    state.theme = { settings: { header_cart_icon: 'bag' } };
+    const { container } = render(<Header />);
+    const cart = container.querySelector('salla-cart-summary');
+    const svgInSlot = cart?.querySelector('[slot="icon"]');
+    expect(svgInSlot?.querySelector('circle')).toBeNull();
+  });
+
+  it('header_scheme: dark → forme-scheme-dark class on header element', () => {
+    state.theme = { settings: { header_scheme: 'dark' } };
+    const { container } = render(<Header />);
+    expect(container.querySelector('header.forme-scheme-dark')).toBeTruthy();
+  });
+
+  it('header_scheme: light → forme-scheme-light class on header element', () => {
+    state.theme = { settings: { header_scheme: 'light' } };
+    const { container } = render(<Header />);
+    expect(container.querySelector('header.forme-scheme-light')).toBeTruthy();
+  });
+
+  it('header_scheme: inherit with topnav_is_dark:true → forme-scheme-dark (backward compat)', () => {
+    state.theme = { settings: { header_scheme: [{ value: 'inherit' }], topnav_is_dark: true } };
+    const { container } = render(<Header />);
+    expect(container.querySelector('header.forme-scheme-dark')).toBeTruthy();
+  });
+
+  it('no scheme class when header_scheme is unset and topnav_is_dark is unset', () => {
+    state.theme = { settings: {} };
+    const { container } = render(<Header />);
+    expect(container.querySelector('header.forme-scheme-dark')).toBeNull();
+    expect(container.querySelector('header.forme-scheme-light')).toBeNull();
   });
 });

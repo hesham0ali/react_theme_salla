@@ -348,6 +348,85 @@ describe('ThemeLayout settings matrix (T061)', () => {
   });
 });
 
+// T023 (specs/010-theme-settings Phase 5+6): body classes for scroll and layout settings.
+describe('ThemeLayout body classes — scroll and layout (T023)', () => {
+  afterEach(() => {
+    theme.settings = {};
+    document.body.className = '';
+    cleanup();
+  });
+
+  it('adds header-compact-on-scroll when header_scroll_desktop is compact', () => {
+    theme.settings = { header_scroll_desktop: 'compact' };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-compact-on-scroll')).toBe(true);
+  });
+
+  it('adds header-compact-on-scroll when header_scroll_mobile is compact', () => {
+    theme.settings = { header_scroll_mobile: 'compact' };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-compact-on-scroll')).toBe(true);
+  });
+
+  it('adds header-smart-hide when header_scroll_desktop is smart-hide', () => {
+    theme.settings = { header_scroll_desktop: 'smart-hide' };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-smart-hide')).toBe(true);
+  });
+
+  it('adds header-smart-hide when header_scroll_mobile is smart-hide', () => {
+    theme.settings = { header_scroll_mobile: [{ value: 'smart-hide' }] };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-smart-hide')).toBe(true);
+  });
+
+  it('adds header-full-width when header_full_width is true', () => {
+    theme.settings = { header_full_width: true };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-full-width')).toBe(true);
+  });
+
+  it('does not add header-full-width when header_full_width is false', () => {
+    theme.settings = { header_full_width: false };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-full-width')).toBe(false);
+  });
+
+  it('adds header-shadow when header_show_shadow is true', () => {
+    theme.settings = { header_show_shadow: true };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-shadow')).toBe(true);
+  });
+
+  it('does not add header-shadow when header_show_shadow is false', () => {
+    theme.settings = { header_show_shadow: false };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-shadow')).toBe(false);
+  });
+
+  it('removes all scroll/layout classes on unmount', () => {
+    theme.settings = {
+      header_scroll_desktop: 'compact',
+      header_scroll_mobile: 'smart-hide',
+      header_full_width: true,
+      header_show_shadow: true,
+    };
+    const { unmount } = render(<ThemeLayout>page</ThemeLayout>);
+    unmount();
+    expect(document.body.classList.contains('header-compact-on-scroll')).toBe(false);
+    expect(document.body.classList.contains('header-smart-hide')).toBe(false);
+    expect(document.body.classList.contains('header-full-width')).toBe(false);
+    expect(document.body.classList.contains('header-shadow')).toBe(false);
+  });
+
+  it('backward compat: header_is_sticky:true with no new scroll setting → no scroll body classes', () => {
+    theme.settings = { header_is_sticky: true };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('header-compact-on-scroll')).toBe(false);
+    expect(document.body.classList.contains('header-smart-hide')).toBe(false);
+  });
+});
+
 // T009 (specs/010-theme-settings Phase 3): body classes for animations and dark scheme.
 
 describe('ThemeLayout body classes — animations and dark scheme (T009)', () => {

@@ -366,13 +366,57 @@
   @apply flex items-center justify-self-center;
 
   img {
-    @apply h-12 w-auto max-w-[160px] object-contain;
+    @apply h-12 w-auto object-contain;
+    max-width: var(--forme-logo-max-width, 160px);
     transition: height 0.25s ease;
+
+    @media (max-width: 1023px) {
+      max-width: var(--forme-logo-max-width-mobile, 120px);
+    }
   }
 }
 
 .site-header__bar.is-scrolled .site-header__brand img {
   @apply h-9;
+}
+
+/* Logo wrapper for alternate (dark / transparent) logos (010-theme-settings Phase 4) */
+.site-header__logo-wrap {
+  position: relative;
+
+  .header-logo--dark,
+  .header-logo--transparent {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.25s ease;
+    }
+  }
+}
+
+/* Dark mode: show dark logo, hide default */
+body.colour-mode-dark .header-logo--dark,
+.forme-scheme-dark .header-logo--dark {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.colour-mode-dark .header-logo--default,
+.forme-scheme-dark .header-logo--default {
+  opacity: 0;
+}
+
+/* Transparent state (hero block): transparent logo takes priority */
+.site-header--over-hero .site-header__bar:not(.is-scrolled) .header-logo--transparent {
+  opacity: 1;
+  pointer-events: auto;
+}
+.site-header--over-hero .site-header__bar:not(.is-scrolled) .header-logo--default,
+.site-header--over-hero .site-header__bar:not(.is-scrolled) .header-logo--dark {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1307,4 +1351,68 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
 
 .site-header__mainmenu {
   @apply hidden;
+}
+
+/* ── 010 Theme Settings: scroll, layout, and colour overrides ──────────────── */
+
+/* Header colour tokens — light/default context */
+.site-header__bar {
+  background-color: var(--forme-header-bg, var(--forme-bg));
+  color: var(--forme-header-text, var(--forme-header-contrast-text, var(--forme-text)));
+  border-bottom-color: var(--forme-header-border, transparent);
+
+  &.is-scrolled {
+    background-color: var(--forme-header-bg, var(--forme-bg));
+    border-color: var(--forme-header-border, var(--forme-border));
+  }
+}
+
+/* Header colour tokens — dark context (page dark mode or explicit header scheme) */
+body.colour-mode-dark .site-header__bar,
+.forme-scheme-dark .site-header__bar {
+  background-color: var(--forme-header-bg-dark, var(--forme-bg));
+  color: var(--forme-header-text-dark, var(--forme-header-contrast-text-dark, var(--forme-text)));
+  border-bottom-color: var(--forme-header-border-dark, transparent);
+
+  &.is-scrolled {
+    background-color: var(--forme-header-bg-dark, var(--forme-bg));
+    border-color: var(--forme-header-border-dark, var(--forme-border));
+  }
+}
+
+/* Full-width header */
+body.header-full-width .site-header__bar-inner {
+  max-width: none;
+  padding-inline: var(--forme-gutter);
+}
+
+/* Shadow when sticky */
+body.header-shadow .site-header__bar.is-scrolled:not(.header-is-transparent) {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Compact-on-scroll — reduces bar height when scrolled */
+body.header-compact-on-scroll .site-header__bar.is-scrolled {
+  .site-header__bar-inner {
+    height: 56px;
+  }
+
+  .site-header__brand img {
+    @apply h-8;
+  }
+}
+
+/* Smart-hide — slides the bar out of view on scroll-down, back on scroll-up */
+@media (prefers-reduced-motion: no-preference) {
+  body.header-smart-hide .site-header__bar {
+    transition:
+      background-color 0.35s var(--forme-ease),
+      color 0.35s var(--forme-ease),
+      border-color 0.35s var(--forme-ease),
+      transform 0.35s var(--forme-ease);
+  }
+}
+
+body.header-smart-hide .site-header--hidden .site-header__bar {
+  transform: translateY(-100%);
 }
