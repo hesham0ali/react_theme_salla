@@ -1,0 +1,206 @@
+// ─── Story Section Block ──────────────────────────────────────────────────────
+// Block key: forme-story  |  home.forme-story
+// Reference: hesham0ali/shopify-salla-theme — public/assets/css/forme-theme.css .story*
+
+// --- Section -----------------------------------------------------------------
+
+.s-block--forme-story {
+  background: var(--forme-bg);
+}
+
+// --- 12-column story grid ----------------------------------------------------
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+// --- Media column (cols 1–7, aspect 6:7) -------------------------------------
+
+.story__media {
+  grid-column: 1 / 8;
+  position: relative;
+  aspect-ratio: 6 / 7;
+  overflow: hidden;
+  background: var(--forme-alt);
+}
+
+.story__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// When video is present, fade image behind it
+.story__img--has-video {
+  opacity: 0;
+}
+
+// Video covers the media container
+.story__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Hide video for users who prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .story__video { display: none; }
+  .story__img--has-video { opacity: 1; }
+}
+
+// G4 global animation kill-switch (inert until Phase 2 body.no-animate is added)
+body.no-animate {
+  .story__video { display: none; }
+  .story__img--has-video { opacity: 1; }
+}
+
+// --- Image tag chip (inset-inline-start: logical for RTL) --------------------
+
+.story__tag {
+  position: absolute;
+  inset-inline-start: 24px;
+  bottom: 24px;
+  background: var(--forme-bg);
+  padding: 12px 16px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--forme-text);
+}
+
+// --- Copy column (cols 9–12) -------------------------------------------------
+
+.story__copy {
+  grid-column: 9 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.story__copy .eyebrow {
+  color: var(--forme-accent-text);
+}
+
+.story__copy .lede {
+  font-size: var(--forme-lede-size, 17px);
+  line-height: var(--forme-lede-leading, 1.6);
+  color: var(--forme-muted);
+  margin: 0;
+}
+
+// --- Display heading ---------------------------------------------------------
+
+.story__title {
+  font-family: var(--salla-font-heading, inherit);
+  font-size: clamp(44px, 4.6cqw, 72px);
+  font-weight: var(--forme-display-weight, 600);
+  letter-spacing: var(--forme-display-tracking, -0.03em);
+  line-height: var(--forme-display-leading, 0.98);
+  text-wrap: balance;
+  margin: 0;
+}
+
+// --- Numbered list -----------------------------------------------------------
+
+.story__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--forme-border);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story__list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--forme-border);
+}
+
+.story__list b {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--forme-accent-text);
+  padding-top: 2px;
+}
+
+.story__list strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.story__list span {
+  color: var(--forme-muted);
+  font-size: 14px;
+}
+
+// --- Scroll-reveal (progressive enhancement — SSR HTML is always visible) ---
+
+.story__copy.will-animate {
+  opacity: 0;
+  transform: translateY(20px);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.7s var(--forme-ease),
+      transform 0.7s var(--forme-ease);
+  }
+}
+
+.story__copy.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+// G4 override: suppress animation when no-animate body class is active
+body.no-animate .story__copy.will-animate {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+// --- Tablet (≤ 1024px): 50/50, numbered list hidden --------------------------
+
+@media (max-width: 1024px) {
+  .story__media { grid-column: 1 / 7; }
+  .story__copy  { grid-column: 7 / 13; }
+  .story__list  { display: none; }
+}
+
+// --- Mobile (≤ 640px): stacked, 4:5 aspect ratio, list visible again --------
+
+@media (max-width: 640px) {
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .story__media {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+
+  .story__title {
+    font-size: 40px;
+  }
+
+  .story__copy {
+    gap: 20px;
+  }
+
+  .story__list {
+    display: flex; // restore: overrides the tablet hide
+  }
+}

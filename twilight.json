@@ -3358,6 +3358,188 @@
           ]
         }
       ]
+    },
+    {
+      "key": "81b1146a-1fcf-446e-b3c4-87a42ceba682",
+      "title": {
+        "en": "Story Section",
+        "ar": "قسم القصة"
+      },
+      "icon": "sicon-book-open-01",
+      "path": "home.forme-story",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "story-desc",
+          "value": "<div>قسم تحريري: صورة كبيرة + عنوان display + قائمة مرقّمة وقصة المتجر.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "image",
+          "label": "صورة القصة",
+          "format": "image",
+          "required": true,
+          "description": "صورة بورتريه — المقاس المثالي 800×933 بكسل (نسبة 6:7)."
+        },
+        {
+          "id": "image_focal",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-image",
+          "label": "تركيز الصورة",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "المركز (افتراضي)",
+              "value": "center",
+              "key": "story-focal-center"
+            }
+          ],
+          "options": [
+            {
+              "label": "أعلى الصورة",
+              "value": "top",
+              "key": "story-focal-top"
+            },
+            {
+              "label": "المركز (افتراضي)",
+              "value": "center",
+              "key": "story-focal-center"
+            },
+            {
+              "label": "أسفل الصورة",
+              "value": "bottom",
+              "key": "story-focal-bottom"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-video",
+          "id": "video_url",
+          "label": "رابط الفيديو (اختياري)",
+          "format": "url",
+          "required": false,
+          "description": "ملف MP4 أو WebM مباشر. يُشغَّل تلقائياً بدون صوت فوق الصورة. يُخفى عند تفضيل المستخدم لتقليل الحركة."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-tag-01",
+          "id": "tag",
+          "label": "نص التاج على الصورة (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "معيار FORME",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "يظهر كبطاقة صغيرة أسفل الصورة. اتركه فارغاً لإخفاؤه."
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "id": "eyebrow",
+          "label": "نص صغير (Eyebrow)",
+          "format": "text",
+          "required": false,
+          "placeholder": "قصتنا",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "title",
+          "label": "العنوان الرئيسي",
+          "format": "text",
+          "required": true,
+          "placeholder": "كل تفصيلة مهمة.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "id": "lede",
+          "label": "وصف القسم (اختياري)",
+          "format": "textarea",
+          "required": false,
+          "placeholder": "جملة تعريفية بقيم المتجر...",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        {
+          "type": "string",
+          "icon": "sicon-type-square",
+          "id": "cta_text",
+          "label": "نص الزر (اختياري)",
+          "format": "text",
+          "required": false,
+          "placeholder": "اكتشف قصتنا",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-link",
+          "id": "cta_url",
+          "label": "رابط الزر (اختياري)",
+          "format": "url",
+          "required": false,
+          "description": "يظهر الزر فقط عند ملء كلا الحقلين."
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5,
+          "label": null,
+          "item_label": "ميزة",
+          "value": [
+            {
+              "items.heading": "الألياف الطبيعية أولًا",
+              "items.description": "قطن عضوي وكتان وميرينو وصوف معاد تدويره."
+            },
+            {
+              "items.heading": "إنتاج بكميات محدودة",
+              "items.description": "قطع أقل، ننتجها مع شركاء نزورهم بأنفسنا."
+            },
+            {
+              "items.heading": "مصممة لتدوم",
+              "items.description": "خياطة مدعّمة وخامات صادقة وإصلاح مجاني."
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.heading",
+              "label": "العنوان",
+              "format": "text",
+              "required": true,
+              "placeholder": "أدخل العنوان هنا...",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "id": "items.description",
+              "label": "الوصف (اختياري)",
+              "format": "text",
+              "required": false,
+              "placeholder": "وصف قصير...",
+              "minLength": 0,
+              "maxLength": 120
+            }
+          ]
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

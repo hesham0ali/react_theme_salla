@@ -132,5 +132,6 @@
   "blocks.faq.contact": "تواصل مع الدعم",
   "blocks.faq.expand": "عرض إجابة: {question}",
   "blocks.faq.collapse": "إخفاء إجابة: {question}",
-  "blocks.perks.aria": "مزايا المتجر"
+  "blocks.perks.aria": "مزايا المتجر",
+  "blocks.story.aria": "قصة المتجر"
 }

@@ -132,5 +132,6 @@
   "blocks.faq.contact": "Contact support",
   "blocks.faq.expand": "Expand answer: {question}",
   "blocks.faq.collapse": "Collapse answer: {question}",
-  "blocks.perks.aria": "Store benefits"
+  "blocks.perks.aria": "Store benefits",
+  "blocks.story.aria": "Brand story"
 }

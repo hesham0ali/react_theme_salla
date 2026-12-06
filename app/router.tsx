@@ -15,6 +15,7 @@ import {
   FaqBlock,
   FeaturedProducts,
   PerksBlock,
+  StoryBlock,
   featuredProductsConfig,
   FixedProducts,
   HeroBlock,
@@ -93,6 +94,7 @@ registerHomeComponents({
   'forme-new-arrivals': NewArrivals,
   'forme-faq': FaqBlock,
   'forme-perks': PerksBlock,
+  'forme-story': StoryBlock,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -110,6 +112,9 @@ registerHomeComponentConfig({
   },
   'forme-perks': {
     className: 's-block s-block--forme-perks',
+  },
+  'forme-story': {
+    className: 's-block s-block--forme-story',
   },
   'forme-new-arrivals': {
     className: 's-block s-block--forme-new-arrivals',
