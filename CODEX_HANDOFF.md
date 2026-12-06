@@ -1,19 +1,19 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-06 (session 4 — FAQ Accordion + Benefits & Perks blocks)
+**Updated:** 2026-12-06 (session 5 — Story Section + Customer Reviews planning)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `b1e3bf6`
-**Push status:** pending (all commits local only as of this update)
-**Working tree:** clean after docs/ commit
+**Latest commit:** `764c787`
+**Push status:** pushed to origin
+**Working tree:** clean
 
 ---
 
-## Automated check results (session 4 final, 2026-12-06)
+## Automated check results (session 5 final, 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 918/918 across 78 files |
+| `pnpm test` | ✓ 943/943 across 79 files |
 | `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified) |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 
@@ -82,6 +82,30 @@ Header, footer, mobile nav, product card, design token system, palette presets, 
 
 ---
 
+### Block 007 — Story Section (`home.forme-story`) ← NEW in session 5
+
+**Files:**
+- `app/components/home/StoryBlock.tsx`
+- `app/styles/04-components/_story.scss`
+- `specs/007-story-section/spec.md`, `plan.md`, `tasks.md`
+- `tests/components/home/StoryBlock.test.tsx` (25 tests, all pass)
+
+**Key implementation details:**
+- Image (required, 6:7 aspect) + optional direct video URL (MP4/WebM)
+- Focal point dropdown: top/center/bottom → `object-position`
+- Optional tag chip on image (`inset-inline-start`, RTL-safe)
+- 12-column grid: media cols 1–7, copy cols 9–12 (desktop)
+- Tablet: 50/50, numbered list hidden; Mobile: stacked, 4:5 aspect
+- Numbered list: collection (1–5 items), auto-numbered `01/02/03`
+- Scroll-reveal: `IntersectionObserver` + React state (not `classList`) — `no-manual-dom` compliant
+- `useMotionAllowed` integration (G4 + prefers-reduced-motion)
+- Single CTA (btn--primary), both fields required to show
+- Commit: `764c787`
+
+**QA open:** ST-QA01–ST-QA14 (manual browser)
+
+---
+
 ### Block 006 — Benefits & Perks (`home.forme-perks`) ← NEW in session 4
 
 **Files:**
@@ -123,8 +147,10 @@ Header, footer, mobile nav, product card, design token system, palette presets, 
 | Session 2 | 852 → 879 (corrected) | 76 |
 | Session 3 | 879 | 76 |
 | Session 4 | 918 | 78 |
+| Session 5 | 943 | 79 |
 
-New tests this session: 21 (FAQ) + 18 (Perks) = **39**
+New tests session 4: 21 (FAQ) + 18 (Perks) = 39
+New tests session 5: 25 (Story) = **25**
 
 ---
 
@@ -137,6 +163,7 @@ New tests this session: 21 (FAQ) + 18 (Perks) = **39**
 | `a1b2c3d4-...` | `home.forme-new-arrivals` | Session 3 |
 | `52ba4d44-...` | `home.forme-faq` | Session 4 |
 | `ec3892e7-...` | `home.forme-perks` | Session 4 |
+| `81b1146a-...` | `home.forme-story` | Session 5 |
 
 Plus 4 engine-managed blocks (enhanced-slider, photos-slider, etc.)
 
@@ -173,6 +200,10 @@ FA-QA01–FA-QA15: defined in `specs/005-faq-accordion/plan.md` §"Browser / man
 
 PK-QA01–PK-QA12: defined in `specs/006-perks-block/plan.md` §"Browser / manual QA".
 
+### Story Section (007)
+
+ST-QA01–ST-QA14: defined in `specs/007-story-section/plan.md` §"Browser / manual QA".
+
 ---
 
 ## Release blockers
@@ -182,8 +213,8 @@ PK-QA01–PK-QA12: defined in `specs/006-perks-block/plan.md` §"Browser / manua
    Must be corrected (Phase 1A) before any partner preview or Marketplace submission.
 2. **Hero preview image:** background female figure in preview content — Constitution Principle VIII.
 3. **No licensed Marketplace screenshots** (Phase 8).
-4. **7 unbuilt reference sections** still not started: Story, Lookbook, Social Gallery, Newsletter,
-   Promotional Tiles, Customer Reviews (partial fork exists), + completed FAQ + Perks = 2 done.
+4. **5 unbuilt reference sections** still not started: Lookbook, Social Gallery, Newsletter,
+   Promotional Tiles; Customer Reviews (partial fork exists). FAQ, Perks, Story = 3 done in Phase 6.
 
 ---
 
@@ -198,7 +229,7 @@ PK-QA01–PK-QA12: defined in `specs/006-perks-block/plan.md` §"Browser / manua
 4. While in editor: also complete T044, T050, T055, T060, T064, T069 (Foundation), S008–S014 (SBC), P010–P016 (New Arrivals).
 
 **Next planned features (Phase 6, in priority order):**
-5. `007-story-section` — editorial two-column layout (next spec to build)
+5. `008-customer-reviews` — FORME-styled reviews grid (planning in progress)
 6. `008-lookbook` — shoppable image with hotspots (complex)
 7. `009-customer-reviews` — existing partial fork (`CustomTestimonials.tsx`) needs FORME styling
 8. Remaining: Newsletter, Promotional Tiles, Social Gallery
