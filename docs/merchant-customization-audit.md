@@ -1,9 +1,12 @@
 # FORME — Merchant Customization Audit & Proposed Settings Architecture
 
-**Status:** Planning only. No code or configuration has been modified.
+**Status:** Audit complete. Phase 010 implemented — 23 new settings live.
 **Prepared:** 2026-12-05
 **Branch:** `001-storefront-foundation`
-**Last implementation commit:** `6bdf020`
+**Phase 010 implemented:** see CODEX_HANDOFF.md for commit reference
+
+**Phase 010 implementation note (G1–G4, H1–H8, F1):**
+All 010-approved settings are implemented. G1–G4 (global design tokens), header scheme and all H* header settings, plus F1 (footer_show_watermark) and footer_scheme are live. See `docs/FORME-THEME-SETTINGS-ARCHITECTURE.md` Appendix A for the full implemented inventory.
 
 ---
 

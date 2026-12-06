@@ -13,6 +13,7 @@ import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
 import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { resolveScheme } from '../../lib/formePalette';
 
 /** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
  *  asset shared by every store, not specific to any one theme. */
@@ -366,7 +367,11 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const isCentered = theme.settings?.footer_layout === 'centered';
-  const isDark = !!theme.settings?.footer_is_dark;
+  const tmSettings = theme.settings as Record<string, unknown> | undefined;
+  const footerScheme = resolveScheme(tmSettings?.footer_scheme, tmSettings?.footer_is_dark);
+  const isDark = footerScheme === 'dark';
+  const schemeClass = footerScheme === 'dark' ? ' forme-scheme-dark' : footerScheme === 'light' ? ' forme-scheme-light' : '';
+  const showWatermark = tmSettings?.footer_show_watermark !== false;
 
   const Root = inSheet ? 'div' : 'footer';
 
@@ -374,7 +379,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      }${isDark ? ' store-footer--dark' : ' store-footer--light'} relative mt-8 sm:mt-16`}
+      }${schemeClass} relative mt-8 sm:mt-16`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
@@ -391,8 +396,9 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
       </div>
 
       {/* Giant decorative store-name watermark — purely presentational,
-          positioned between the content and the bottom bar. aria-hidden. */}
-      {!inSheet && store.name && (
+          positioned between the content and the bottom bar. aria-hidden.
+          Controlled by footer_show_watermark (default: true). */}
+      {!inSheet && store.name && showWatermark && (
         <div className="store-footer__mark" aria-hidden="true">
           {store.name}
         </div>

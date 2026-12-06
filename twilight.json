@@ -737,6 +737,18 @@
       "groups": ["footer"]
     },
     {
+      "id": "footer_show_watermark",
+      "type": "boolean",
+      "icon": "sicon-layers-01",
+      "label": "إظهار علامة FORME المائية في أسفل الصفحة",
+      "description": "الكلمة الكبيرة FORME في أسفل الصفحة. عند التعطيل لا تترك مساحة فارغة.",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": ["footer"]
+    },
+    {
       "id": "forme_border_radius",
       "type": "items",
       "format": "dropdown-list",

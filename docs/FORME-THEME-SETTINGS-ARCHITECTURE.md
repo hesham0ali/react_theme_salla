@@ -1,10 +1,10 @@
 # FORME — Global Theme Settings Architecture
 
-**Status:** Planning only — no code or configuration modified.
+**Status:** ✅ Implementation complete — all 23 settings live across Phases 1–7.
 **Date:** 2026-12-06
 **Branch:** `001-storefront-foundation`
-**Last implementation commit:** `5eebca0` (009-Lookbook)
-**Automated test baseline:** 993 / 993 passing
+**Last implementation commit:** see CODEX_HANDOFF.md
+**Automated test baseline:** 1139 / 1139 passing (82 test files)
 **Related document:** `docs/merchant-customization-audit.md` (full field-level audit, 2026-12-05)
 
 ---
@@ -685,44 +685,80 @@ For every approved Header setting, before marking implementation complete:
 
 ---
 
-## Appendix A: Full Approved Header Settings Reference
+## Appendix A: Full Implemented Settings Inventory (010 — Complete)
+
+**Implementation status:** ✅ All 23 new settings implemented and tested.
 
 ```
 # ─── NEW global settings ──────────────────────────────────────────────────────
-forme_default_scheme       P0  dropdown  light|dark                           [NEW G1]
-forme_border_radius        P1  dropdown  sharp(0)|subtle(2,default)|soft(4)|rounded(8)|extra-rounded(16) [NEW G2]
-forme_section_spacing      P1  dropdown  compact(80/40)|default(112/56)|spacious(144/72) [NEW G3]
-forme_animations           P0  boolean   global animation kill-switch         [NEW G4]
+# ID                         Pri  Type      Options / Notes                     Status
+forme_default_scheme         P0  dropdown  light|dark                          ✅ Implemented (Phase 1)
+forme_border_radius          P1  dropdown  sharp(0)|subtle(2,default)|soft(4)|rounded(8)|extra-rounded(16) ✅ Implemented (Phase 1)
+forme_section_spacing        P1  dropdown  compact(80/40)|default(112/56)|spacious(144/72) ✅ Implemented (Phase 1)
+forme_animations             P0  boolean   global animation kill-switch        ✅ Implemented (Phase 1)
 
-# ─── NEW appearance settings for header / footer schemes ──────────────────────
-header_scheme              P0  dropdown  inherit|light|dark                   [NEW — replaces topnav_is_dark intent]
-footer_scheme              P0  dropdown  inherit|light|dark                   [NEW — replaces footer_is_dark intent]
+# ─── NEW scheme settings ──────────────────────────────────────────────────────
+header_scheme                P0  dropdown  inherit|light|dark                  ✅ Implemented (Phase 1)
+footer_scheme                P0  dropdown  inherit|light|dark                  ✅ Implemented (Phase 1)
 
-# ─── NEW header-specific settings ─────────────────────────────────────────────
-header_logo_width          P1  dropdown  small(96)|medium(128)|default(160)|large(200) [NEW H-A]
-header_logo_width_mobile   P1  dropdown  small(72)|medium(96)|default(120)    [NEW H-A mobile]
-header_logo_dark           P1  image     optional dark-mode alternate logo    [NEW H-B]
-header_logo_transparent    P1  image     optional transparent-state logo      [NEW H-B]
-header_scroll_desktop      P1  dropdown  static|sticky|compact|smart-hide     [NEW H-C]
-header_scroll_mobile       P1  dropdown  static|sticky|compact|smart-hide     [NEW H-C mobile]
-header_full_width          P1  boolean   edge-to-edge header bar              [NEW H-D]
-header_bg_color            P1  color     optional header background override  [NEW H-E]
-header_cart_icon           P1  dropdown  bag|cart|basket                      [NEW H-G]
-header_show_shadow         P1  boolean   shadow when sticky+solid             [NEW H-H]
+# ─── NEW header logo settings ─────────────────────────────────────────────────
+header_logo_width            P1  dropdown  small(96)|medium(128)|default(160)|large(200) ✅ Implemented (Phase 2)
+header_logo_width_mobile     P1  dropdown  small(72)|medium(96)|default(120)   ✅ Implemented (Phase 2)
+header_logo_dark             P1  image     optional dark-mode alternate logo   ✅ Implemented (Phase 2)
+header_logo_transparent      P1  image     optional transparent-state logo     ✅ Implemented (Phase 2)
+
+# ─── NEW header scroll settings ───────────────────────────────────────────────
+header_scroll_desktop        P1  dropdown  static|sticky|compact|smart-hide    ✅ Implemented (Phase 2)
+header_scroll_mobile         P1  dropdown  static|sticky|compact|smart-hide    ✅ Implemented (Phase 2)
+
+# ─── NEW header appearance settings ──────────────────────────────────────────
+header_full_width            P1  boolean   edge-to-edge header bar             ✅ Implemented (Phase 2)
+header_bg_color              P1  color     optional header background (light)  ✅ Implemented (Phase 2)
+header_text_color            P1  color     optional header text/icon (light)   ✅ Implemented (Phase 2)
+header_border_color          P1  color     optional header border (light)      ✅ Implemented (Phase 2)
+header_bg_color_dark         P1  color     optional header background (dark)   ✅ Implemented (Phase 2)
+header_text_color_dark       P1  color     optional header text/icon (dark)    ✅ Implemented (Phase 2)
+header_border_color_dark     P1  color     optional header border (dark)       ✅ Implemented (Phase 2)
+header_cart_icon             P1  dropdown  bag|cart|basket                     ✅ Implemented (Phase 2)
+header_show_shadow           P1  boolean   shadow when sticky+solid            ✅ Implemented (Phase 2)
+
+# ─── NEW footer settings ──────────────────────────────────────────────────────
+footer_show_watermark        P2  boolean   FORME wordmark visibility           ✅ Implemented (Phase 3)
 
 # ─── EXISTING settings (keep as-is; backward compat preserved) ────────────────
-header_layout              P0  dropdown  lite|default                         [existing]
-enable_more_menu           P0  boolean   single-line nav + More overflow      [existing]
-header_show_store_info     P0  boolean   store intro below bar                [existing]
-header_store_info_home_only P0 boolean   restrict intro to home page          [existing]
-header_is_sticky           P0  boolean   legacy sticky toggle (fallback only) [existing — superseded by header_scroll_*]
-mobile_bottom_nav          P0  boolean   mobile bottom nav bar                [existing]
-mobile_bottom_nav_categories P0 boolean  categories tab in bottom nav         [existing]
-mobile_header_menu_btn     P0  boolean   hamburger in mobile header           [existing]
-topnav_is_dark             P0  boolean   legacy dark topnav (fallback only)   [existing — superseded by header_scheme]
-footer_is_dark             P0  boolean   legacy dark footer (fallback only)   [existing — superseded by footer_scheme]
-important_links            P0  boolean   important links in topnav            [existing]
+header_layout                P0  dropdown  lite|default                        [existing]
+enable_more_menu             P0  boolean   single-line nav + More overflow     [existing]
+header_show_store_info       P0  boolean   store intro below bar               [existing]
+header_store_info_home_only  P0  boolean   restrict intro to home page         [existing]
+header_is_sticky             P0  boolean   legacy sticky toggle (fallback)     [existing — superseded by header_scroll_*]
+mobile_bottom_nav            P0  boolean   mobile bottom nav bar               [existing]
+mobile_bottom_nav_categories P0  boolean   categories tab in bottom nav        [existing]
+mobile_header_menu_btn       P0  boolean   hamburger in mobile header          [existing]
+topnav_is_dark               P0  boolean   legacy dark topnav (fallback)       [existing — superseded by header_scheme]
+footer_is_dark               P0  boolean   legacy dark footer (fallback)       [existing — superseded by footer_scheme]
+important_links              P0  boolean   important links in topnav           [existing]
 ```
+
+### Consuming Components
+
+| Setting(s) | Consumed By | CSS Output |
+|---|---|---|
+| `forme_default_scheme` | `ThemeLayout.tsx` (body class), `formeLayoutCss()` (SSR `:root` block) | `body.colour-mode-dark`, dark scheme `:root` tokens |
+| `forme_border_radius` | `formeLayoutCss()` → `FormeTokens.tsx` | `--forme-radius` |
+| `forme_section_spacing` | `formeLayoutCss()` → `FormeTokens.tsx` | `--forme-section-override` (clamp()) |
+| `forme_animations` | `ThemeLayout.tsx` (body class) | `body.no-animate` |
+| `header_scheme` | `Header.tsx` (element class) | `header.forme-scheme-dark/light` |
+| `footer_scheme` | `Footer.tsx` (element class) | `footer.forme-scheme-dark/light` |
+| `header_logo_width` | `formeLayoutCss()` → `FormeTokens.tsx` | `--forme-logo-max-width` |
+| `header_logo_width_mobile` | `formeLayoutCss()` → `FormeTokens.tsx` | `--forme-logo-max-width-mobile` |
+| `header_logo_dark` | `Header.tsx` (conditional `<Image>`) | CSS opacity switch |
+| `header_logo_transparent` | `Header.tsx` (conditional `<Image>`) | CSS opacity switch via `.site-header--over-hero` |
+| `header_scroll_desktop/mobile` | `Header.tsx`, `ThemeLayout.tsx` (body class) | `body.header-compact-on-scroll`, `body.header-smart-hide` |
+| `header_full_width` | `ThemeLayout.tsx` (body class) | `body.header-full-width` |
+| `header_bg/text/border_color` (×6) | `formeLayoutCss()` → `FormeTokens.tsx` | `--forme-header-bg/text/border` (light + dark) |
+| `header_cart_icon` | `Header.tsx` (SVG icon slot) | — |
+| `header_show_shadow` | `ThemeLayout.tsx` (body class) | `body.header-shadow` |
+| `footer_show_watermark` | `Footer.tsx` (conditional render) | — |
 
 ## Appendix B: Global Color Scheme Inheritance Model
 
@@ -754,5 +790,5 @@ Backward compatibility fallback:
 
 ---
 
-*Document version 1.0 — initial architecture draft. Awaiting decisions H-A through H-H plus D1–D9 from audit.*
-*All decisions must be explicitly approved before any implementation begins.*
+*Document version 2.0 — 010 implementation complete. All 23 new settings implemented, tested, and verified.*
+*Browser QA (T048 theme editor labels, T049 quickstart scenarios) requires `pnpm dev` — pending developer execution.*

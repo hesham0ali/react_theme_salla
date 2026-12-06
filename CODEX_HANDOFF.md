@@ -1,54 +1,83 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-06 (session 7 — 010 Theme Settings Phases 1–3)
+**Updated:** 2026-12-06 (session 9 — 010 Theme Settings Phases 7–9)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** pending (see below)
+**Latest commit:** pending (see git log)
 **Push status:** pending
-**Working tree:** pending commit
+**Working tree:** has uncommitted changes (session 9 work)
 
 ---
 
-## Automated check results (session 7 — 010 Phases 1–3, 2026-12-06)
+## Automated check results (session 9 — 010 Phases 7–9, 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1033/1033 across 81 files (+40 new) |
+| `pnpm test` | ✓ 1139/1139 across 82 files (+66 new tests) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
 
 ---
 
-## 010 Theme Settings — implementation status (session 7)
+## 010 Theme Settings — implementation status (sessions 7–9)
 
-### Phase 1 (Setup): T001–T003 — complete (research/docs confirmed)
+### Phase 1 (Setup): T001–T003 — ✅ complete
+### Phase 2 (Foundational): T004–T007 — ✅ complete
+### Phase 3 (US1 — Global Design Tokens): T008–T015 — ✅ complete (commit aa96149)
 
-### Phase 2 (Foundational): T004–T007 — complete
-- T004: `readChoice()` already existed and serves as `readDropdownValue`
-- T005: `FormeLayoutSettings` interface added to `app/lib/formePalette.ts`
-- T006: `resolveScheme()` added to `app/lib/formePalette.ts`
-- T007: `ShoppingCartIcon` + `ShoppingBasketIcon` added to `app/components/icons.tsx`
+### Phase 4 (US2 — Header Logo): T016–T021 — ✅ complete
+- Logo section refactored: `.site-header__logo-wrap` with `.header-logo--default/dark/transparent`
+- All logos carry explicit `width`/`height` (CLS prevention)
+- CSS: logo widths from `--forme-logo-max-width` token; alternates opacity-switched
+- twilight.json: `header_logo_width`, `header_logo_width_mobile`, `header_logo_dark`, `header_logo_transparent`
 
-### Phase 3 (US1 — Global Design Tokens): T008–T015 — complete
-- T008: Unit tests for `formeLayoutCss()` in `tests/lib/formePalette.test.ts` (border radius, spacing, logo widths, header colours, dark SSR block; + T043 `resolveScheme` edge cases)
-- T009: Body class tests in `tests/components/layout/ThemeLayout.test.tsx` (no-animate, colour-mode-dark, unmount cleanup)
-- T010: `formeLayoutCss()` function implemented in `app/lib/formePalette.ts`
-- T011: `FormeTokens.tsx` updated — appends `formeLayoutCss()` output to style tag
-- T012: `app/styles/01-settings/forme-tokens.scss` — `--forme-section` now uses `var(--forme-section-override, Npx)`; `body.colour-mode-dark` rule added
-- T013: `ThemeLayout.tsx` — reads `forme_animations` and `forme_default_scheme`; applies `no-animate` and `colour-mode-dark` body classes via `useEffect` with cleanup
-- T014: `twilight.json` — 6 Phase 1 settings added: `forme_default_scheme`, `header_scheme`, `footer_scheme`, `forme_border_radius`, `forme_section_spacing`, `forme_animations` (all with bilingual Arabic labels)
-- T015: All automated gates pass (1033 tests, 0 typecheck errors, 0 manifest errors, build clean)
+### Phase 5 (US3 — Scroll Behavior): T022–T029 — ✅ complete
+- `resolveScrollMode()` in formePalette.ts with `header_is_sticky` backward compat
+- Header.tsx: viewport detection, smart-hide with navOpen/search guards
+- ThemeLayout.tsx: `header-compact-on-scroll`, `header-smart-hide`, `header-full-width`, `header-shadow` body classes
+- CSS: compact height reduction; smart-hide translateY(-100%); full-width; shadow
+- **FORME default**: explicit `static` — backward compat via `resolveScrollMode(undefined, header_is_sticky)`:
+  - `header_is_sticky: true` (existing merchant setting) → resolves to `sticky` ✅ no regression
+  - `header_is_sticky: false` / absent → resolves to `static` ✅ matches FORME baseline
+- twilight.json: `header_scroll_desktop`, `header_scroll_mobile`
 
-### Phases 4–9: NOT STARTED (per session scope limit)
+### Phase 6 (US4 — Header Appearance): T030–T035 — ✅ complete
+- Header.tsx: `header_scheme` → `forme-scheme-dark/light` on `<header>`; cart icon variant
+- CSS: `--forme-header-bg/text/border` tokens on `.site-header__bar` with dark variants
+- twilight.json: `header_full_width`, `header_bg/text/border_color` (×2), `header_cart_icon`, `header_show_shadow`
 
-**Next phases to implement:**
-- Phase 4 (US2 — Header Logo): T016–T021
-- Phase 5 (US3 — Scroll Behavior): T022–T029
-- Phase 6 (US4 — Header Appearance): T030–T035
-- Phase 7 (US5 — Footer): T036–T040
-- Phase 8 (US6 — Cross-setting): T041–T045
-- Phase 9 (Polish): T046–T050
+### Phase 7 (US5 — Footer): T036–T040 — ✅ complete (session 9)
+- **Footer.tsx**: imports `resolveScheme` from formePalette; uses `resolveScheme(footer_scheme, footer_is_dark)` instead of raw `isDark`; applies `forme-scheme-dark/light` class (instead of old `store-footer--dark/light`); `showWatermark = footer_show_watermark !== false` gates watermark div
+- **twilight.json**: added `footer_show_watermark` (boolean, default: true, footer group)
+- **Backward compat**: `footer_is_dark: true` → `resolveScheme(undefined, true)` = `'dark'` → `forme-scheme-light` ✅
+- **Tests**: 11 new tests (T036/T037); existing T056 tests updated to `forme-scheme-*` class names
+
+### Phase 8 (US6 — Cross-setting): T041–T045 — ✅ complete (session 9)
+- **tests/integration/010-cross-settings.test.tsx** created (new file, 82 integration test file)
+- T041: Cross-setting scheme composition (global+section schemes, body class combinations)
+- T042: Backward compat regression (pre-010 merchant configs produce no new body classes)
+- T042b: WCAG AA for all 6 palettes × 2 schemes (12 combination assertions + custom palette)
+- T043/T044 (resolveScheme/resolveScrollMode edge cases): implemented in session 8
+
+### Phase 9 (Polish): T046–T050 — ✅ documentation complete; browser QA blocked
+- **docs/FORME-THEME-SETTINGS-ARCHITECTURE.md**: updated to v2.0 — Appendix A lists all 23 implemented settings with consuming components
+- **docs/merchant-customization-audit.md**: Phase 010 note added
+- **CODEX_HANDOFF.md**: this document
+- **specs/010-theme-settings/tasks.md**: browser QA tasks T048/T049 remain pending (need `pnpm dev`)
+
+## Browser-only QA tasks outstanding for 010
+
+All browser QA requires `pnpm dev` + demo store. Cannot be verified from code alone.
+
+| Task | What to verify |
+|---|---|
+| T048 | Theme editor shows all 23 settings with correct Arabic labels/descriptions, in correct groups |
+| T049 | quickstart.md scenarios 1–8: logo sizes, scroll modes, dark scheme, cart icon, watermark |
+| Logo QA | Dark logo switches in dark mode; transparent logo shows over hero at position 0; no CLS |
+| Scroll QA | Smart-hide interaction guards (nav drawer, search); compact height; full-width stretch |
+| Color QA | Custom header bg/text/border render correctly; auto-contrast fallback works (WCAG AA) |
+| Footer QA | `footer_show_watermark: false` removes watermark with no empty space; `footer_scheme: dark` applies dark scheme |
 
 ---
 

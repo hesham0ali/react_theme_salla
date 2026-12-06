@@ -125,24 +125,25 @@ describe('Footer', () => {
   });
 
   describe('FORME scheme and slots (T056)', () => {
-    it('adds store-footer--light when footer_is_dark is off', () => {
+    it('adds forme-scheme-light when footer_is_dark is off (backward compat)', () => {
       state.theme = { settings: { footer_is_dark: false } };
       const { container } = renderFooter();
-      expect(container.querySelector('.store-footer--light')).not.toBeNull();
-      expect(container.querySelector('.store-footer--dark')).toBeNull();
+      expect(container.querySelector('.forme-scheme-light')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-dark')).toBeNull();
     });
 
-    it('adds store-footer--dark when footer_is_dark is on', () => {
+    it('adds forme-scheme-dark when footer_is_dark is on (backward compat)', () => {
       state.theme = { settings: { footer_is_dark: true } };
       const { container } = renderFooter();
-      expect(container.querySelector('.store-footer--dark')).not.toBeNull();
-      expect(container.querySelector('.store-footer--light')).toBeNull();
+      expect(container.querySelector('.forme-scheme-dark')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-light')).toBeNull();
     });
 
-    it('defaults to store-footer--light when footer_is_dark is not set', () => {
+    it('adds no scheme class when footer_is_dark is not set (inherits global scheme)', () => {
       state.theme = { settings: {} };
       const { container } = renderFooter();
-      expect(container.querySelector('.store-footer--light')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-dark')).toBeNull();
+      expect(container.querySelector('.forme-scheme-light')).toBeNull();
     });
 
     it('renders footer:start, copyright and footer:end slots in the full footer', () => {
@@ -183,6 +184,85 @@ describe('Footer', () => {
       const { container } = renderFooter(false);
       expect(container.querySelector('.store-footer')).not.toBeNull();
       document.documentElement.removeAttribute('dir');
+    });
+  });
+
+  // T036 (specs/010-theme-settings Phase 7): footer_show_watermark conditional render.
+  describe('footer watermark visibility (T036)', () => {
+    it('renders .store-footer__mark when footer_show_watermark is true (default)', () => {
+      state.theme = { settings: { footer_show_watermark: true } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer__mark')).not.toBeNull();
+    });
+
+    it('renders .store-footer__mark when footer_show_watermark is not set (default: on)', () => {
+      state.theme = { settings: {} };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer__mark')).not.toBeNull();
+    });
+
+    it('does NOT render .store-footer__mark when footer_show_watermark is false', () => {
+      state.theme = { settings: { footer_show_watermark: false } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.store-footer__mark')).toBeNull();
+    });
+
+    it('leaves no empty placeholder when watermark is hidden', () => {
+      state.theme = { settings: { footer_show_watermark: false } };
+      const { container } = renderFooter();
+      // No element with watermark class or aria-hidden watermark placeholder
+      const marks = container.querySelectorAll('.store-footer__mark');
+      expect(marks).toHaveLength(0);
+    });
+
+    it('never renders .store-footer__mark in the sheet variant regardless of setting', () => {
+      state.theme = { settings: { footer_show_watermark: true } };
+      const { container } = renderFooter(true);
+      // inSheet=true: watermark is always suppressed (driven by !inSheet condition)
+      expect(container.querySelector('.store-footer__mark')).toBeNull();
+    });
+  });
+
+  // T037 (specs/010-theme-settings Phase 7): footer_scheme independent control.
+  describe('footer scheme (T037)', () => {
+    it('footer_scheme: dark → forme-scheme-dark on footer element', () => {
+      state.theme = { settings: { footer_scheme: 'dark' } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-dark')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-light')).toBeNull();
+    });
+
+    it('footer_scheme: light → forme-scheme-light on footer element', () => {
+      state.theme = { settings: { footer_scheme: 'light' } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-light')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-dark')).toBeNull();
+    });
+
+    it('footer_scheme: inherit with footer_is_dark:true → forme-scheme-dark (backward compat)', () => {
+      state.theme = { settings: { footer_scheme: [{ value: 'inherit' }], footer_is_dark: true } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-dark')).not.toBeNull();
+    });
+
+    it('footer_scheme: inherit with footer_is_dark:false → forme-scheme-light', () => {
+      state.theme = { settings: { footer_scheme: [{ value: 'inherit' }], footer_is_dark: false } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-dark')).toBeNull();
+      expect(container.querySelector('.forme-scheme-light')).not.toBeNull();
+    });
+
+    it('footer_scheme explicitly dark overrides footer_is_dark:false', () => {
+      state.theme = { settings: { footer_scheme: 'dark', footer_is_dark: false } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-dark')).not.toBeNull();
+    });
+
+    it('footer_scheme explicitly light overrides footer_is_dark:true', () => {
+      state.theme = { settings: { footer_scheme: 'light', footer_is_dark: true } };
+      const { container } = renderFooter();
+      expect(container.querySelector('.forme-scheme-light')).not.toBeNull();
+      expect(container.querySelector('.forme-scheme-dark')).toBeNull();
     });
   });
 });
