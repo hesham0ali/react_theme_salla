@@ -344,3 +344,138 @@ export function formeTokensCss(tokens: FormeTokenSet): string {
   ];
   return `:root{${declarations.join(';')}}`;
 }
+
+// ─── Layout + header colour tokens (010-theme-settings) ─────────────────────
+
+/** Settings read by {@link formeLayoutCss}. */
+export interface FormeLayoutSettings {
+  forme_default_scheme?: unknown;
+  forme_border_radius?: unknown;
+  forme_section_spacing?: unknown;
+  header_logo_width?: unknown;
+  header_logo_width_mobile?: unknown;
+  header_bg_color?: unknown;
+  header_text_color?: unknown;
+  header_border_color?: unknown;
+  header_bg_color_dark?: unknown;
+  header_text_color_dark?: unknown;
+  header_border_color_dark?: unknown;
+}
+
+/**
+ * Resolve a `header_scheme` / `footer_scheme` dropdown (inherit | light | dark)
+ * with fallback to the legacy boolean (`topnav_is_dark` / `footer_is_dark`).
+ * Returns `null` when the section should inherit the global page scheme.
+ */
+export function resolveScheme(
+  value: unknown,
+  legacyBool: unknown,
+): 'dark' | 'light' | null {
+  const v = readChoice(value);
+  if (v === 'dark') return 'dark';
+  if (v === 'light') return 'light';
+  if (legacyBool === true) return 'dark';
+  if (legacyBool === false) return 'light';
+  return null;
+}
+
+const RADIUS_MAP: Record<string, string> = {
+  sharp: '0px',
+  subtle: '2px',
+  soft: '4px',
+  rounded: '8px',
+  'extra-rounded': '16px',
+};
+
+const SPACING_MAP: Record<string, string> = {
+  compact: 'clamp(40px, 3.6vw + 28px, 80px)',
+  default: 'clamp(56px, 5vw + 40px, 112px)',
+  spacious: 'clamp(72px, 6.4vw + 52px, 144px)',
+};
+
+const LOGO_W_MAP: Record<string, string> = {
+  small: '96px', medium: '128px', default: '160px', large: '200px',
+};
+
+const LOGO_WM_MAP: Record<string, string> = {
+  small: '72px', medium: '96px', default: '120px',
+};
+
+/** WCAG AA auto-contrast fallback for a custom header background. */
+function contrastText(bg: string): string {
+  return luminance(bg) > 0.179 ? '#171717' : '#F7F6F2';
+}
+
+/** Dark-scheme token override — mirrors `@include forme-scheme('dark')` in SCSS. */
+const DARK_SCHEME_CSS =
+  '--forme-bg:var(--forme-d-bg);' +
+  '--forme-alt:var(--forme-d-alt);' +
+  '--forme-text:var(--forme-d-text);' +
+  '--forme-muted:var(--forme-d-muted);' +
+  '--forme-accent:var(--forme-d-accent);' +
+  '--forme-accent-hover:var(--forme-d-accent-hover);' +
+  '--forme-on-accent:var(--forme-d-on-accent);' +
+  '--forme-accent-text:var(--forme-d-accent-text);' +
+  '--forme-focus:var(--forme-d-focus);' +
+  '--forme-sale:var(--forme-d-sale);' +
+  '--forme-on-sale:var(--forme-d-on-sale);' +
+  '--forme-error:var(--forme-d-error);' +
+  '--forme-border:color-mix(in srgb,var(--forme-text) 12%,var(--forme-bg));' +
+  '--forme-border-strong:color-mix(in srgb,var(--forme-text) 28%,var(--forme-bg))';
+
+/**
+ * CSS custom properties for layout tokens, logo sizes, and header colour
+ * overrides. Rendered by {@link FormeTokens} inside the SSR HTML — `:root` rules
+ * placed after the linked SCSS override the default light scheme values.
+ *
+ * When `forme_default_scheme` is `'dark'`, appends a second `:root` block that
+ * re-maps the scheme tokens to their dark variants — SSR-safe, no FOUC.
+ */
+export function formeLayoutCss(settings: FormeLayoutSettings | undefined): string {
+  const d: string[] = [];
+
+  // Border radius (subtle = 2px matches SCSS static default → no visual regression)
+  d.push(`--forme-radius:${RADIUS_MAP[readChoice(settings?.forme_border_radius) ?? ''] ?? '2px'}`);
+
+  // Section spacing — clamp() for fluid interpolation (FR-005)
+  const spacing = SPACING_MAP[readChoice(settings?.forme_section_spacing) ?? ''];
+  if (spacing) d.push(`--forme-section-override:${spacing}`);
+
+  // Logo widths
+  d.push(`--forme-logo-max-width:${LOGO_W_MAP[readChoice(settings?.header_logo_width) ?? ''] ?? '160px'}`);
+  d.push(`--forme-logo-max-width-mobile:${LOGO_WM_MAP[readChoice(settings?.header_logo_width_mobile) ?? ''] ?? '120px'}`);
+
+  // Header colours — light/default scheme context
+  const hBg = normalizeHex(settings?.header_bg_color);
+  if (hBg) d.push(`--forme-header-bg:${hBg}`);
+  const hText = normalizeHex(settings?.header_text_color);
+  if (hText) {
+    d.push(`--forme-header-text:${hText}`);
+  } else if (hBg) {
+    // Auto-contrast fallback when bg is set but text is not (FR-032)
+    d.push(`--forme-header-contrast-text:${contrastText(hBg)}`);
+  }
+  const hBorder = normalizeHex(settings?.header_border_color);
+  if (hBorder) d.push(`--forme-header-border:${hBorder}`);
+
+  // Header colours — dark scheme context
+  const hBgDark = normalizeHex(settings?.header_bg_color_dark);
+  if (hBgDark) d.push(`--forme-header-bg-dark:${hBgDark}`);
+  const hTextDark = normalizeHex(settings?.header_text_color_dark);
+  if (hTextDark) {
+    d.push(`--forme-header-text-dark:${hTextDark}`);
+  } else if (hBgDark) {
+    d.push(`--forme-header-contrast-text-dark:${contrastText(hBgDark)}`);
+  }
+  const hBorderDark = normalizeHex(settings?.header_border_color_dark);
+  if (hBorderDark) d.push(`--forme-header-border-dark:${hBorderDark}`);
+
+  let css = `:root{${d.join(';')}}`;
+
+  // SSR-safe dark mode override — prevents FOUC without useDocumentClass (FR-030)
+  if (readChoice(settings?.forme_default_scheme) === 'dark') {
+    css += `:root{${DARK_SCHEME_CSS}}`;
+  }
+
+  return css;
+}

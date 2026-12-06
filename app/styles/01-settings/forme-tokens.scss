@@ -54,6 +54,10 @@ body.topnav-is-dark .site-header__topnav {
   @include forme-scheme('dark');
 }
 
+body.colour-mode-dark {
+  @include forme-scheme('dark');
+}
+
 :root {
   /* Type: the merchant's font (`--font-main`, decision Q3) with the reference's scale. */
   --forme-display-weight: 600;
@@ -70,7 +74,7 @@ body.topnav-is-dark .site-header__topnav {
 
   /* Layout */
   --forme-gutter: 48px;
-  --forme-section: 112px;
+  --forme-section: var(--forme-section-override, 112px);
   --forme-max-width: 1440px;
   --forme-radius: 2px;
 
@@ -87,7 +91,7 @@ body.topnav-is-dark .site-header__topnav {
 @media (max-width: 640px) {
   :root {
     --forme-gutter: 20px;
-    --forme-section: 72px;
+    --forme-section: var(--forme-section-override, 72px);
     --forme-h2-size: 32px;
   }
 }

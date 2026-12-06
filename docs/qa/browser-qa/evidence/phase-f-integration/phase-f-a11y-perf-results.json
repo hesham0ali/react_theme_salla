@@ -1,0 +1,913 @@
+{
+  "generatedAt": "2026-12-06T12:19:07.946Z",
+  "desktop": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "resources": 250,
+    "duplicates": [],
+    "images": {
+      "count": 45,
+      "broken": [],
+      "missingAlt": [],
+      "lazy": 40,
+      "notComplete": 15
+    },
+    "jsonLd": [
+      "Organization",
+      null,
+      "FAQPage"
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "ثيم رائد"
+      },
+      {
+        "tag": "H2",
+        "text": "فن الأناقة اليومية"
+      },
+      {
+        "tag": "H2",
+        "text": "مصممة لتشعر بالفرق."
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي خشيي حسب الطلب 100"
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي خشيي حسب الطلب 99"
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي جلد بقوائم خشبية ٨٨"
+      },
+      {
+        "tag": "H3",
+        "text": "إنارة غرفة الجلوس"
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي كلاسك بأرجل خشبية 100"
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي كلاسك خشبي بقاعدة جلد"
+      },
+      {
+        "tag": "H3",
+        "text": "طاولة سفرة متعددة الطوابق"
+      },
+      {
+        "tag": "H3",
+        "text": "كرسي موردن فخامة بأرجل خشبية"
+      },
+      {
+        "tag": "H2",
+        "text": "روِّج لمنتجاتك كصور متحركة اختبار"
+      },
+      {
+        "tag": "H2",
+        "text": "شجّع زوار متجرك على الشراء عبر عروض خاصة"
+      },
+      {
+        "tag": "H2",
+        "text": "موسم يزهر بالجمال"
+      },
+      {
+        "tag": "H2",
+        "text": "موسم يزهر بالجمال"
+      },
+      {
+        "tag": "H2",
+        "text": "موسم يزهر بالجمال"
+      },
+      {
+        "tag": "H3",
+        "text": "تصفَّح حسب التصنيف"
+      },
+      {
+        "tag": "H3",
+        "text": "تصفَّح حسب التصنيف"
+      },
+      {
+        "tag": "H3",
+        "text": "تصفَّح حسب التصنيف"
+      },
+      {
+        "tag": "H3",
+        "text": "تصفَّح حسب التصنيف"
+      },
+      {
+        "tag": "H3",
+        "text": "تصفَّح حسب التصنيف"
+      },
+      {
+        "tag": "H2",
+        "text": "آراء العملاء"
+      },
+      {
+        "tag": "H2",
+        "text": "تسوق آمن"
+      },
+      {
+        "tag": "H2",
+        "text": "خدمة العملاء"
+      },
+      {
+        "tag": "H2",
+        "text": "شحن سريع"
+      },
+      {
+        "tag": "H2",
+        "text": "المدونة"
+      },
+      {
+        "tag": "H3",
+        "text": "هيا نتحدث عن التكنولوجيا!"
+      },
+      {
+        "tag": "H3",
+        "text": "التكنولوجيا: سحر العصر الرقمي"
+      },
+      {
+        "tag": "H3",
+        "text": "الأجهزة الإلكترونية وأثرها على الصحة النفسية"
+      },
+      {
+        "tag": "H2",
+        "text": "معلومات تهمّك"
+      },
+      {
+        "tag": "H3",
+        "text": "ما سياسة الإرجاع؟"
+      },
+      {
+        "tag": "H3",
+        "text": "متى يصل طلبي؟"
+      },
+      {
+        "tag": "H3",
+        "text": "كيف أتواصل مع خدمة العملاء؟"
+      },
+      {
+        "tag": "H2",
+        "text": "كل تفصيلة مهمة."
+      },
+      {
+        "tag": "H2",
+        "text": "محبوبة من أول تجربة"
+      },
+      {
+        "tag": "H2",
+        "text": "ارتدها على طريقتك"
+      },
+      {
+        "tag": "H3",
+        "text": "روابط مهمة"
+      },
+      {
+        "tag": "H3",
+        "text": "تواصل معنا"
+      },
+      {
+        "tag": "H3",
+        "text": "حمِّل التطبيق"
+      }
+    ]
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "controls": 110,
+    "under44": [
+      {
+        "tag": "A",
+        "name": "كرسي خشيي حسب الطلب 100",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي خشيي حسب الطلب 99",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي جلد بقوائم خشبية ٨٨",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "إنارة غرفة الجلوس",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي كلاسك بأرجل خشبية 100",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي كلاسك خشبي بقاعدة جلد",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "طاولة سفرة متعددة الطوابق",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي موردن فخامة بأرجل خشبية",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 1",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 2",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 3",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 4",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 5",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 1",
+        "w": 24,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 2",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 1",
+        "w": 30,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 2",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 3",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 1",
+        "w": 24,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 2",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 3",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 1",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 2",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 3",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 4",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 5",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "A",
+        "name": "هيا نتحدث عن التكنولوجيا!",
+        "w": 154.984375,
+        "h": 26
+      },
+      {
+        "tag": "A",
+        "name": "التكنولوجيا: سحر العصر الرقمي",
+        "w": 181.421875,
+        "h": 26
+      },
+      {
+        "tag": "A",
+        "name": "الأجهزة الإلكترونية وأثرها على الصحة النفسية",
+        "w": 258.0625,
+        "h": 26
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 1",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 2",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "BUTTON",
+        "name": "الشريحة 3",
+        "w": 24,
+        "h": 24
+      },
+      {
+        "tag": "A",
+        "name": "تواصل مع الدعم",
+        "w": 182.734375,
+        "h": 26
+      },
+      {
+        "tag": "A",
+        "name": "اكتشف قصتنا",
+        "w": 123.375,
+        "h": 40
+      },
+      {
+        "tag": "A",
+        "name": "تسوق الإطلالة",
+        "w": 120.34375,
+        "h": 40
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Tax Certificate",
+        "w": 40,
+        "h": 51.84375
+      },
+      {
+        "tag": "A",
+        "name": "موثوق لدى\n\nمنصة الأعمال",
+        "w": 136,
+        "h": 42
+      },
+      {
+        "tag": "A",
+        "name": "8001111210",
+        "w": 370,
+        "h": 32
+      },
+      {
+        "tag": "A",
+        "name": "8001111210",
+        "w": 370,
+        "h": 32
+      },
+      {
+        "tag": "A",
+        "name": "support@salla.sa",
+        "w": 370,
+        "h": 32
+      },
+      {
+        "tag": "A",
+        "name": "https://t.me/salladev",
+        "w": 370,
+        "h": 32
+      },
+      {
+        "tag": "A",
+        "name": "",
+        "w": 135,
+        "h": 40
+      },
+      {
+        "tag": "A",
+        "name": "",
+        "w": 135,
+        "h": 40
+      },
+      {
+        "tag": "A",
+        "name": "ثيم رائد",
+        "w": 38.46875,
+        "h": 22
+      },
+      {
+        "tag": "A",
+        "name": "منصة سلة",
+        "w": 53.96875,
+        "h": 22
+      },
+      {
+        "tag": "A",
+        "name": "الرئيسية",
+        "w": 94.09375,
+        "h": 36
+      },
+      {
+        "tag": "BUTTON",
+        "name": "القائمة الرئيسية",
+        "w": 40,
+        "h": 36
+      },
+      {
+        "tag": "BUTTON",
+        "name": "بحث",
+        "w": 40,
+        "h": 36
+      },
+      {
+        "tag": "A",
+        "name": "١\nالسلة",
+        "w": 40,
+        "h": 36
+      },
+      {
+        "tag": "BUTTON",
+        "name": "حسابي",
+        "w": 40,
+        "h": 36
+      }
+    ],
+    "under24": [
+      {
+        "tag": "A",
+        "name": "كرسي خشيي حسب الطلب 100",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي خشيي حسب الطلب 99",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي جلد بقوائم خشبية ٨٨",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "إنارة غرفة الجلوس",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي كلاسك بأرجل خشبية 100",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي كلاسك خشبي بقاعدة جلد",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "طاولة سفرة متعددة الطوابق",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "name": "كرسي موردن فخامة بأرجل خشبية",
+        "w": 208.75,
+        "h": 20
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 1",
+        "w": 24,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 2",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 1",
+        "w": 24,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 2",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "SPAN",
+        "name": "Go to slide 3",
+        "w": 6,
+        "h": 6
+      },
+      {
+        "tag": "A",
+        "name": "ثيم رائد",
+        "w": 38.46875,
+        "h": 22
+      },
+      {
+        "tag": "A",
+        "name": "منصة سلة",
+        "w": 53.96875,
+        "h": 22
+      }
+    ],
+    "screenshot": "docs/qa/browser-qa/evidence/phase-f-integration/a11y-mobile-390.png"
+  },
+  "zoom200": {
+    "layoutViewport": {
+      "width": 720,
+      "height": 500
+    },
+    "visualViewport": {
+      "width": 360,
+      "height": 250,
+      "scale": 2
+    },
+    "scrollWidth": 720,
+    "horizontalOverflow": false,
+    "headerText": "ثيم رائد",
+    "screenshot": "docs/qa/browser-qa/evidence/phase-f-integration/zoom-200-percent.png"
+  },
+  "keyboard": [
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "القائمة الرئيسية",
+      "outline": "rgb(0, 95, 204) auto 1px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "ثيم رائد",
+      "outline": "rgb(255, 255, 255) none 3px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "",
+      "outline": "rgba(0, 0, 0, 0) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "قائمة الأمنيات",
+      "outline": "rgb(255, 255, 255) none 3px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "١",
+      "outline": "rgb(209, 213, 219) none 3px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "بحث",
+      "outline": "rgb(0, 95, 204) auto 1px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "اكتشف الأساسيات",
+      "outline": "rgb(255, 255, 255) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "تسوق للرجال",
+      "outline": "rgb(255, 255, 255) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": "tab",
+      "text": "الانتقال إلى الشريحة 1",
+      "outline": "rgba(255, 255, 255, 0.8) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": "tab",
+      "text": "الانتقال إلى الشريحة 2",
+      "outline": "rgba(255, 255, 255, 0.8) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "الشريحة السابقة",
+      "outline": "rgb(255, 255, 255) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "الشريحة التالية",
+      "outline": "rgb(255, 255, 255) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "أجهزة منزلية",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "غرفة الجلوس",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "غرفة النوم",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "المدخل",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "أماكن خارجية",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "التالي",
+      "outline": "rgb(0, 153, 229) solid 2px",
+      "boxShadow": "none",
+      "visible": true
+    }
+  ],
+  "ax": {
+    "nodes": 1385,
+    "unnamedInteractive": [],
+    "roles": [
+      [
+        "none",
+        392
+      ],
+      [
+        "InlineTextBox",
+        295
+      ],
+      [
+        "StaticText",
+        227
+      ],
+      [
+        "generic",
+        177
+      ],
+      [
+        "heading",
+        46
+      ],
+      [
+        "button",
+        44
+      ],
+      [
+        "link",
+        41
+      ],
+      [
+        "paragraph",
+        40
+      ],
+      [
+        "image",
+        38
+      ],
+      [
+        "listitem",
+        12
+      ],
+      [
+        "strong",
+        12
+      ],
+      [
+        "figure",
+        8
+      ],
+      [
+        "blockquote",
+        8
+      ],
+      [
+        "Figcaption",
+        8
+      ],
+      [
+        "region",
+        6
+      ],
+      [
+        "group",
+        6
+      ],
+      [
+        "deletion",
+        5
+      ],
+      [
+        "list",
+        3
+      ],
+      [
+        "article",
+        3
+      ],
+      [
+        "emphasis",
+        3
+      ],
+      [
+        "contentinfo",
+        2
+      ],
+      [
+        "navigation",
+        2
+      ],
+      [
+        "tab",
+        2
+      ],
+      [
+        "RootWebArea",
+        1
+      ],
+      [
+        "banner",
+        1
+      ],
+      [
+        "main",
+        1
+      ],
+      [
+        "status",
+        1
+      ],
+      [
+        "tablist",
+        1
+      ]
+    ]
+  },
+  "consoleIssues": [
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    }
+  ],
+  "networkFailures": [
+    {
+      "type": "Fetch",
+      "error": "net::ERR_FAILED",
+      "blocked": null
+    },
+    {
+      "type": "Fetch",
+      "error": "net::ERR_FAILED",
+      "blocked": null
+    },
+    {
+      "type": "Fetch",
+      "error": "net::ERR_FAILED",
+      "blocked": null
+    }
+  ]
+}

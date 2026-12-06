@@ -1,0 +1,1631 @@
+{
+  "generatedAt": "2026-12-06T12:21:20.609Z",
+  "before": [
+    "بطل (FORME)",
+    "تسوق حسب التصنيف",
+    "وصل حديثاً – كاروسيل",
+    "صور متحركة (محسنة)",
+    "photos-slider · من المتجر",
+    "صور متحركة (محسنة)",
+    "صور مربعة (محسنة)",
+    "آراء عملاء مخصصة",
+    "store-features · من المتجر",
+    "المدونة",
+    "أسئلة شائعة",
+    "مزايا وفوائد",
+    "قسم القصة",
+    "آراء العملاء",
+    "لوك بوك"
+  ],
+  "actions": [
+    {
+      "name": "مزايا وفوائد",
+      "opened": true,
+      "requested": true,
+      "confirmed": false,
+      "dialog": {
+        "body": "Salla React Draft\nLocal\nجارٍ الحفظ…\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nقسم القصة\nآراء العملاء\nلوك بوك\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+        "buttons": [
+          {
+            "text": "",
+            "aria": "الجوال",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "سطح المكتب",
+            "visible": true
+          },
+          {
+            "text": "المعاينة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "AR",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "EN",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعادة تحميل المعاينة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إخفاء القائمة الجانبية",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "عناصر الصفحة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعدادات الثيم",
+            "visible": true
+          },
+          {
+            "text": "بطل (FORME)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "تسوق حسب التصنيف",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "وصل حديثاً – كاروسيل",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "photos-slider · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "صور مربعة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "آراء عملاء مخصصة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "store-features · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: store-features",
+            "visible": true
+          },
+          {
+            "text": "المدونة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: المدونة",
+            "visible": true
+          },
+          {
+            "text": "أسئلة شائعة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "قسم القصة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: قسم القصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: قسم القصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: قسم القصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: قسم القصة",
+            "visible": true
+          },
+          {
+            "text": "آراء العملاء",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "لوك بوك",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "إضافة عنصر جديد",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "العودة إلى عناصر المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "جلب أحدث بيانات المتجر",
+            "aria": null,
+            "visible": true
+          }
+        ]
+      },
+      "remaining": [
+        "بطل (FORME)",
+        "تسوق حسب التصنيف",
+        "وصل حديثاً – كاروسيل",
+        "صور متحركة (محسنة)",
+        "photos-slider · من المتجر",
+        "صور متحركة (محسنة)",
+        "صور مربعة (محسنة)",
+        "آراء عملاء مخصصة",
+        "store-features · من المتجر",
+        "المدونة",
+        "أسئلة شائعة",
+        "قسم القصة",
+        "آراء العملاء",
+        "لوك بوك"
+      ]
+    },
+    {
+      "name": "قسم القصة",
+      "opened": true,
+      "requested": true,
+      "confirmed": false,
+      "dialog": {
+        "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nآراء العملاء\nلوك بوك\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+        "buttons": [
+          {
+            "text": "",
+            "aria": "الجوال",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "سطح المكتب",
+            "visible": true
+          },
+          {
+            "text": "المعاينة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "AR",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "EN",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعادة تحميل المعاينة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إخفاء القائمة الجانبية",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "عناصر الصفحة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعدادات الثيم",
+            "visible": true
+          },
+          {
+            "text": "بطل (FORME)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "تسوق حسب التصنيف",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "وصل حديثاً – كاروسيل",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "photos-slider · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "صور مربعة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "آراء عملاء مخصصة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "store-features · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: store-features",
+            "visible": true
+          },
+          {
+            "text": "المدونة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: المدونة",
+            "visible": true
+          },
+          {
+            "text": "أسئلة شائعة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "آراء العملاء",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء العملاء",
+            "visible": true
+          },
+          {
+            "text": "لوك بوك",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "إضافة عنصر جديد",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "العودة إلى عناصر المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "جلب أحدث بيانات المتجر",
+            "aria": null,
+            "visible": true
+          }
+        ]
+      },
+      "remaining": [
+        "بطل (FORME)",
+        "تسوق حسب التصنيف",
+        "وصل حديثاً – كاروسيل",
+        "صور متحركة (محسنة)",
+        "photos-slider · من المتجر",
+        "صور متحركة (محسنة)",
+        "صور مربعة (محسنة)",
+        "آراء عملاء مخصصة",
+        "store-features · من المتجر",
+        "المدونة",
+        "أسئلة شائعة",
+        "آراء العملاء",
+        "لوك بوك"
+      ]
+    },
+    {
+      "name": "آراء العملاء",
+      "opened": true,
+      "requested": true,
+      "confirmed": false,
+      "dialog": {
+        "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nلوك بوك\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+        "buttons": [
+          {
+            "text": "",
+            "aria": "الجوال",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "سطح المكتب",
+            "visible": true
+          },
+          {
+            "text": "المعاينة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "AR",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "EN",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعادة تحميل المعاينة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إخفاء القائمة الجانبية",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "عناصر الصفحة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعدادات الثيم",
+            "visible": true
+          },
+          {
+            "text": "بطل (FORME)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "تسوق حسب التصنيف",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "وصل حديثاً – كاروسيل",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "photos-slider · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "صور مربعة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "آراء عملاء مخصصة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "store-features · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: store-features",
+            "visible": true
+          },
+          {
+            "text": "المدونة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: المدونة",
+            "visible": true
+          },
+          {
+            "text": "أسئلة شائعة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "لوك بوك",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: لوك بوك",
+            "visible": true
+          },
+          {
+            "text": "إضافة عنصر جديد",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "العودة إلى عناصر المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "جلب أحدث بيانات المتجر",
+            "aria": null,
+            "visible": true
+          }
+        ]
+      },
+      "remaining": [
+        "بطل (FORME)",
+        "تسوق حسب التصنيف",
+        "وصل حديثاً – كاروسيل",
+        "صور متحركة (محسنة)",
+        "photos-slider · من المتجر",
+        "صور متحركة (محسنة)",
+        "صور مربعة (محسنة)",
+        "آراء عملاء مخصصة",
+        "store-features · من المتجر",
+        "المدونة",
+        "أسئلة شائعة",
+        "لوك بوك"
+      ]
+    },
+    {
+      "name": "لوك بوك",
+      "opened": true,
+      "requested": true,
+      "confirmed": false,
+      "dialog": {
+        "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+        "buttons": [
+          {
+            "text": "",
+            "aria": "الجوال",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "سطح المكتب",
+            "visible": true
+          },
+          {
+            "text": "المعاينة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "AR",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "EN",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعادة تحميل المعاينة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إخفاء القائمة الجانبية",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "عناصر الصفحة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "إعدادات الثيم",
+            "visible": true
+          },
+          {
+            "text": "بطل (FORME)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: بطل (FORME)",
+            "visible": true
+          },
+          {
+            "text": "تسوق حسب التصنيف",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: تسوق حسب التصنيف",
+            "visible": true
+          },
+          {
+            "text": "وصل حديثاً – كاروسيل",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: وصل حديثاً – كاروسيل",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "photos-slider · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: photos-slider",
+            "visible": true
+          },
+          {
+            "text": "صور متحركة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف:  صور متحركة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "صور مربعة (محسنة)",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: صور مربعة (محسنة)",
+            "visible": true
+          },
+          {
+            "text": "آراء عملاء مخصصة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: آراء عملاء مخصصة",
+            "visible": true
+          },
+          {
+            "text": "store-features · من المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: store-features",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: store-features",
+            "visible": true
+          },
+          {
+            "text": "المدونة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: المدونة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: المدونة",
+            "visible": true
+          },
+          {
+            "text": "أسئلة شائعة",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأعلى: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تحريك لأسفل: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "تكرار: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "",
+            "aria": "حذف: أسئلة شائعة",
+            "visible": true
+          },
+          {
+            "text": "إضافة عنصر جديد",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "العودة إلى عناصر المتجر",
+            "aria": null,
+            "visible": true
+          },
+          {
+            "text": "جلب أحدث بيانات المتجر",
+            "aria": null,
+            "visible": true
+          }
+        ]
+      },
+      "remaining": [
+        "بطل (FORME)",
+        "تسوق حسب التصنيف",
+        "وصل حديثاً – كاروسيل",
+        "صور متحركة (محسنة)",
+        "photos-slider · من المتجر",
+        "صور متحركة (محسنة)",
+        "صور مربعة (محسنة)",
+        "آراء عملاء مخصصة",
+        "store-features · من المتجر",
+        "المدونة",
+        "أسئلة شائعة"
+      ]
+    }
+  ],
+  "after": {
+    "status": "saved",
+    "blocks": [
+      "بطل (FORME)",
+      "تسوق حسب التصنيف",
+      "وصل حديثاً – كاروسيل",
+      "صور متحركة (محسنة)",
+      "photos-slider · من المتجر",
+      "صور متحركة (محسنة)",
+      "صور مربعة (محسنة)",
+      "آراء عملاء مخصصة",
+      "store-features · من المتجر",
+      "المدونة",
+      "أسئلة شائعة"
+    ],
+    "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on"
+  }
+}

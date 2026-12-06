@@ -1,0 +1,240 @@
+{
+  "clicked": true,
+  "component": "قسم القصة",
+  "componentClicked": true,
+  "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nقسم القصة\nصورة القصة\nاختيار صورة من جهازك\n\nصورة بورتريه — المقاس المثالي 800×933 بكسل (نسبة 6:7).\n\nتركيز الصورة\nأعلى الصورة\nالمركز (افتراضي)\nأسفل الصورة\nرابط الفيديو (اختياري)\n\nملف MP4 أو WebM مباشر. يُشغَّل تلقائياً بدون صوت فوق الصورة. يُخفى عند تفضيل المستخدم لتقليل الحركة.\n\nنص التاج على الصورة (اختياري)\n\nيظهر كبطاقة صغيرة أسفل الصورة. اتركه فارغاً لإخفاؤه.\n\nنص صغير (Eyebrow)\nالعنوان الرئيسي\nوصف القسم (اختياري)\nنص الزر (اختياري)\nرابط الزر (اختياري)\n\nيظهر الزر فقط عند ملء كلا الحقلين.\n\nitem  (3)\nميزة 1 · الألياف الطبيعية أولًا\nميزة 2 · إنتاج بكميات محدودة\nميزة 3 · مصممة لتدوم\nإضافة ميزة\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+  "dialogs": [],
+  "buttons": [
+    {
+      "text": "",
+      "aria": "الجوال",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "سطح المكتب",
+      "cls": ""
+    },
+    {
+      "text": "المعاينة",
+      "aria": null,
+      "cls": "te-switch"
+    },
+    {
+      "text": "AR",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "EN",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعادة تحميل المعاينة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "إخفاء القائمة الجانبية",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "عناصر الصفحة",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعدادات الثيم",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "رجوع",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: قسم القصة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: قسم القصة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: قسم القصة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "حذف: قسم القصة",
+      "cls": "te-icon-btn te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 1 · الألياف الطبيعية أولًا",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 1 · الألياف الطبيعية أولًا",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 1 · الألياف الطبيعية أولًا",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 1 · الألياف الطبيعية أولًا",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 2 · إنتاج بكميات محدودة",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 2 · إنتاج بكميات محدودة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 2 · إنتاج بكميات محدودة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 2 · إنتاج بكميات محدودة",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 3 · مصممة لتدوم",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 3 · مصممة لتدوم",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 3 · مصممة لتدوم",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 3 · مصممة لتدوم",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "إضافة ميزة",
+      "aria": null,
+      "cls": "te-add"
+    },
+    {
+      "text": "جلب أحدث بيانات المتجر",
+      "aria": null,
+      "cls": "te-link-btn"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "https://",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "file",
+      "name": "",
+      "value": "",
+      "placeholder": "",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "name": "",
+      "value": "center",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "معيار FORME",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "قصتنا",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "كل تفصيلة مهمة.",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "textarea",
+      "type": "textarea",
+      "name": "",
+      "value": "",
+      "placeholder": "جملة تعريفية بقيم المتجر...",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "اكتشف قصتنا",
+      "aria": null,
+      "cls": "te-input"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": "",
+      "aria": null,
+      "cls": "te-input"
+    }
+  ]
+}

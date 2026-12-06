@@ -1,0 +1,458 @@
+{
+  "clicked": true,
+  "body": "Salla React Draft\nLocal\nالمعاينة\nAR\nEN\nالصفحة الرئيسية\nعناصر الصفحة\nبطل (FORME)\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nصور متحركة (محسنة)\nphoto - lider · من المتجر\nصور متحركة (محسنة)\nصور مربعة (محسنة)\nآراء عملاء مخصصة\n tore-feature  · من المتجر\nالمدونة\nأسئلة شائعة\nإضافة عنصر جديد\nالعودة إلى عناصر المتجر\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل دقيقتين.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on\nإضافة عنصر جديد\nبطل (FORME)\nصور متحركة (محسنة)\nصور متحركة مع نصوص\nروابط سريعة\nمنتجات مميزة\nعرض خاص + منتجات\nمنتج مميز + منتجات\nمنتجات متحركة مع خلفية\nصور مربعة (محسنة)\nالماركات التجارية\nآراء عملاء مخصصة\nالمدونة\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nأسئلة شائعة\nمزايا وفوائد\nقسم القصة\nآراء العملاء\nلوك بوك",
+  "dialogs": [
+    {
+      "cls": "te-drawer",
+      "text": "إضافة عنصر جديد\nبطل (FORME)\nصور متحركة (محسنة)\nصور متحركة مع نصوص\nروابط سريعة\nمنتجات مميزة\nعرض خاص + منتجات\nمنتج مميز + منتجات\nمنتجات متحركة مع خلفية\nصور مربعة (محسنة)\nالماركات التجارية\nآراء عملاء مخصصة\nالمدونة\nتسوق حسب التصنيف\nوصل حديثاً – كاروسيل\nأسئلة شائعة\nمزايا وفوائد\nقسم القصة\nآراء العملاء\nلوك بوك",
+      "html": "<dialog open=\"\" class=\"te-drawer\" aria-label=\"إضافة عنصر جديد\"><header class=\"te-drawer__head\"><h2>إضافة عنصر جديد</h2><button type=\"button\" class=\"te-icon-btn te-icon-btn--danger-outline\" aria-label=\"إغلاق\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"></path></svg></button></header><label class=\"te-search\" for=\"_r_0_\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"m20 20-3.5-3.5\"></path></svg><input id=\"_r_0_\" placeholder=\"ابحث في العناصر\" aria-label=\"ابحث في العناصر\" type=\"search\" value=\"\"></label><div class=\"te-drawer__body\"><div class=\"te-cards\"><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-image\" aria-hidden=\"true\"></i></span>بطل (FORME)</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-image\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-image-carousel\" aria-hidden=\"true\"></i></span> صور متحركة (محسنة)</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-image-carousel\" aria-hidden=\"true\"></i></span>صور متحركة مع نصوص</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-image-carousel\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-layout-grid-rearrange\" aria-hidden=\"true\"></i></span>روابط سريعة</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-list-play\" aria-hidden=\"true\"></i></span>منتجات مميزة</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/legacy-blocks/products_without_special_product.png\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-discount-calculator\" aria-hidden=\"true\"></i></span>عرض خاص + منتجات</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/legacy-blocks/special_offer_with_products.png\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-star2\" aria-hidden=\"true\"></i></span>منتج مميز + منتجات</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/legacy-blocks/products_with_special_product.png\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-list-play\" aria-hidden=\"true\"></i></span>منتجات متحركة مع خلفية</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-image\" aria-hidden=\"true\"></i></span>صور مربعة (محسنة)</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/preview-images/square-images.png?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-award-ribbon\" aria-hidden=\"true\"></i></span>الماركات التجارية</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-chat-bubbles\" aria-hidden=\"true\"></i></span>آراء عملاء مخصصة</span><span class=\"te-card__preview\"><img alt=\"\" loading=\"lazy\" src=\"https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1\"></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-journal-pencil\" aria-hidden=\"true\"></i></span>المدونة</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-journal-pencil\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-category\" aria-hidden=\"true\"></i></span>تسوق حسب التصنيف</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-category\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-products\" aria-hidden=\"true\"></i></span>وصل حديثاً – كاروسيل</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-products\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-message-question\" aria-hidden=\"true\"></i></span>أسئلة شائعة</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-message-question\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-award\" aria-hidden=\"true\"></i></span>مزايا وفوائد</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-award\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-book-open-01\" aria-hidden=\"true\"></i></span>قسم القصة</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-book-open-01\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-star-01\" aria-hidden=\"true\"></i></span>آراء العملاء</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-star-01\" aria-hidden=\"true\"></i></span></span></button><button type=\"button\" class=\"te-card\"><span class=\"te-card__title\"><span class=\"te-card__icon\"><i class=\"te-sicon sicon-image\" aria-hidden=\"true\"></i></span>لوك بوك</span><span class=\"te-card__preview\"><span class=\"te-card__placeholder\"><i class=\"te-sicon sicon-image\" aria-hidden=\"true\"></i></span></span></button></div></div></dialog>"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "aria": "الجوال",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "سطح المكتب",
+      "cls": ""
+    },
+    {
+      "text": "المعاينة",
+      "aria": null,
+      "cls": "te-switch"
+    },
+    {
+      "text": "AR",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "EN",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعادة تحميل المعاينة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "إخفاء القائمة الجانبية",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "عناصر الصفحة",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعدادات الثيم",
+      "cls": ""
+    },
+    {
+      "text": "بطل (FORME)",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: بطل (FORME)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: بطل (FORME)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: بطل (FORME)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: بطل (FORME)",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "تسوق حسب التصنيف",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: تسوق حسب التصنيف",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: تسوق حسب التصنيف",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: تسوق حسب التصنيف",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: تسوق حسب التصنيف",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "وصل حديثاً – كاروسيل",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: وصل حديثاً – كاروسيل",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: وصل حديثاً – كاروسيل",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: وصل حديثاً – كاروسيل",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: وصل حديثاً – كاروسيل",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "صور متحركة (محسنة)",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "photos-slider · من المتجر",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: photos-slider",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: photos-slider",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: photos-slider",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: photos-slider",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "صور متحركة (محسنة)",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف:  صور متحركة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "صور مربعة (محسنة)",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: صور مربعة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: صور مربعة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: صور مربعة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: صور مربعة (محسنة)",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "آراء عملاء مخصصة",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: آراء عملاء مخصصة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: آراء عملاء مخصصة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: آراء عملاء مخصصة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: آراء عملاء مخصصة",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "store-features · من المتجر",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: store-features",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: store-features",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: store-features",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: store-features",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "المدونة",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: المدونة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: المدونة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: المدونة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: المدونة",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "أسئلة شائعة",
+      "aria": null,
+      "cls": "te-block__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: أسئلة شائعة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: أسئلة شائعة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: أسئلة شائعة",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: أسئلة شائعة",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "إضافة عنصر جديد",
+      "aria": null,
+      "cls": "te-add"
+    },
+    {
+      "text": "العودة إلى عناصر المتجر",
+      "aria": null,
+      "cls": "te-btn te-btn--quiet"
+    },
+    {
+      "text": "جلب أحدث بيانات المتجر",
+      "aria": null,
+      "cls": "te-link-btn"
+    },
+    {
+      "text": "",
+      "aria": "إغلاق",
+      "cls": "te-icon-btn te-icon-btn--danger-outline"
+    },
+    {
+      "text": "بطل (FORME)",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "صور متحركة (محسنة)",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "صور متحركة مع نصوص",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "روابط سريعة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "منتجات مميزة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "عرض خاص + منتجات",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "منتج مميز + منتجات",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "منتجات متحركة مع خلفية",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "صور مربعة (محسنة)",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "الماركات التجارية",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "آراء عملاء مخصصة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "المدونة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "تسوق حسب التصنيف",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "وصل حديثاً – كاروسيل",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "أسئلة شائعة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "مزايا وفوائد",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "قسم القصة",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "آراء العملاء",
+      "aria": null,
+      "cls": "te-card"
+    },
+    {
+      "text": "لوك بوك",
+      "aria": null,
+      "cls": "te-card"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "search",
+      "name": "",
+      "value": "",
+      "placeholder": "ابحث في العناصر",
+      "aria": "ابحث في العناصر"
+    }
+  ]
+}

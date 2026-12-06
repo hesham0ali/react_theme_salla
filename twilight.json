@@ -686,6 +686,100 @@
       "required": false,
       "value": true,
       "selected": true
+    },
+    {
+      "id": "forme_default_scheme",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "النمط الافتراضي للصفحة",
+      "description": "يحدد مظهر المتجر الافتراضي لجميع الزوار. يمكن تجاوزه لرأس الصفحة وتذييلها باستقلالية.",
+      "source": "Manual",
+      "required": true,
+      "selected": [{ "label": "فاتح", "value": "light", "key": "forme-scheme-light" }],
+      "options": [
+        { "label": "فاتح", "value": "light", "key": "forme-scheme-light" },
+        { "label": "داكن", "value": "dark", "key": "forme-scheme-dark" }
+      ]
+    },
+    {
+      "id": "header_scheme",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "نظام ألوان رأس الصفحة",
+      "description": "يتيح ضبط نظام الألوان في رأس الصفحة بشكل مستقل عن النمط العام.",
+      "source": "Manual",
+      "required": true,
+      "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "header-scheme-inherit" }],
+      "options": [
+        { "label": "يرث النمط العام", "value": "inherit", "key": "header-scheme-inherit" },
+        { "label": "فاتح دائماً", "value": "light", "key": "header-scheme-light" },
+        { "label": "داكن دائماً", "value": "dark", "key": "header-scheme-dark" }
+      ],
+      "groups": ["header"]
+    },
+    {
+      "id": "footer_scheme",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "نظام ألوان تذييل الصفحة",
+      "description": "يتيح ضبط نظام الألوان في تذييل الصفحة بشكل مستقل عن النمط العام.",
+      "source": "Manual",
+      "required": true,
+      "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "footer-scheme-inherit" }],
+      "options": [
+        { "label": "يرث النمط العام", "value": "inherit", "key": "footer-scheme-inherit" },
+        { "label": "فاتح دائماً", "value": "light", "key": "footer-scheme-light" },
+        { "label": "داكن دائماً", "value": "dark", "key": "footer-scheme-dark" }
+      ],
+      "groups": ["footer"]
+    },
+    {
+      "id": "forme_border_radius",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "زوايا العناصر",
+      "description": "يطبَّق على البطاقات والأزرار والحقول وعناصر التخطيط. لا يؤثر على الأيقونات الدائرية والشارات والصور المستديرة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [{ "label": "ناعمة خفيفة — FORME (2px)", "value": "subtle", "key": "forme-radius-subtle" }],
+      "options": [
+        { "label": "حادة (0px)", "value": "sharp", "key": "forme-radius-sharp" },
+        { "label": "ناعمة خفيفة — الافتراضي FORME (2px)", "value": "subtle", "key": "forme-radius-subtle" },
+        { "label": "ناعمة (4px)", "value": "soft", "key": "forme-radius-soft" },
+        { "label": "مدوّرة (8px)", "value": "rounded", "key": "forme-radius-rounded" },
+        { "label": "إضافية (16px)", "value": "extra-rounded", "key": "forme-radius-extra" }
+      ]
+    },
+    {
+      "id": "forme_section_spacing",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "المسافة بين الأقسام",
+      "description": "المسافة الرأسية بين أقسام الصفحة الرئيسية. لا تؤثر على رأس الصفحة أو تذييلها.",
+      "source": "Manual",
+      "required": true,
+      "selected": [{ "label": "افتراضي", "value": "default", "key": "forme-spacing-default" }],
+      "options": [
+        { "label": "متراص (80px)", "value": "compact", "key": "forme-spacing-compact" },
+        { "label": "افتراضي — FORME (112px)", "value": "default", "key": "forme-spacing-default" },
+        { "label": "مريح (144px)", "value": "spacious", "key": "forme-spacing-spacious" }
+      ]
+    },
+    {
+      "id": "forme_animations",
+      "type": "boolean",
+      "icon": "sicon-move",
+      "label": "تفعيل الحركات والانتقالات",
+      "description": "عند التعطيل تُزال جميع تأثيرات الحركة من القالب. مفيد لتحسين الأداء أو تجربة الزوار الذين يفضلون تقليل الحركة.",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
     }
   ],
   "components": [

@@ -1,0 +1,170 @@
+{
+  "clicked": true,
+  "component": "مزايا وفوائد",
+  "componentClicked": true,
+  "body": "Salla React Draft\nLocal\nتم الحفظ\nالمعاينة\nAR\nEN\nمزايا وفوائد\nitem  (4)\nميزة 1 ·  icon-truck\nميزة 2 ·  icon-refre h-cw-01\nميزة 3 ·  icon- hield-01\nميزة 4 ·  icon-headphone\nإضافة ميزة\nأثناء التطوير تُستخدم بيانات المتجر نفسها لمدة تصل إلى ساعة، كي لا تتجاوز حدّ الطلبات في واجهة Salla البرمجية.\nآخر جلب: قبل 3 دقائق.\nجلب أحدث بيانات المتجر\nتُحفظ التغييرات في twilight.preview.j on",
+  "dialogs": [],
+  "buttons": [
+    {
+      "text": "",
+      "aria": "الجوال",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "سطح المكتب",
+      "cls": ""
+    },
+    {
+      "text": "المعاينة",
+      "aria": null,
+      "cls": "te-switch"
+    },
+    {
+      "text": "AR",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "EN",
+      "aria": null,
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعادة تحميل المعاينة",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "إخفاء القائمة الجانبية",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "عناصر الصفحة",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "إعدادات الثيم",
+      "cls": ""
+    },
+    {
+      "text": "",
+      "aria": "رجوع",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: مزايا وفوائد",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: مزايا وفوائد",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "تكرار: مزايا وفوائد",
+      "cls": "te-icon-btn"
+    },
+    {
+      "text": "",
+      "aria": "حذف: مزايا وفوائد",
+      "cls": "te-icon-btn te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 1 · sicon-truck",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 1 · sicon-truck",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 1 · sicon-truck",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 1 · sicon-truck",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 2 · sicon-refresh-cw-01",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 2 · sicon-refresh-cw-01",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 2 · sicon-refresh-cw-01",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 2 · sicon-refresh-cw-01",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 3 · sicon-shield-01",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 3 · sicon-shield-01",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 3 · sicon-shield-01",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 3 · sicon-shield-01",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "ميزة 4 · sicon-headphone",
+      "aria": null,
+      "cls": "te-item__title"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأعلى: ميزة 4 · sicon-headphone",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "تحريك لأسفل: ميزة 4 · sicon-headphone",
+      "cls": "te-icon-btn te-icon-btn--bare"
+    },
+    {
+      "text": "",
+      "aria": "حذف: ميزة 4 · sicon-headphone",
+      "cls": "te-icon-btn te-icon-btn--bare te-icon-btn--danger"
+    },
+    {
+      "text": "إضافة ميزة",
+      "aria": null,
+      "cls": "te-add"
+    },
+    {
+      "text": "جلب أحدث بيانات المتجر",
+      "aria": null,
+      "cls": "te-link-btn"
+    }
+  ],
+  "inputs": []
+}

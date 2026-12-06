@@ -1,0 +1,2888 @@
+{
+  "generatedAt": "2026-12-06T12:05:24.572Z",
+  "matrix": [
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 320,
+      "scrollWidth": 320,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -200,
+          "w": 320,
+          "h": 760,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "1 / 2",
+        "hidden": [
+          null,
+          "true"
+        ],
+        "count": "1 / 2",
+        "tabs": [
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف المجموعة",
+            "href": "https://google.com"
+          },
+          {
+            "text": "تسوق للنساء",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "eager",
+          "priority": "high",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": -6,
+          "y": 616,
+          "w": 332,
+          "h": 288,
+          "display": "flex",
+          "grid": "1fr 1fr",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 94,
+            "y": 616,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -132,
+            "y": 616,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -358,
+            "y": 616,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -584,
+            "y": 616,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -810,
+            "y": 616,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 0,
+          "y": 972,
+          "w": 320,
+          "h": 379.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 320,
+        "scrollWidth": 1424,
+        "scrollLeft": 0,
+        "count": "1 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.2247191011235955",
+          "position": "0",
+          "width": "22.4719%",
+          "transform": "none"
+        },
+        "dots": 5
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 390,
+      "scrollWidth": 390,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -254,
+          "w": 390,
+          "h": 760,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": -6,
+          "y": 562,
+          "w": 402,
+          "h": 355.1875,
+          "display": "flex",
+          "grid": "1fr 1fr",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 113.609375,
+            "y": 562,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -162.78125,
+            "y": 562,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -439.171875,
+            "y": 562,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -715.5625,
+            "y": 562,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": -991.953125,
+            "y": 562,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 0,
+          "y": 985.1875,
+          "w": 390,
+          "h": 418.328125,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 390,
+        "scrollWidth": 1774,
+        "scrollLeft": 0,
+        "count": "1 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.21984216459977451",
+          "position": "0",
+          "width": "21.9842%",
+          "transform": "none"
+        },
+        "dots": 5
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 768,
+      "scrollWidth": 768,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -327,
+          "w": 768,
+          "h": 640,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 10,
+          "y": 401,
+          "w": 748,
+          "h": 1032,
+          "display": "grid",
+          "grid": "366px 366px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 392,
+            "y": 401,
+            "w": 366,
+            "h": 440,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 10,
+            "y": 401,
+            "w": 366,
+            "h": 440,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 392,
+            "y": 857,
+            "w": 366,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 10,
+            "y": 857,
+            "w": 366,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 10,
+            "y": 1153,
+            "w": 748,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 10,
+          "y": 1557,
+          "w": 748,
+          "h": 552.09375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 748,
+        "scrollWidth": 2613,
+        "scrollLeft": 0,
+        "count": "1–2 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.28626100267891313",
+          "position": "0",
+          "width": "214.109px",
+          "transform": "none"
+        },
+        "dots": 4
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -339,
+          "w": 1024,
+          "h": 640,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 10,
+          "y": 401,
+          "w": 1004,
+          "h": 736,
+          "display": "grid",
+          "grid": "373.844px 299.078px 299.078px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 640.15625,
+            "y": 401,
+            "w": 373.84375,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 325.078125,
+            "y": 401,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 325.078125,
+            "y": 777,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 10,
+            "y": 401,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 10,
+            "y": 777,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 10,
+          "y": 1269,
+          "w": 1004,
+          "h": 438.65625,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 1004,
+        "scrollWidth": 1932,
+        "scrollLeft": 0,
+        "count": "1–4 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5196687370600414",
+          "position": "0",
+          "width": "521.734px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -275,
+          "w": 1440,
+          "h": 810,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 90,
+          "y": 635,
+          "w": 1260,
+          "h": 736,
+          "display": "grid",
+          "grid": "472.297px 377.844px 377.859px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 877.703125,
+            "y": 635,
+            "w": 472.296875,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 483.859375,
+            "y": 635,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 483.859375,
+            "y": 1011,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 90,
+            "y": 635,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 90,
+            "y": 1011,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 90,
+          "y": 1503,
+          "w": 1260,
+          "h": 523.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 1260,
+        "scrollWidth": 2444,
+        "scrollLeft": 0,
+        "count": "1–4 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5155482815057283",
+          "position": "0",
+          "width": "649.578px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -272,
+          "w": 1920,
+          "h": 880,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 330,
+          "y": 708,
+          "w": 1260,
+          "h": 736,
+          "display": "grid",
+          "grid": "472.297px 377.844px 377.859px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 1117.703125,
+            "y": 708,
+            "w": 472.296875,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 723.859375,
+            "y": 708,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 723.859375,
+            "y": 1084,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 330,
+            "y": 708,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 330,
+            "y": 1084,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 330,
+          "y": 1576,
+          "w": 1260,
+          "h": 523.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 1260,
+        "scrollWidth": 2444,
+        "scrollLeft": 0,
+        "count": "1–4 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5155482815057283",
+          "position": "0",
+          "width": "649.578px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 320,
+      "scrollWidth": 320,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -189,
+          "w": 320,
+          "h": 760,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": -6,
+          "y": 627,
+          "w": 332,
+          "h": 288,
+          "display": "flex",
+          "grid": "1fr 1fr",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 10,
+            "y": 627,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 236,
+            "y": 627,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 462,
+            "y": 627,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 688,
+            "y": 627,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 914,
+            "y": 627,
+            "w": 216,
+            "h": 288,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 0,
+          "y": 983,
+          "w": 320,
+          "h": 396.21875,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 320,
+        "scrollWidth": 1503,
+        "scrollLeft": 0,
+        "count": "1 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.21290751829673984",
+          "position": "0",
+          "width": "21.2908%",
+          "transform": "none"
+        },
+        "dots": 5
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 390,
+      "scrollWidth": 390,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -257,
+          "w": 390,
+          "h": 760,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": -6,
+          "y": 559,
+          "w": 402,
+          "h": 355.1875,
+          "display": "flex",
+          "grid": "1fr 1fr",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 10,
+            "y": 559,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 286.390625,
+            "y": 559,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 562.78125,
+            "y": 559,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 839.171875,
+            "y": 559,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 1115.5625,
+            "y": 559,
+            "w": 266.390625,
+            "h": 355.1875,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 0,
+          "y": 982.1875,
+          "w": 390,
+          "h": 418.328125,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 390,
+        "scrollWidth": 1774,
+        "scrollLeft": 0,
+        "count": "1 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.21984216459977451",
+          "position": "0",
+          "width": "21.9842%",
+          "transform": "none"
+        },
+        "dots": 5
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 768,
+      "scrollWidth": 768,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -413,
+          "w": 768,
+          "h": 640,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 10,
+          "y": 315,
+          "w": 748,
+          "h": 1032,
+          "display": "grid",
+          "grid": "366px 366px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 10,
+            "y": 315,
+            "w": 366,
+            "h": 440,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 392,
+            "y": 315,
+            "w": 366,
+            "h": 440,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 10,
+            "y": 771,
+            "w": 366,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 392,
+            "y": 771,
+            "w": 366,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 10,
+            "y": 1067,
+            "w": 748,
+            "h": 280,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 10,
+          "y": 1471,
+          "w": 748,
+          "h": 552.09375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 748,
+        "scrollWidth": 2613,
+        "scrollLeft": 0,
+        "count": "1–2 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.28626100267891313",
+          "position": "0",
+          "width": "214.109px",
+          "transform": "none"
+        },
+        "dots": 4
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -494,
+          "w": 1024,
+          "h": 640,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 10,
+          "y": 246,
+          "w": 1004,
+          "h": 736,
+          "display": "grid",
+          "grid": "373.844px 299.078px 299.078px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 10,
+            "y": 246,
+            "w": 373.84375,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 399.84375,
+            "y": 246,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 399.84375,
+            "y": 622,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 714.921875,
+            "y": 246,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 714.921875,
+            "y": 622,
+            "w": 299.078125,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 10,
+          "y": 1114,
+          "w": 1004,
+          "h": 438.65625,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 1004,
+        "scrollWidth": 1932,
+        "scrollLeft": 0,
+        "count": "1–4 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5196687370600414",
+          "position": "0",
+          "width": "521.734px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -331,
+          "w": 1440,
+          "h": 810,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 90,
+          "y": 579,
+          "w": 1260,
+          "h": 736,
+          "display": "grid",
+          "grid": "472.297px 377.844px 377.859px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 90,
+            "y": 579,
+            "w": 472.296875,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 578.296875,
+            "y": 579,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 578.296875,
+            "y": 955,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 972.140625,
+            "y": 579,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 972.140625,
+            "y": 955,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 90,
+          "y": 1447,
+          "w": 1260,
+          "h": 523.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 1260,
+        "scrollWidth": 2444,
+        "scrollLeft": 0,
+        "count": "1–4 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5155482815057283",
+          "position": "0",
+          "width": "649.578px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -274,
+          "w": 1920,
+          "h": 880,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "label": "Featured campaigns",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "Go to slide 1"
+          },
+          {
+            "selected": "true",
+            "label": "Go to slide 2"
+          }
+        ],
+        "buttons": [
+          "Previous slide",
+          "Next slide"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 330,
+          "y": 706,
+          "w": 1260,
+          "h": 736,
+          "display": "grid",
+          "grid": "472.297px 377.844px 377.859px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "ltr"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 330,
+            "y": 706,
+            "w": 472.296875,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 818.296875,
+            "y": 706,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 818.296875,
+            "y": 1082,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 1212.140625,
+            "y": 706,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          },
+          {
+            "x": 1212.140625,
+            "y": 1082,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "ltr"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 330,
+          "y": 1574,
+          "w": 1260,
+          "h": 523.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "ltr"
+        },
+        "children": 8,
+        "clientWidth": 1260,
+        "scrollWidth": 2444,
+        "scrollLeft": 0,
+        "count": "1–4 of 8",
+        "buttons": [
+          {
+            "label": "Previous",
+            "disabled": true
+          },
+          {
+            "label": "Next",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5155482815057283",
+          "position": "0",
+          "width": "649.578px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    }
+  ],
+  "interactions": {
+    "before": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "hero": {
+        "classes": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+        "box": {
+          "x": 0,
+          "y": -335,
+          "w": 1440,
+          "h": 810,
+          "display": "block",
+          "grid": "none",
+          "overflowX": "hidden",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "label": "الحملات المميزة",
+        "slides": 2,
+        "active": "2 / 2",
+        "hidden": [
+          "true",
+          null
+        ],
+        "count": "2 / 2",
+        "tabs": [
+          {
+            "selected": "false",
+            "label": "الانتقال إلى الشريحة 1"
+          },
+          {
+            "selected": "true",
+            "label": "الانتقال إلى الشريحة 2"
+          }
+        ],
+        "buttons": [
+          "الشريحة السابقة",
+          "الشريحة التالية"
+        ],
+        "dur": "3000ms",
+        "transition": "1100ms",
+        "ctas": [
+          {
+            "text": "اكتشف الأساسيات",
+            "href": "https://discord.com"
+          },
+          {
+            "text": "تسوق للرجال",
+            "href": "https://facebook.com"
+          }
+        ],
+        "overlay": false,
+        "image": {
+          "loading": "lazy",
+          "priority": "auto",
+          "alt": ""
+        }
+      },
+      "header": {
+        "classes": "site-header site-header--lite site-header--home",
+        "position": "static",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "category": {
+        "box": {
+          "x": 90,
+          "y": 575,
+          "w": 1260,
+          "h": 736,
+          "display": "grid",
+          "grid": "472.297px 377.844px 377.859px",
+          "overflowX": "visible",
+          "scrollSnapType": "none",
+          "direction": "rtl"
+        },
+        "count": 5,
+        "cards": [
+          {
+            "x": 877.703125,
+            "y": 575,
+            "w": 472.296875,
+            "h": 736,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 483.859375,
+            "y": 575,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 483.859375,
+            "y": 951,
+            "w": 377.84375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 90,
+            "y": 575,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          },
+          {
+            "x": 90,
+            "y": 951,
+            "w": 377.859375,
+            "h": 360,
+            "display": "list-item",
+            "grid": "none",
+            "overflowX": "visible",
+            "scrollSnapType": "none",
+            "direction": "rtl"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أجهزة-منزلية/c67411298",
+            "name": "أجهزة منزلية"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-الجلوس/c1683407280",
+            "name": "غرفة الجلوس"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/غرفة-النوم/c801263036",
+            "name": "غرفة النوم"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/المدخل/c1265994686",
+            "name": "المدخل"
+          },
+          {
+            "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/أماكن-خارجية/c2041539773",
+            "name": "أماكن خارجية"
+          }
+        ],
+        "snap": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      "arrivals": {
+        "box": {
+          "x": 90,
+          "y": 1443,
+          "w": 1260,
+          "h": 523.984375,
+          "display": "flex",
+          "grid": "none",
+          "overflowX": "auto",
+          "scrollSnapType": "x mandatory",
+          "direction": "rtl"
+        },
+        "children": 8,
+        "clientWidth": 1260,
+        "scrollWidth": 2444,
+        "scrollLeft": 0,
+        "count": "1–4 من 8",
+        "buttons": [
+          {
+            "label": "السابق",
+            "disabled": true
+          },
+          {
+            "label": "التالي",
+            "disabled": false
+          }
+        ],
+        "progress": {
+          "visible": "0.5155482815057283",
+          "position": "0",
+          "width": "649.578px",
+          "transform": "none"
+        },
+        "dots": 2
+      }
+    },
+    "heroAfterNext": {
+      "active": "1 / 2",
+      "count": "1 / 2",
+      "selected": [
+        "true",
+        "false"
+      ]
+    },
+    "arrivalsAfterNext": {
+      "scrollLeft": -1184,
+      "count": "5–8 من 8",
+      "buttons": [
+        false,
+        true
+      ],
+      "progress": {
+        "visible": "0.5155482815057283",
+        "position": "1",
+        "width": "649.578px",
+        "transform": "none"
+      }
+    },
+    "heroScreenshot": "docs/qa/browser-qa/evidence/phase-c-hero-category-arrivals/hero-ar-1440.png",
+    "categoryScreenshot": "docs/qa/browser-qa/evidence/phase-c-hero-category-arrivals/category-ar-1440.png",
+    "arrivalsScreenshot": "docs/qa/browser-qa/evidence/phase-c-hero-category-arrivals/arrivals-ar-1440.png"
+  },
+  "headerTransition": {
+    "top": {
+      "class": "site-header site-header--lite site-header--home",
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "scrolled": {
+      "class": "site-header site-header--lite site-header--home",
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    "returned": {
+      "class": "site-header site-header--lite site-header--home",
+      "position": "static",
+      "bg": "rgba(0, 0, 0, 0)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  },
+  "reducedMotion": {
+    "matches": true,
+    "heroClass": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+    "active": "1 / 2",
+    "imageAnimations": [
+      "none",
+      "none"
+    ],
+    "transitions": [
+      "0s",
+      "0s"
+    ]
+  },
+  "consoleIssues": [
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "error",
+      "text": "Call to https://demostore.salla.sa/dev-vgckq3fssfhjewwi/_app/e/api/s/page failed with error Failed to fetch"
+    }
+  ],
+  "networkFailures": [
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    },
+    {
+      "error": "net::ERR_FAILED",
+      "type": "Fetch"
+    }
+  ]
+}

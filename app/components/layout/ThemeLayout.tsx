@@ -14,6 +14,7 @@ import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
 import { fillComponentTranslations, type ComponentLang } from '../../lib/componentTranslations';
 import { computeEffectiveHeaderBtn } from '../../lib/mobileNav';
+import { readChoice } from '../../lib/formePalette';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -172,6 +173,17 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
       document.body.classList.remove('no-mobile-bottom-bar', 'mobile-header-btn');
     };
   }, [bottomBarEnabled, effectiveHeaderBtn]);
+
+  // Global scheme and animation body classes (SSR token already handles FOUC via formeLayoutCss).
+  const isDark = readChoice(settings?.forme_default_scheme) === 'dark';
+  const noAnimate = settings?.forme_animations === false;
+  useEffect(() => {
+    document.body.classList.toggle('colour-mode-dark', isDark);
+    document.body.classList.toggle('no-animate', noAnimate);
+    return () => {
+      document.body.classList.remove('colour-mode-dark', 'no-animate');
+    };
+  }, [isDark, noAnimate]);
 
   // Fill the web components' strings the store's pack lacks from the theme's
   // locale files, each time a pack loads.

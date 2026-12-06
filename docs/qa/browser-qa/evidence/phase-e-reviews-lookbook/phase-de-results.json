@@ -1,0 +1,1246 @@
+{
+  "generatedAt": "2026-12-06T12:01:03.890Z",
+  "matrix": [
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 390,
+      "scrollWidth": 390,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 10,
+          "y": -3516,
+          "w": 370,
+          "h": 479,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 10,
+          "y": -2823,
+          "w": 370,
+          "h": 470,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 10,
+          "y": -2284,
+          "w": 370,
+          "h": 986,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 10,
+          "y": -2284,
+          "w": 370,
+          "h": 463,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 49,
+          "y": -1790,
+          "w": 293,
+          "h": 492,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 0,
+          "y": -1178,
+          "w": 390,
+          "h": 233,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 10,
+          "y": -867,
+          "w": 370,
+          "h": 914,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 0,
+          "y": -867,
+          "w": 390,
+          "h": 488,
+          "display": "block",
+          "order": "1",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 10,
+          "y": -359,
+          "w": 370,
+          "h": 407,
+          "display": "flex",
+          "order": "2",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 149.59375,
+              "y": -771.890625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 235.390625,
+              "y": -654.890625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 161.296875,
+              "y": -479.390625,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      },
+      "faqScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/faq-ar-390.png",
+      "perksScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/perks-ar-390.png",
+      "storyScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/story-ar-390.png",
+      "reviewsScreenshot": "docs/qa/browser-qa/evidence/phase-e-reviews-lookbook/reviews-ar-390.png",
+      "lookbookScreenshot": "docs/qa/browser-qa/evidence/phase-e-reviews-lookbook/lookbook-ar-390.png"
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 768,
+      "scrollWidth": 768,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 10,
+          "y": -3680,
+          "w": 748,
+          "h": 508,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 10,
+          "y": -2839,
+          "w": 748,
+          "h": 134,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 10,
+          "y": -2596,
+          "w": 748,
+          "h": 425,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 394,
+          "y": -2596,
+          "w": 364,
+          "h": 425,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 10,
+          "y": -2497,
+          "w": 364,
+          "h": 226,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 10,
+          "y": -1999,
+          "w": 748,
+          "h": 480,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 10,
+          "y": -1409,
+          "w": 748,
+          "h": 1370,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 10,
+          "y": -1409,
+          "w": 748,
+          "h": 935,
+          "display": "block",
+          "order": "1",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 10,
+          "y": -454,
+          "w": 748,
+          "h": 415,
+          "display": "flex",
+          "order": "2",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 317.109375,
+              "y": -1206.984375,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 481.671875,
+              "y": -982.578125,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 339.546875,
+              "y": -645.984375,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      }
+    },
+    {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 90,
+          "y": -2862,
+          "w": 1260,
+          "h": 310,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 90,
+          "y": -2219,
+          "w": 1260,
+          "h": 72,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 90,
+          "y": -2038,
+          "w": 1260,
+          "h": 848,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 623,
+          "y": -2038,
+          "w": 727,
+          "h": 848,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 90,
+          "y": -1928,
+          "w": 407,
+          "h": 628,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 90,
+          "y": -1014,
+          "w": 1260,
+          "h": 254,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 90,
+          "y": -650,
+          "w": 1260,
+          "h": 908,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 90,
+          "y": -650,
+          "w": 727,
+          "h": 908,
+          "display": "block",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 943,
+          "y": -453,
+          "w": 407,
+          "h": 515,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 387.734375,
+              "y": -454.40625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 547.59375,
+              "y": -236.40625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "عرض {name}",
+            "box": {
+              "x": 409.53125,
+              "y": 90.578125,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      },
+      "faqScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/faq-ar-1440.png",
+      "perksScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/perks-ar-1440.png",
+      "storyScreenshot": "docs/qa/browser-qa/evidence/phase-d-faq-perks-story/story-ar-1440.png",
+      "reviewsScreenshot": "docs/qa/browser-qa/evidence/phase-e-reviews-lookbook/reviews-ar-1440.png",
+      "lookbookScreenshot": "docs/qa/browser-qa/evidence/phase-e-reviews-lookbook/lookbook-ar-1440.png"
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 390,
+      "scrollWidth": 390,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 10,
+          "y": -3536,
+          "w": 370,
+          "h": 479,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 10,
+          "y": -2843,
+          "w": 370,
+          "h": 470,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 10,
+          "y": -2304,
+          "w": 370,
+          "h": 981,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 10,
+          "y": -2304,
+          "w": 370,
+          "h": 463,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 49,
+          "y": -1810,
+          "w": 293,
+          "h": 486,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 0,
+          "y": -1203,
+          "w": 390,
+          "h": 233,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 10,
+          "y": -892,
+          "w": 370,
+          "h": 909,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 0,
+          "y": -892,
+          "w": 390,
+          "h": 488,
+          "display": "block",
+          "order": "1",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 10,
+          "y": -385,
+          "w": 370,
+          "h": 401,
+          "display": "flex",
+          "order": "2",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 149.59375,
+              "y": -797.5,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 235.390625,
+              "y": -680.5,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 161.296875,
+              "y": -505,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 768,
+      "scrollWidth": 768,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 10,
+          "y": -3658,
+          "w": 748,
+          "h": 508,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 10,
+          "y": -2817,
+          "w": 748,
+          "h": 134,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 10,
+          "y": -2574,
+          "w": 748,
+          "h": 425,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 10,
+          "y": -2574,
+          "w": 364,
+          "h": 425,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 394,
+          "y": -2472,
+          "w": 364,
+          "h": 220,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 10,
+          "y": -1977,
+          "w": 748,
+          "h": 480,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 10,
+          "y": -1387,
+          "w": 748,
+          "h": 1364,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 10,
+          "y": -1387,
+          "w": 748,
+          "h": 935,
+          "display": "block",
+          "order": "1",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 10,
+          "y": -432,
+          "w": 748,
+          "h": 409,
+          "display": "flex",
+          "order": "2",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 317.109375,
+              "y": -1184.984375,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 481.671875,
+              "y": -960.578125,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 339.546875,
+              "y": -623.984375,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      }
+    },
+    {
+      "lang": "en",
+      "dir": "ltr",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "components": {
+        "faq": 1,
+        "perks": 1,
+        "story": 1,
+        "reviews": 1,
+        "lookbook": 1
+      },
+      "faq": {
+        "box": {
+          "x": 90,
+          "y": -2886,
+          "w": 1260,
+          "h": 310,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "buttons": 3,
+        "expanded": [
+          "true",
+          "false",
+          "false"
+        ],
+        "jsonLd": 1
+      },
+      "perks": {
+        "box": {
+          "x": 90,
+          "y": -2243,
+          "w": 1260,
+          "h": 72,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 4,
+        "links": 0
+      },
+      "story": {
+        "box": {
+          "x": 90,
+          "y": -2062,
+          "w": 1260,
+          "h": 848,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 90,
+          "y": -2062,
+          "w": 727,
+          "h": 848,
+          "display": "block",
+          "order": "0",
+          "bg": "rgb(233, 226, 216)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 943,
+          "y": -1943,
+          "w": 407,
+          "h": 609,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "items": 3,
+        "image": {
+          "src": "http://127.0.0.1:5173/__twilight/preview/image/cf55598aa09e5a55.webp",
+          "position": "50% 80%",
+          "alt": ""
+        },
+        "tag": "اختبار QA",
+        "cta": "/ar",
+        "copyClass": "story__copy will-animate is-revealed"
+      },
+      "reviews": {
+        "box": {
+          "x": 90,
+          "y": -1038,
+          "w": 1260,
+          "h": 254,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "cards": 3,
+        "summary": "4.8\nمن تقييمات العملاء",
+        "note": "تقييمات مختارة للاختبار المتصفحي.",
+        "filled": [
+          5,
+          5,
+          5
+        ],
+        "initials": 3,
+        "avatars": 0,
+        "verified": 3
+      },
+      "lookbook": {
+        "box": {
+          "x": 90,
+          "y": -674,
+          "w": 1260,
+          "h": 908,
+          "display": "grid",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "media": {
+          "x": 623,
+          "y": -674,
+          "w": 727,
+          "h": 908,
+          "display": "block",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "copy": {
+          "x": 90,
+          "y": -468,
+          "w": 407,
+          "h": 496,
+          "display": "flex",
+          "order": "0",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "hotspots": [
+          {
+            "left": "44%",
+            "top": "24%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 921.046875,
+              "y": -478.40625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "66%",
+            "top": "48%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 1080.90625,
+              "y": -260.40625,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "left": "47%",
+            "top": "84%",
+            "expanded": "false",
+            "label": "View {name}",
+            "box": {
+              "x": 942.84375,
+              "y": 66.578125,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "items": 3,
+        "cta": "/ar/products"
+      }
+    }
+  ],
+  "faqInteraction": {
+    "before": [
+      "true",
+      "false",
+      "false"
+    ],
+    "afterClick": [
+      "false",
+      "true",
+      "false"
+    ],
+    "afterSpace": [
+      "false",
+      "false",
+      "true"
+    ]
+  },
+  "lookbookInteraction": {
+    "before": {
+      "hots": 3,
+      "items": 3
+    },
+    "open": {
+      "expanded": "true",
+      "focused": true,
+      "dialogRole": "dialog",
+      "ariaModal": "false",
+      "text": "جارٍ التحميل",
+      "popover": {
+        "x": 409.734375,
+        "y": 640.90625,
+        "w": 300,
+        "h": 43.5,
+        "right": 709.734375,
+        "bottom": 684.40625
+      },
+      "media": {
+        "x": 90.015625,
+        "y": 398.921875,
+        "w": 726.65625,
+        "h": 908.3125,
+        "right": 816.671875,
+        "bottom": 1307.234375
+      },
+      "inViewport": true
+    },
+    "screenshot": "docs/qa/browser-qa/evidence/phase-e-reviews-lookbook/lookbook-popover-unavailable.png",
+    "afterEscape": {
+      "expanded": "false",
+      "popover": false,
+      "focusRestored": true,
+      "activeClass": "hot"
+    },
+    "afterList": {
+      "expanded": [
+        "false",
+        "true",
+        "false"
+      ],
+      "pressed": [
+        "false",
+        "true",
+        "false"
+      ]
+    }
+  },
+  "reducedMotion": {
+    "matches": true,
+    "heroClasses": "forme-hero forme-hero-block forme-hero--no-ken-burns",
+    "videoDisplay": null,
+    "hotAnimations": [],
+    "faqDurations": []
+  },
+  "console": [
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    }
+  ]
+}

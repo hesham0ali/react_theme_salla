@@ -347,3 +347,67 @@ describe('ThemeLayout settings matrix (T061)', () => {
     expect(tokens['--color-primary']).toBe(`${PRESETS.ocean.accent} !important`);
   });
 });
+
+// T009 (specs/010-theme-settings Phase 3): body classes for animations and dark scheme.
+
+describe('ThemeLayout body classes — animations and dark scheme (T009)', () => {
+  afterEach(() => {
+    theme.settings = {};
+    document.body.className = '';
+    cleanup();
+  });
+
+  it('adds no-animate class when forme_animations is false', () => {
+    theme.settings = { forme_animations: false };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('no-animate')).toBe(true);
+  });
+
+  it('does not add no-animate class when forme_animations is true', () => {
+    theme.settings = { forme_animations: true };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('no-animate')).toBe(false);
+  });
+
+  it('does not add no-animate class when forme_animations is absent', () => {
+    theme.settings = {};
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('no-animate')).toBe(false);
+  });
+
+  it('adds colour-mode-dark class when forme_default_scheme is dark', () => {
+    theme.settings = { forme_default_scheme: 'dark' };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(true);
+  });
+
+  it('adds colour-mode-dark for dropdown format [{ value: dark }]', () => {
+    theme.settings = { forme_default_scheme: [{ value: 'dark' }] };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(true);
+  });
+
+  it('does not add colour-mode-dark when scheme is light', () => {
+    theme.settings = { forme_default_scheme: 'light' };
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(false);
+  });
+
+  it('does not add colour-mode-dark when scheme is absent', () => {
+    theme.settings = {};
+    render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(false);
+  });
+
+  it('removes no-animate and colour-mode-dark on unmount', () => {
+    theme.settings = { forme_animations: false, forme_default_scheme: 'dark' };
+    const { unmount } = render(<ThemeLayout>page</ThemeLayout>);
+    expect(document.body.classList.contains('no-animate')).toBe(true);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(true);
+
+    unmount();
+
+    expect(document.body.classList.contains('no-animate')).toBe(false);
+    expect(document.body.classList.contains('colour-mode-dark')).toBe(false);
+  });
+});

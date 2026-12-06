@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-06T11:49:15.009Z",
+  "home": {
+    "height": 7788,
+    "components": {
+      "hero": 1,
+      "categories": 1,
+      "arrivals": 1,
+      "faq": 1
+    },
+    "cards": 8,
+    "faqButtons": 3,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "screenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/phase-b-home-ar-scrolled.png",
+    "cardInventory": [
+      {
+        "id": "677709975",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height s-product-card-out-of-stock forme-card forme-card--vertical is-sale is-sold-out",
+        "title": "كرسي خشيي حسب الطلب 100",
+        "footer": "<div style=\"\"><salla-add-product-button fill=\"solid\" width=\"wide\" loader-position=\"center\" product-id=\"677709975\" product-status=\"out-and-notify\" product-type=\"service\" class=\"hydrated\"><!----><salla-product-availability fill=\"solid\" width=\"wide\" loader-position=\"center\" class=\"s-product-availability-wrap hydrated\"><span class=\"s-hidden\"></span><salla-button class=\"s-button-wrap hydrated\" shape=\"btn\" color=\"primary\" fill=\"solid\" size=\"medium\" width=\"wide\" enable-loader=\"\" type=\"button\"><!----><button type=\"button\" class=\"s-button-element s-button-btn s-button-solid s-button-wide s-button-primary s-button-loader-after\"><span class=\"s-button-text\">أعلمني عند التوفر</span></button></salla-button></salla-product-availability></salla-add-product-button></div>",
+        "controls": [
+          "div",
+          "salla-add-product-button",
+          "salla-product-availability",
+          "span",
+          "salla-button",
+          "button"
+        ],
+        "text": "نفدت الكميةتخفيضكرسي خشيي حسب الطلب 100٣ السعر الأصلي ١٢٠٠ أعلمني عند التوفر"
+      },
+      {
+        "id": "1361945446",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "كرسي خشيي حسب الطلب 99",
+        "footer": "<a class=\"btn btn--primary forme-card__choose\" data-spa-link=\"\" href=\"https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/كرسي-خشيي-حسب-الطلب-99/p1361945446\">اختر الخيارات</a>",
+        "controls": [
+          "a"
+        ],
+        "text": "كرسي خشيي حسب الطلب 99يبدأ من١٠٠ اختر الخيارات"
+      },
+      {
+        "id": "1303461379",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "كرسي جلد بقوائم خشبية ٨٨",
+        "footer": "<a class=\"btn btn--primary forme-card__choose\" data-spa-link=\"\" href=\"https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/كرسي-جلد-بقوائم-خشبية-٨٨/p1303461379\">اختر الخيارات</a>",
+        "controls": [
+          "a"
+        ],
+        "text": "عرض خاصكرسي جلد بقوائم خشبية ٨٨يبدأ من١٨٩ اختر الخيارات"
+      },
+      {
+        "id": "73203761",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "إنارة غرفة الجلوس",
+        "footer": "<a class=\"btn btn--primary forme-card__choose\" data-spa-link=\"\" href=\"https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/إنارة-غرفة-الجلوس/p73203761\">اختر الخيارات</a>",
+        "controls": [
+          "a"
+        ],
+        "text": "خصمإنارة غرفة الجلوسيبدأ من١٠٠ اختر الخيارات"
+      },
+      {
+        "id": "524759233",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height s-product-card-out-of-stock forme-card forme-card--vertical is-sale is-sold-out has-options",
+        "title": "كرسي كلاسك بأرجل خشبية 100",
+        "footer": "<div style=\"\"><salla-add-product-button fill=\"solid\" width=\"wide\" loader-position=\"center\" product-id=\"524759233\" product-status=\"out-and-notify\" product-type=\"product\" class=\"hydrated\"><!----><salla-product-availability fill=\"solid\" width=\"wide\" loader-position=\"center\" class=\"s-product-availability-wrap hydrated\"><span class=\"s-hidden\"></span><salla-button class=\"s-button-wrap hydrated\" shape=\"btn\" color=\"primary\" fill=\"solid\" size=\"medium\" width=\"wide\" enable-loader=\"\" type=\"button\"><!----><button type=\"button\" class=\"s-button-element s-button-btn s-button-solid s-button-wide s-button-primary s-button-loader-after\"><span class=\"s-button-text\">أعلمني عند التوفر</span></button></salla-button></salla-product-availability></salla-add-product-button></div>",
+        "controls": [
+          "div",
+          "salla-add-product-button",
+          "salla-product-availability",
+          "span",
+          "salla-button",
+          "button"
+        ],
+        "text": "نفدت الكميةتخفيضكرسي كلاسك بأرجل خشبية 100١٨٨ السعر الأصلي ١٩٩ أعلمني عند التوفر"
+      },
+      {
+        "id": "2106933489",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "كرسي كلاسك خشبي بقاعدة جلد",
+        "footer": "<div style=\"width: 100%;\"><div class=\"s-skeleton-button \" style=\"height: 44px;\"><div class=\"s-skeleton-wrapper \" style=\"width: 100%; height: 100%;\"><div class=\"s-skeleton-pulse rounded-md \" style=\"width: 100%; height: 100%;\"></div></div></div></div>",
+        "controls": [
+          "div"
+        ],
+        "text": "خصم 11 SARتخفيضكرسي كلاسك خشبي بقاعدة جلد١٨٨ السعر الأصلي ١٩٩"
+      },
+      {
+        "id": "627583647",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "طاولة سفرة متعددة الطوابق",
+        "footer": "<div style=\"width: 100%;\"><div class=\"s-skeleton-button \" style=\"height: 44px;\"><div class=\"s-skeleton-wrapper \" style=\"width: 100%; height: 100%;\"><div class=\"s-skeleton-pulse rounded-md \" style=\"width: 100%; height: 100%;\"></div></div></div></div>",
+        "controls": [
+          "div"
+        ],
+        "text": "خصم 6%تخفيضطاولة سفرة متعددة الطوابق١٨٨ السعر الأصلي ١٩٩"
+      },
+      {
+        "id": "1436244360",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "كرسي موردن فخامة بأرجل خشبية",
+        "footer": "<div style=\"width: 100%;\"><div class=\"s-skeleton-button \" style=\"height: 44px;\"><div class=\"s-skeleton-wrapper \" style=\"width: 100%; height: 100%;\"><div class=\"s-skeleton-pulse rounded-md \" style=\"width: 100%; height: 100%;\"></div></div></div></div>",
+        "controls": [
+          "div"
+        ],
+        "text": "تخفيضكرسي موردن فخامة بأرجل خشبية٣٥٥ السعر الأصلي ٤٥٥"
+      }
+    ]
+  },
+  "carousel": {
+    "before": {
+      "scrollLeft": 0,
+      "scrollWidth": 2444,
+      "clientWidth": 1260,
+      "buttons": [
+        {
+          "label": "السابق",
+          "disabled": true
+        },
+        {
+          "label": "التالي",
+          "disabled": false
+        }
+      ],
+      "progress": "none"
+    },
+    "after": {
+      "scrollLeft": -1184,
+      "buttons": [
+        {
+          "label": "السابق",
+          "disabled": false
+        },
+        {
+          "label": "التالي",
+          "disabled": true
+        }
+      ],
+      "progress": "none",
+      "visibleCards": [
+        "73203761",
+        "524759233",
+        "2106933489",
+        "627583647",
+        "1436244360"
+      ]
+    }
+  },
+  "quickAdd": {
+    "blocked": "No in-stock option-free card with salla-add-product-button"
+  },
+  "options": {
+    "before": {
+      "id": "1361945446",
+      "href": "https://demostore.salla.sa/ar/dev-vgckq3fssfhjewwi/%D9%83%D8%B1%D8%B3%D9%8A-%D8%AE%D8%B4%D9%8A%D9%8A-%D8%AD%D8%B3%D8%A8-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-99/p1361945446",
+      "text": "اختر الخيارات",
+      "tag": "a"
+    },
+    "screenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/choose-options-card.png",
+    "destination": {
+      "url": "https://demostore.salla.sa/dev-vgckq3fssfhjewwi/%D9%83%D8%B1%D8%B3%D9%8A-%D8%AE%D8%B4%D9%8A%D9%8A-%D8%AD%D8%B3%D8%A8-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-99/p1361945446",
+      "title": "كرسي خشيي حسب الطلب 99 | ثيم رائد",
+      "forms": 2,
+      "options": 17,
+      "addButtons": 1,
+      "heading": "كرسي خشيي حسب الطلب  99"
+    },
+    "destinationScreenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/choose-options-destination.png"
+  },
+  "soldOut": {
+    "id": "677709975",
+    "badge": "نفدت الكمية",
+    "button": true,
+    "status": "out-and-notify",
+    "screenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/sold-out-card.png"
+  },
+  "faq": {
+    "initial": [
+      "true",
+      "false",
+      "false"
+    ],
+    "first": [
+      "false",
+      "false",
+      "false"
+    ],
+    "focusBeforeKeyboard": true,
+    "secondId": "faq-btn-_r_0_-1",
+    "afterEnter": [
+      "false",
+      "false",
+      "false"
+    ],
+    "screenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/faq-open.png"
+  },
+  "listing": {
+    "inventory": [
+      {
+        "id": "677709975",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height s-product-card-out-of-stock forme-card forme-card--vertical is-sale is-sold-out",
+        "title": "كرسي خشيي حسب الطلب 100",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1361945446",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "كرسي خشيي حسب الطلب 99",
+        "add": false,
+        "skeleton": false,
+        "choose": true
+      },
+      {
+        "id": "1303461379",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "كرسي جلد بقوائم خشبية ٨٨",
+        "add": false,
+        "skeleton": false,
+        "choose": true
+      },
+      {
+        "id": "73203761",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical has-options",
+        "title": "إنارة غرفة الجلوس",
+        "add": false,
+        "skeleton": false,
+        "choose": true
+      },
+      {
+        "id": "524759233",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height s-product-card-out-of-stock forme-card forme-card--vertical is-sale is-sold-out has-options",
+        "title": "كرسي كلاسك بأرجل خشبية 100",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "2106933489",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "كرسي كلاسك خشبي بقاعدة جلد",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "627583647",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "طاولة سفرة متعددة الطوابق",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1436244360",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "كرسي موردن فخامة بأرجل خشبية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "95914169",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كرسي مودرن بأرجل خشبية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1476761769",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كرسي تنجيد بأرجل خشبية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1679107413",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "طاولة سفرة دائرية بأرجل خشبية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1182060897",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "طاولة سفرة دائرية بأرجل خشبية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "2066280705",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كرسي قماش بمسند خشبي",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "152827556",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "إنارة غرفة الطعام",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "915301909",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height s-product-card-out-of-stock forme-card forme-card--vertical is-sold-out",
+        "title": "كمودو خشبي بأرجل عمودية مائل",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1054764548",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كرسي خشيي",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "478424551",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كرسي بقاعدة بلاستك أرجل متأرجحة",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1668484097",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical",
+        "title": "كمودو خشبي بأرجل دائرية",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "1730363092",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale",
+        "title": "كرسي بمسند خشبي أنيق",
+        "add": true,
+        "skeleton": false,
+        "choose": false
+      },
+      {
+        "id": "356917195",
+        "cls": "s-product-card s-product-card-entry s-product-card-vertical s-product-card-fit-height forme-card forme-card--vertical is-sale has-options",
+        "title": "كمودو أبيض خشبي بأرجل دائرية",
+        "add": false,
+        "skeleton": false,
+        "choose": true
+      }
+    ],
+    "before": null,
+    "beforeScreenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/listing-quick-add-before.png",
+    "after": 1,
+    "events": [
+      {
+        "type": "added",
+        "count": 1
+      }
+    ],
+    "toast": "تمت الإضافة إلى سلة التسوق\nكرسي كلاسك خشبي بقاعدة جلد\n١٥٨ \n١٩٩ \nإتمام الطلب\nعرض السلة",
+    "afterScreenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/listing-quick-add-after.png"
+  },
+  "mobileNav": {
+    "open": {
+      "expanded": "true",
+      "activeTag": "A",
+      "focusInDrawer": true
+    },
+    "openScreenshot": "docs/qa/browser-qa/evidence/phase-b-foundation/mobile-drawer-open.png",
+    "closed": {
+      "expanded": "false",
+      "focusReturned": false,
+      "activeTag": "A",
+      "activeClass": "site-nav-drawer__brand"
+    }
+  },
+  "console": [
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[webmcp-interceptor] document.modelContext is not available.\nTo enable WebMCP, use Chrome M146+ and enable:\nchrome://flags/#enable-experimental-web-platform-features"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    },
+    {
+      "type": "warning",
+      "text": "[Twilight] Could not hydrate twilight context: no root match in router state"
+    },
+    {
+      "type": "error",
+      "text": "The result of getServerSnapshot should be cached to avoid an infinite loop"
+    }
+  ]
+}

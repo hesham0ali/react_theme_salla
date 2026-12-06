@@ -1,21 +1,54 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-06 (session 6 — Customer Reviews + Lookbook planning)
+**Updated:** 2026-12-06 (session 7 — 010 Theme Settings Phases 1–3)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `d3bd608`
+**Latest commit:** pending (see below)
 **Push status:** pending
-**Working tree:** clean
+**Working tree:** pending commit
 
 ---
 
-## Automated check results (session 6 final, 2026-12-06)
+## Automated check results (session 7 — 010 Phases 1–3, 2026-12-06)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 968/968 across 80 files |
-| `pnpm build` | ✓ clean (14 pre-existing best-practice warnings; classified) |
+| `pnpm test` | ✓ 1033/1033 across 81 files (+40 new) |
+| `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
+| `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 010 Theme Settings — implementation status (session 7)
+
+### Phase 1 (Setup): T001–T003 — complete (research/docs confirmed)
+
+### Phase 2 (Foundational): T004–T007 — complete
+- T004: `readChoice()` already existed and serves as `readDropdownValue`
+- T005: `FormeLayoutSettings` interface added to `app/lib/formePalette.ts`
+- T006: `resolveScheme()` added to `app/lib/formePalette.ts`
+- T007: `ShoppingCartIcon` + `ShoppingBasketIcon` added to `app/components/icons.tsx`
+
+### Phase 3 (US1 — Global Design Tokens): T008–T015 — complete
+- T008: Unit tests for `formeLayoutCss()` in `tests/lib/formePalette.test.ts` (border radius, spacing, logo widths, header colours, dark SSR block; + T043 `resolveScheme` edge cases)
+- T009: Body class tests in `tests/components/layout/ThemeLayout.test.tsx` (no-animate, colour-mode-dark, unmount cleanup)
+- T010: `formeLayoutCss()` function implemented in `app/lib/formePalette.ts`
+- T011: `FormeTokens.tsx` updated — appends `formeLayoutCss()` output to style tag
+- T012: `app/styles/01-settings/forme-tokens.scss` — `--forme-section` now uses `var(--forme-section-override, Npx)`; `body.colour-mode-dark` rule added
+- T013: `ThemeLayout.tsx` — reads `forme_animations` and `forme_default_scheme`; applies `no-animate` and `colour-mode-dark` body classes via `useEffect` with cleanup
+- T014: `twilight.json` — 6 Phase 1 settings added: `forme_default_scheme`, `header_scheme`, `footer_scheme`, `forme_border_radius`, `forme_section_spacing`, `forme_animations` (all with bilingual Arabic labels)
+- T015: All automated gates pass (1033 tests, 0 typecheck errors, 0 manifest errors, build clean)
+
+### Phases 4–9: NOT STARTED (per session scope limit)
+
+**Next phases to implement:**
+- Phase 4 (US2 — Header Logo): T016–T021
+- Phase 5 (US3 — Scroll Behavior): T022–T029
+- Phase 6 (US4 — Header Appearance): T030–T035
+- Phase 7 (US5 — Footer): T036–T040
+- Phase 8 (US6 — Cross-setting): T041–T045
+- Phase 9 (Polish): T046–T050
 
 ---
 

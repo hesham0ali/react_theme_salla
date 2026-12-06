@@ -45,6 +45,27 @@ export const ShoppingBagIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+export const ShoppingCartIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...props}>
+    <path
+      d="M2 3h2l2.68 13.39A2 2 0 0 0 8.65 18h9.17a2 2 0 0 0 1.95-1.56L22 7H7"
+      {...stroke}
+    />
+    <circle cx="9" cy="21.5" r="1.5" {...stroke} />
+    <circle cx="17" cy="21.5" r="1.5" {...stroke} />
+  </svg>
+);
+
+export const ShoppingBasketIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...props}>
+    <path d="M7.5 3 4 8M16.5 3 20 8" {...stroke} />
+    <path
+      d="M4 8h16l-2 12a2 2 0 0 1-2 1.68H8A2 2 0 0 1 6 20L4 8Z"
+      {...stroke}
+    />
+  </svg>
+);
+
 export const ArrowRightIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" {...stroke} />

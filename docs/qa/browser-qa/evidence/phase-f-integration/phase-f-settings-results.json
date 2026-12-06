@@ -1,0 +1,884 @@
+{
+  "generatedAt": "2026-12-06T12:17:01.158Z",
+  "editor": {
+    "settingsOpened": true,
+    "initial": [
+      {
+        "label": "تخطيط رأس الصفحة",
+        "value": "lite"
+      },
+      {
+        "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
+        "value": "on",
+        "checked": false
+      },
+      {
+        "label": "شريط التنقل السفلي في الجوال",
+        "value": "on",
+        "checked": true
+      },
+      {
+        "label": "عرض زر القائمة في رأس الصفحة على الجوال",
+        "value": "on",
+        "checked": false
+      },
+      {
+        "label": "الوضع الداكن",
+        "value": "on",
+        "checked": true
+      },
+      {
+        "label": "لوحة الألوان",
+        "value": "luxury"
+      },
+      {
+        "label": "اللون المميز (الأزرار والروابط)",
+        "value": "store"
+      }
+    ]
+  },
+  "palettes": [
+    {
+      "palette": "monochrome",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "monochrome"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "hydrated",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#FFFFFF",
+          "surface": "",
+          "text": "#171717",
+          "muted": "#666666",
+          "accent": "#111111",
+          "accentText": "#111111",
+          "alt": "#F3F3F3"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(39, 39, 39)",
+          "color": "rgb(185, 185, 185)"
+        },
+        "bodyContrast": 1.2862070563118067
+      },
+      "screenshot": "docs/qa/browser-qa/evidence/phase-f-integration/palette-monochrome.png"
+    },
+    {
+      "palette": "forest",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "forest"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#FFFFFF",
+          "surface": "",
+          "text": "#17251C",
+          "muted": "#59675C",
+          "accent": "#24683E",
+          "accentText": "#24683E",
+          "alt": "#E8EDE7"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(39, 52, 44)",
+          "color": "rgb(185, 190, 187)"
+        },
+        "bodyContrast": 1.2862070563118067
+      }
+    },
+    {
+      "palette": "luxury",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "luxury"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#F8F5EF",
+          "surface": "",
+          "text": "#2A231D",
+          "muted": "#665B50",
+          "accent": "#755437",
+          "accentText": "#755437",
+          "alt": "#E9E2D8"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(56, 50, 44)",
+          "color": "rgb(186, 182, 176)"
+        },
+        "bodyContrast": 1.2862070563118067
+      }
+    },
+    {
+      "palette": "ocean",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "ocean"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#FFFFFF",
+          "surface": "",
+          "text": "#172B40",
+          "muted": "#506779",
+          "accent": "#176799",
+          "accentText": "#176799",
+          "alt": "#E7EFF6"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(39, 58, 77)",
+          "color": "rgb(185, 191, 198)"
+        },
+        "bodyContrast": 1.2862070563118067
+      }
+    },
+    {
+      "palette": "bloom",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "bloom"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#FFF8FA",
+          "surface": "",
+          "text": "#351F32",
+          "muted": "#775B70",
+          "accent": "#A02C64",
+          "accentText": "#A02C64",
+          "alt": "#F4E4ED"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(67, 46, 64)",
+          "color": "rgb(194, 183, 190)"
+        },
+        "bodyContrast": 1.2862070563118067
+      },
+      "screenshot": "docs/qa/browser-qa/evidence/phase-f-integration/palette-bloom.png"
+    },
+    {
+      "palette": "olive",
+      "saved": {
+        "ok": true,
+        "tag": "SELECT",
+        "type": "select-one",
+        "value": "olive"
+      },
+      "result": {
+        "lang": "ar",
+        "dir": "rtl",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "htmlClass": "",
+        "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+        "vars": {
+          "bg": "#F7F6F2",
+          "surface": "",
+          "text": "#171717",
+          "muted": "#5B5B52",
+          "accent": "#565A42",
+          "accentText": "#565A42",
+          "alt": "#EEEDE9"
+        },
+        "body": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(35, 31, 30)"
+        },
+        "sample": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "header": {
+          "class": "site-header site-header--lite site-header--home",
+          "topbar": false,
+          "navs": 3,
+          "menuButtons": [
+            "القائمة الرئيسية"
+          ]
+        },
+        "mobileBottom": {
+          "count": 0,
+          "text": ""
+        },
+        "footer": {
+          "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+          "bg": "rgb(39, 39, 38)",
+          "color": "rgb(180, 179, 176)"
+        },
+        "bodyContrast": 1.2862070563118067
+      },
+      "screenshot": "docs/qa/browser-qa/evidence/phase-f-integration/palette-olive.png"
+    }
+  ],
+  "custom": {
+    "selection": {
+      "ok": true,
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "custom"
+    },
+    "لون الخلفية": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "#101820",
+      "checked": false
+    },
+    "لون الأسطح والبطاقات": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "#1D2A33",
+      "checked": false
+    },
+    "لون النص الأساسي": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "#F5F7FA",
+      "checked": false
+    },
+    "لون النص الثانوي": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "#C8D1D8",
+      "checked": false
+    },
+    "اللون المميز المخصص": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "#F2AA4C",
+      "checked": false
+    },
+    "valid": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "htmlClass": "",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+      "vars": {
+        "bg": "#101820",
+        "surface": "",
+        "text": "#F5F7FA",
+        "muted": "#C8D1D8",
+        "accent": "#F2AA4C",
+        "accentText": "#F2AA4C",
+        "alt": "#1D2A33"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--lite site-header--home",
+        "topbar": false,
+        "navs": 3,
+        "menuButtons": [
+          "القائمة الرئيسية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(32, 40, 47)",
+        "color": "rgb(176, 180, 185)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "validScreenshot": "docs/qa/browser-qa/evidence/phase-f-integration/palette-custom-valid.png",
+    "invalidSet": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "text",
+      "value": "not-a-color",
+      "checked": false
+    },
+    "invalid": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "htmlClass": "",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+      "vars": {
+        "bg": "#F7F6F2",
+        "surface": "",
+        "text": "#0A0A0A",
+        "muted": "#080809",
+        "accent": "#F2AA4C",
+        "accentText": "#130E06",
+        "alt": "#747C7F"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--lite site-header--home",
+        "topbar": false,
+        "navs": 3,
+        "menuButtons": [
+          "القائمة الرئيسية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(66, 67, 67)",
+        "color": "rgb(187, 189, 191)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "invalidScreenshot": "docs/qa/browser-qa/evidence/phase-f-integration/palette-custom-invalid.png"
+  },
+  "header": {
+    "defaultSet": {
+      "ok": true,
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "default"
+    },
+    "stickySet": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": true
+    },
+    "desktop": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "htmlClass": "",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+      "vars": {
+        "bg": "#F8F5EF",
+        "surface": "",
+        "text": "#2A231D",
+        "muted": "#665B50",
+        "accent": "#0099E5",
+        "accentText": "#00689C",
+        "alt": "#E9E2D8"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--default site-header--home",
+        "topbar": false,
+        "navs": 4,
+        "menuButtons": [
+          "القائمة الرئيسية",
+          "القائمة الفرعية",
+          "القائمة الفرعية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(56, 50, 44)",
+        "color": "rgb(186, 182, 176)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "desktopScrolled": {
+      "class": "site-header site-header--default site-header--home",
+      "position": "static",
+      "top": "auto",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "visibleNavLinks": [
+        "تخفيضات",
+        "منزل متناغم",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "اكسسورات",
+        "الأطفال",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "الأزياء",
+        "تجربة عناصر ٤",
+        "تجربة عناصر ٥",
+        "تجربة عناصر ٦",
+        "المزيد"
+      ]
+    },
+    "desktopScreenshot": "docs/qa/browser-qa/evidence/phase-f-integration/header-default-sticky.png",
+    "mobileEnabled": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 390,
+      "scrollWidth": 390,
+      "htmlClass": "hydrated",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+      "vars": {
+        "bg": "#F8F5EF",
+        "surface": "",
+        "text": "#2A231D",
+        "muted": "#665B50",
+        "accent": "#0099E5",
+        "accentText": "#00689C",
+        "alt": "#E9E2D8"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--default site-header--home",
+        "topbar": false,
+        "navs": 5,
+        "menuButtons": [
+          "القائمة الرئيسية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(56, 50, 44)",
+        "color": "rgb(186, 182, 176)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "bottomOff": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    "mobileMenuOn": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": true
+    },
+    "mobileFallback": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 390,
+      "scrollWidth": 390,
+      "htmlClass": "hydrated",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar no-mobile-bottom-bar mobile-header-btn index",
+      "vars": {
+        "bg": "#F8F5EF",
+        "surface": "",
+        "text": "#2A231D",
+        "muted": "#665B50",
+        "accent": "#0099E5",
+        "accentText": "#00689C",
+        "alt": "#E9E2D8"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--default site-header--home",
+        "topbar": false,
+        "navs": 4,
+        "menuButtons": [
+          "القائمة الرئيسية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(56, 50, 44)",
+        "color": "rgb(186, 182, 176)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "mobileScreenshot": "docs/qa/browser-qa/evidence/phase-f-integration/mobile-bottom-off-menu-on.png"
+  },
+  "footer": {
+    "lightSet": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    "light": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 390,
+      "scrollWidth": 390,
+      "htmlClass": "hydrated",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-light topnav-is-dark is-sticky-product-bar no-mobile-bottom-bar mobile-header-btn index",
+      "vars": {
+        "bg": "#F8F5EF",
+        "surface": "",
+        "text": "#2A231D",
+        "muted": "#665B50",
+        "accent": "#0099E5",
+        "accentText": "#00689C",
+        "alt": "#E9E2D8"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--default site-header--home",
+        "topbar": false,
+        "navs": 4,
+        "menuButtons": [
+          "القائمة الرئيسية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية",
+          "القائمة الفرعية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--light relative mt-8 sm:mt-16",
+        "bg": "rgb(233, 226, 216)",
+        "color": "rgb(102, 91, 80)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "lightScreenshot": "docs/qa/browser-qa/evidence/phase-f-integration/footer-light-mobile.png"
+  },
+  "restore": {
+    "footer": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": true
+    },
+    "mobileBottom": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": true
+    },
+    "mobileMenu": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    "sticky": {
+      "ok": true,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    "header": {
+      "ok": true,
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "lite"
+    },
+    "palette": {
+      "ok": true,
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "luxury"
+    },
+    "accent": {
+      "ok": true,
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "store"
+    },
+    "storefront": {
+      "lang": "ar",
+      "dir": "rtl",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "htmlClass": "hydrated",
+      "bodyClass": "salla-227379448 color-mode-dark rtl font-dubai footer-is-dark topnav-is-dark is-sticky-product-bar index",
+      "vars": {
+        "bg": "#F8F5EF",
+        "surface": "",
+        "text": "#2A231D",
+        "muted": "#665B50",
+        "accent": "#0099E5",
+        "accentText": "#00689C",
+        "alt": "#E9E2D8"
+      },
+      "body": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(35, 31, 30)"
+      },
+      "sample": {
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      "header": {
+        "class": "site-header site-header--lite site-header--home",
+        "topbar": false,
+        "navs": 3,
+        "menuButtons": [
+          "القائمة الرئيسية"
+        ]
+      },
+      "mobileBottom": {
+        "count": 0,
+        "text": ""
+      },
+      "footer": {
+        "class": "store-footer store-footer--columns store-footer--dark relative mt-8 sm:mt-16",
+        "bg": "rgb(56, 50, 44)",
+        "color": "rgb(186, 182, 176)"
+      },
+      "bodyContrast": 1.2862070563118067
+    },
+    "editorValues": [
+      {
+        "label": "تخطيط رأس الصفحة",
+        "value": "lite"
+      },
+      {
+        "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
+        "value": "on",
+        "checked": false
+      },
+      {
+        "label": "شريط التنقل السفلي في الجوال",
+        "value": "on",
+        "checked": true
+      },
+      {
+        "label": "عرض زر القائمة في رأس الصفحة على الجوال",
+        "value": "on",
+        "checked": false
+      },
+      {
+        "label": "الوضع الداكن",
+        "value": "on",
+        "checked": true
+      },
+      {
+        "label": "لوحة الألوان",
+        "value": "luxury"
+      },
+      {
+        "label": "اللون المميز (الأزرار والروابط)",
+        "value": "store"
+      }
+    ]
+  }
+}
