@@ -171,41 +171,41 @@
 
 ### 5A. twilight.json — NA fields (full expansion)
 
-- [ ] T035 [US-N01] Add `na_layout` dropdown to `twilight.json` inside `components[path=home.forme-new-arrivals].fields[]` after `display_all_url` — JSON from `contracts/settings-011.md §na_layout`; carousel(default)/grid
-- [ ] T035b [P] [US-N02] Add `na_columns_desktop` dropdown after `na_layout` — JSON from contracts; 2/3(default)/4/5
-- [ ] T035c [P] [US-N03] Add `na_columns_tablet` dropdown after `na_columns_desktop` — JSON from contracts; 2(default)/3
-- [ ] T035d [P] [US-N04] Add `na_columns_mobile` dropdown after `na_columns_tablet` — JSON from contracts; 1(default)/2
-- [ ] T035e [P] [US-N05] Add `na_autoplay` boolean after `na_columns_mobile` with condition `na_layout = carousel` — JSON from contracts; default false
-- [ ] T035f [P] [US-N-ARR] Add `na_show_arrows` boolean after `na_autoplay` — JSON from `contracts/settings-011.md §na_show_arrows`; default true
-- [ ] T036 [P] [US-N06] Add `na_scheme` dropdown after `na_show_arrows` — JSON from contracts; inherit(default)/light/dark
-- [ ] T037 [P] [US-N07] Add `na_card_img_ratio` dropdown after `na_scheme` — JSON from contracts; inherit-global(default)/auto/square/portrait/landscape
-- [ ] T037b [P] [US-N08] Add `na_bg_color`, `na_heading_color`, `na_description_color` color fields after `na_card_img_ratio` — JSON from contracts; all optional
-- [ ] T037c [P] [US-N11] Add `na_spacing` dropdown after color fields — inherit(default)/compact/default/spacious
-- [ ] T038 Run `pnpm check:manifest` — verify 0 errors
+- [x] T035 [US-N01] Add `na_layout` dropdown — ✅ done
+- [x] T035b [P] [US-N02] Add `na_columns_desktop` — ✅ done
+- [x] T035c [P] [US-N03] Add `na_columns_tablet` — ✅ done
+- [x] T035d [P] [US-N04] Add `na_columns_mobile` — ✅ done
+- [x] T035e [P] [US-N05] Add `na_autoplay` boolean (condition na_layout=carousel) — ✅ done
+- [x] T035f [P] [US-N-ARR] Add `na_show_arrows` boolean — ✅ done (29th setting)
+- [x] T036 [P] [US-N06] Add `na_scheme` — ✅ done
+- [x] T037 [P] [US-N07] Add `na_card_img_ratio` — ✅ done
+- [x] T037b [P] [US-N08] Add `na_bg_color`, `na_heading_color`, `na_description_color` — ✅ done
+- [x] T037c [P] [US-N11] Add `na_spacing` — ✅ done
+- [x] T038 Run `pnpm check:manifest` — ✅ 0 errors
 
 ### 5B. home-blocks.scss — NA CSS Rules (full)
 
-- [ ] T039 [P] [US-N02] Edit `app/styles/04-components/home-blocks.scss` — replace `forme-na--cols-4` rule with CSS variable approach: `.forme-na { --na-cols: 3; --na-cols-tablet: 2; --na-cols-mobile: 1 }`. Apply flex-basis and grid rules at 3 breakpoints using `--na-cols`/`--na-cols-tablet`/`--na-cols-mobile`
-- [ ] T039b [P] [US-N01] Edit `app/styles/04-components/home-blocks.scss` — add `.forme-na--grid` rules: CSS grid with `grid-template-columns: repeat(var(--na-cols), 1fr)` at 3 breakpoints. No horizontal overflow.
-- [ ] T040 [P] [US-N07] Edit `app/styles/04-components/home-blocks.scss` — add `forme-na--ratio-*` rules for square/portrait/landscape/auto — same approach as original plan; see `data-model.md §Ratio approach`
-- [ ] T040b [P] [US-N08] Edit `app/styles/04-components/home-blocks.scss` — add NA token rules: background, heading color, description color, section spacing via CSS vars
-- [ ] T040c [P] [US-N-ARR] Edit `app/styles/04-components/home-blocks.scss` — add `.forme-na--no-arrows .scroll-carousel__nav { display: none }` to hide arrows when setting is off
+- [x] T039 [P] [US-N02] Added `forme-na--custom-cols` override for custom column counts (backward-safe: existing hardcoded widths preserved when no columns set) ✅
+- [x] T039b [P] [US-N01] Added `.forme-na--grid .forme-na__grid-track` with 3-breakpoint CSS grid ✅
+- [x] T040 [P] [US-N07] Added `forme-na--ratio-*` rules (square/portrait/landscape/auto, scoped to avoid cascade conflict) ✅
+- [x] T040b [P] [US-N08] Added NA color/spacing tokens (--na-bg, --na-heading-color, --na-description-color, --na-section) ✅
+- [x] T040c [P] [US-N-ARR] Added `.forme-na--no-arrows .scroll-carousel__nav { display: none }` ✅
 
 ### 5C. NewArrivals.tsx — Logic (full)
 
-- [ ] T041 [US-N01] Edit `app/components/home/NewArrivals.tsx` — add imports: `import { readChoice, resolveScheme, normalizeHex } from '../../lib/formePalette'`. Derive all new settings: `naLayout`, column CSS vars, `autoplay`, `naScheme`, `cardRatio`, color inline styles, `naSpacing`. Pass `autoPlay={autoplay}` to `<ScrollCarousel>` when layout=carousel. Implement FR-N12 CTA auto-destination logic.
+- [x] T041 [US-N01] Full rewrite with all 12 settings; useTwilight for autoplay/G4; FR-N12 auto-destination; SOURCE_AUTO_DEST map ✅
 
 ### 5D. NewArrivals.test.tsx — Tests
 
-- [ ] T042 [P] [US-N01] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_layout: 'grid'` → `.forme-na--grid`; carousel/unset → no `forme-na--grid`
-- [ ] T042b [P] [US-N02] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_columns_desktop: '5'` → `--na-cols: 5`; `na_columns_tablet: '3'` → `--na-cols-tablet: 3`; `na_columns_mobile: '2'` → `--na-cols-mobile: 2`; unset → `--na-cols: 3` default
-- [ ] T042c [P] [US-N05] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_autoplay: true + layout carousel` → `autoPlay={true}` on ScrollCarousel; `na_autoplay: true + layout grid` → autoPlay NOT passed
-- [ ] T042d [P] [US-N-ARR] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_show_arrows: false` → `forme-na--no-arrows` class on wrapper; `na_show_arrows: true` (or unset) → no `forme-na--no-arrows`
-- [ ] T043 [P] [US-N06] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_scheme: 'dark'` → `.forme-scheme-dark`; `na_scheme: 'light'` → `.forme-scheme-light`; unset → neither
-- [ ] T044 [P] [US-N07] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_card_img_ratio: 'portrait'` → `.forme-na--ratio-portrait`; NO `product-card-img--portrait`; `inherit-global` → no `forme-na--ratio-*`
-- [ ] T044b [P] [US-N08] Edit `tests/components/home/NewArrivals.test.tsx` — add: `na_bg_color: '#111111'` → `--na-bg: #111111` inline; `na_spacing: 'compact'` → `--na-section` inline; unset → no inline vars
+- [x] T042 [P] [US-N01] Layout tests (3 tests including source support for all 9 sources) ✅
+- [x] T042b [P] [US-N02] Column tests (5 tests) ✅
+- [x] T042c [P] [US-N05] Autoplay tests (4 tests including G4 kill-switch + grid no-effect) ✅
+- [x] T042d [P] [US-N-ARR] Arrow visibility tests (3 tests) ✅
+- [x] T043 [P] [US-N06] Scheme tests (4 tests) ✅
+- [x] T044 [P] [US-N07] Ratio tests (5 tests including cascade isolation) ✅
+- [x] T044b [P] [US-N08] Color + spacing tests (6 tests) ✅
 
-**Phase 5 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 5 Checkpoint**: ✅ pnpm test (1267/1267) + pnpm typecheck (0) + pnpm check:manifest (0)
 
 ---
 
@@ -213,9 +213,9 @@
 
 **Purpose**: Verify that all 3 components work together without scheme, ratio, or animation conflicts.
 
-- [ ] T045 Create `tests/integration/011-component-settings.test.tsx` — test 1: G4 `forme_animations: false` on HeroBlock with `hero_height_desktop: compact` → both `forme-hero--no-animate` AND `forme-hero--h-desktop-compact` present simultaneously; test 2: NA `na_scheme: dark` and global `colour-mode-dark` body class — `.forme-scheme-dark` on `.forme-na` wrapper does not duplicate or contradict global scheme; test 3: NA `na_card_img_ratio: square` class `forme-na--ratio-square` present without any `product-card-img--*` on the same element (cascade isolation confirmed at DOM level)
-- [ ] T046 [P] Verify backward compatibility — add test to `tests/integration/011-component-settings.test.tsx`: render all 3 components with no new settings → no new modifier classes added; all existing tests in HeroBlock, ShopByCategory, NewArrivals test files still pass unmodified (run `pnpm test` and confirm count ≥ 1157 from before + 24 new)
-- [ ] T047 Final gate: `pnpm test` (expect ≥ 1210 pass) + `pnpm typecheck` + `pnpm build` + `pnpm check:manifest` + `git diff --check` — all must report success. Commit message: "feat: 011 component settings — Hero/SBC/NA block customization"
+- [x] T045 Created `tests/integration/011-component-settings.test.tsx` — G4+height coexistence, backward compat, scheme scoping, instance isolation, Hero+SBC coexistence ✅
+- [x] T046 [P] Backward compat verified — no 011 settings → no new modifier classes; 1274/1274 pass ✅
+- [x] T047 Final gate ✅: pnpm test (1274/1274) + pnpm typecheck (0) + pnpm build (✓) + pnpm check:manifest (0) + git diff --check (clean)
 
 ---
 

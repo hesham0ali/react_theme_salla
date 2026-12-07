@@ -2332,3 +2332,61 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
     }
   }
 }
+
+// ─── NA 011: Modifier classes ─────────────────────────────────────────────────
+
+// Color + spacing tokens (applied on .forme-na)
+.forme-na {
+  background: var(--na-bg, transparent);
+  padding-block: var(--na-section, 0);
+}
+
+.forme-na__title {
+  color: var(--na-heading-color, var(--forme-text));
+}
+
+.forme-na__eyebrow {
+  color: var(--na-description-color, var(--forme-accent-text));
+}
+
+// Hide arrows (na_show_arrows: false)
+.forme-na--no-arrows .scroll-carousel__nav {
+  display: none;
+}
+
+// Grid layout (na_layout: grid)
+.forme-na--grid {
+  .forme-na__grid-track {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(var(--na-cols, 3), 1fr);
+
+    @media (max-width: 1023px) {
+      grid-template-columns: repeat(var(--na-cols-tablet, 2), 1fr);
+    }
+
+    @media (max-width: 767px) {
+      gap: 12px;
+      grid-template-columns: repeat(var(--na-cols-mobile, 1), 1fr);
+    }
+  }
+}
+
+// Custom column count in carousel mode — overrides existing hardcoded widths
+.forme-na--custom-cols .forme-na__slide {
+  flex: 0 0 calc((100% - 48px - calc(var(--na-cols, 4) - 1) * 20px) / var(--na-cols, 4));
+
+  @media (max-width: 992px) {
+    flex-basis: calc((100% - 2 * 48px - calc(var(--na-cols-tablet, 2) - 1) * 20px) / var(--na-cols-tablet, 2));
+  }
+
+  @media (max-width: 480px) {
+    flex-basis: calc((100% - 24px - calc(var(--na-cols-mobile, 1) - 1) * 12px) / var(--na-cols-mobile, 1));
+  }
+}
+
+// Image ratio overrides — scoped to avoid cascade conflict with product.scss
+.forme-na--ratio-square .s-product-card-vertical .s-product-card-image   { aspect-ratio: 1 }
+.forme-na--ratio-portrait .s-product-card-vertical .s-product-card-image  { aspect-ratio: 3/4 }
+.forme-na--ratio-landscape .s-product-card-vertical .s-product-card-image { aspect-ratio: 4/3 }
+.forme-na--ratio-auto .s-product-card-vertical .s-product-card-image      { aspect-ratio: auto }

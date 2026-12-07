@@ -4165,7 +4165,191 @@
           "value": [],
           "required": false,
           "format": "variable-list",
-          "description": "عند ترك الحقل فارغاً يُخفى زر 'عرض الكل'"
+          "description": "عند ترك الحقل فارغاً يُخفى زر 'عرض الكل'. عند توفير مصدر منتجات ذي صفحة وجهة، يظهر الرابط تلقائياً حتى بدون إدخال."
+        },
+        {
+          "type": "static",
+          "id": "na-layout-title",
+          "format": "title",
+          "value": "التخطيط والأعمدة"
+        },
+        {
+          "id": "na_layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "تخطيط قسم المنتجات الجديدة",
+          "description": "«شريط متحرك» يتيح التمرير الأفقي. «شبكة» تعرض المنتجات في شبكة ثابتة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "na-layout-carousel" }],
+          "options": [
+            { "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "na-layout-carousel" },
+            { "label": "شبكة", "value": "grid", "key": "na-layout-grid" }
+          ]
+        },
+        {
+          "id": "na_columns_desktop",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "أعمدة المنتجات (سطح المكتب ≥ 1024px)",
+          "description": "عدد المنتجات المرئية في آن واحد على شاشات سطح المكتب.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "3 منتجات (الافتراضي)", "value": "3", "key": "na-cols-d-3" }],
+          "options": [
+            { "label": "2 منتجات", "value": "2", "key": "na-cols-d-2" },
+            { "label": "3 منتجات (الافتراضي)", "value": "3", "key": "na-cols-d-3" },
+            { "label": "4 منتجات", "value": "4", "key": "na-cols-d-4" },
+            { "label": "5 منتجات", "value": "5", "key": "na-cols-d-5" }
+          ]
+        },
+        {
+          "id": "na_columns_tablet",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "أعمدة المنتجات (الجهاز اللوحي 768–1023px)",
+          "description": "عدد المنتجات في الأجهزة اللوحية — مستقل عن سطح المكتب والجوال.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "2 منتجات (الافتراضي)", "value": "2", "key": "na-cols-t-2" }],
+          "options": [
+            { "label": "2 منتجات (الافتراضي)", "value": "2", "key": "na-cols-t-2" },
+            { "label": "3 منتجات", "value": "3", "key": "na-cols-t-3" }
+          ]
+        },
+        {
+          "id": "na_columns_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "أعمدة المنتجات (الجوال < 768px)",
+          "description": "عدد المنتجات على الأجهزة المحمولة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "منتج واحد (الافتراضي)", "value": "1", "key": "na-cols-m-1" }],
+          "options": [
+            { "label": "منتج واحد (الافتراضي)", "value": "1", "key": "na-cols-m-1" },
+            { "label": "منتجان", "value": "2", "key": "na-cols-m-2" }
+          ]
+        },
+        {
+          "id": "na_autoplay",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-play",
+          "label": "التشغيل التلقائي للشريط",
+          "description": "ينتقل الشريط المتحرك تلقائياً. يتوقف عند حركة المؤشر أو تركيز لوحة المفاتيح ويحترم تفضيل «تقليل الحركة».",
+          "required": false,
+          "value": false,
+          "selected": false,
+          "conditions": [{ "id": "na_layout", "operation": "=", "value": "carousel" }]
+        },
+        {
+          "id": "na_show_arrows",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-arrow-left",
+          "label": "إظهار أسهم التنقل (prev/next)",
+          "description": "يتحكم في ظهور أزرار الانتقال للأمام والخلف في الشريط. نقاط الجوال تبقى مرئية دائماً.",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "static",
+          "id": "na-colors-title",
+          "format": "title",
+          "value": "الألوان والمظهر"
+        },
+        {
+          "id": "na_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "نظام ألوان قسم «أحدث المنتجات»",
+          "description": "يتيح ضبط نظام الألوان لهذا القسم بشكل مستقل عن النمط العام للصفحة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "na-scheme-inherit" }],
+          "options": [
+            { "label": "يرث النمط العام", "value": "inherit", "key": "na-scheme-inherit" },
+            { "label": "فاتح دائماً", "value": "light", "key": "na-scheme-light" },
+            { "label": "داكن دائماً", "value": "dark", "key": "na-scheme-dark" }
+          ]
+        },
+        {
+          "id": "na_card_img_ratio",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-image",
+          "label": "نسبة صورة المنتج في هذا القسم",
+          "description": "يتجاوز الإعداد العالمي لنسبة صورة البطاقة لهذا القسم فقط. «يرث الإعداد العالمي» يستخدم إعداد «بطاقات المنتجات» في الإعدادات العامة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث الإعداد العالمي (الافتراضي)", "value": "inherit-global", "key": "na-ratio-inherit" }],
+          "options": [
+            { "label": "يرث الإعداد العالمي (الافتراضي)", "value": "inherit-global", "key": "na-ratio-inherit" },
+            { "label": "حسب شكل الصورة", "value": "auto", "key": "na-ratio-auto" },
+            { "label": "مربعة (1:1)", "value": "square", "key": "na-ratio-square" },
+            { "label": "طولية (3:4)", "value": "portrait", "key": "na-ratio-portrait" },
+            { "label": "أفقية (4:3)", "value": "landscape", "key": "na-ratio-landscape" }
+          ]
+        },
+        {
+          "id": "na_bg_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون خلفية القسم (اختياري)",
+          "description": "يُطبَّق على خلفية قسم «أحدث المنتجات». اتركه فارغاً لاستخدام الخلفية التلقائية.",
+          "required": false,
+          "value": null
+        },
+        {
+          "id": "na_heading_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون العنوان (اختياري)",
+          "description": "يُطبَّق على عنوان القسم. اتركه فارغاً لاستخدام لون النص التلقائي.",
+          "required": false,
+          "value": null
+        },
+        {
+          "id": "na_description_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون النص الوصفي / العنوان الصغير (اختياري)",
+          "description": "يُطبَّق على النص الصغير (eyebrow) وأي نص وصفي. اتركه فارغاً لاستخدام اللون الثانوي التلقائي.",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "static",
+          "id": "na-spacing-title",
+          "format": "title",
+          "value": "المسافات"
+        },
+        {
+          "id": "na_spacing",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "المسافة الرأسية للقسم",
+          "description": "يتجاوز الإعداد العالمي للمسافات لهذا القسم فقط.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "na-spacing-inherit" }],
+          "options": [
+            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "na-spacing-inherit" },
+            { "label": "متقاربة", "value": "compact", "key": "na-spacing-compact" },
+            { "label": "متوازنة", "value": "default", "key": "na-spacing-default" },
+            { "label": "واسعة", "value": "spacious", "key": "na-spacing-spacious" }
+          ]
         }
       ]
     },

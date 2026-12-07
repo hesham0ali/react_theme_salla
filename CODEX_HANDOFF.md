@@ -1,21 +1,62 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 12 — 011 Component Settings: SBC Phases 4+4B)
+**Updated:** 2026-12-07 (session 13 — 011 Component Settings: NA Phase 5 + Integration Phase 6)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** pending (see git log)
 **Push status:** pending
 
 ---
 
-## Automated check results (session 12 — 011 SBC Phases 4+4B, 2026-12-07)
+## Automated check results (session 13 — 011 NA + Integration, 2026-12-07)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1226/1226 across 82 files (+38 new this session) |
+| `pnpm test` | ✓ 1274/1274 across 83 files (+48 new this session) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 011 Component Settings — NewArrivals (Phase 5) + Integration (Phase 6) — ✅ COMPLETE
+
+### NA: All 12 settings implemented:
+- **na_layout**: carousel(default)/grid — grid uses `.forme-na__grid-track` CSS grid; carousel preserves existing ScrollCarousel
+- **na_columns_desktop/tablet/mobile**: CSS vars `--na-cols`/`--na-cols-tablet`/`--na-cols-mobile` with `forme-na--custom-cols` override class (backward-safe: existing hardcoded widths unchanged when unset)
+- **na_autoplay**: respects `forme_animations` global kill-switch + `prefers-reduced-motion` via ScrollCarousel; carousel only
+- **na_show_arrows**: `forme-na--no-arrows` → `.scroll-carousel__nav { display: none }`; CarouselDots auto-managed
+- **na_scheme**: inherit/light/dark via `forme-scheme-*` class
+- **na_card_img_ratio**: `forme-na--ratio-*` class (scoped to avoid cascade conflict with product.scss)
+- **na_bg_color / na_heading_color / na_description_color**: CSS custom property inline styles
+- **na_spacing**: `--na-section` from SPACING_MAP
+
+### FR-N12 auto-destination:
+When `display_all_url` is unset, sources auto-link to canonical destinations:
+`latest`/`best_selling`/`sales`/`top-rated`/`offers` → `/products`, `brands` → `/brands`.
+`selected`, `categories`, `tags` → no auto-link (no universal destination).
+
+### Product source verification:
+All 9 approved sources confirmed in `ProductsListSource` type. Runtime retrieval behavior for non-`latest` sources requires browser/live-store QA (pending T048–T050).
+
+### Pagination dots:
+`CarouselDots` auto-hides when all slides fit — no separate merchant toggle needed.
+
+### Integration (Phase 6):
+7 cross-component tests in `tests/integration/011-component-settings.test.tsx` — G4 coexistence, backward compat, scheme scoping, instance isolation.
+
+### Files changed in this session:
+- `twilight.json` — +12 NA fields (with static title dividers + conditions on na_autoplay)
+- `app/styles/04-components/home-blocks.scss` — NA modifier CSS (~50 lines)
+- `app/components/home/NewArrivals.tsx` — full rewrite (172 lines)
+- `tests/components/home/NewArrivals.test.tsx` — +41 tests (140→184 total)
+- `tests/integration/011-component-settings.test.tsx` — created, 7 tests
+- `specs/011-component-settings/tasks.md` — T035–T047 marked complete
+
+### Spec 011 — Implementation status:
+- **Automated**: ALL 52 tasks complete (T001–T047). 1274 tests pass.
+- **Browser QA pending**: T048–T052 (requires `pnpm dev` + demo store)
+- **Not fully verified**: spec 011 is NOT marked done until browser QA is complete
 
 ---
 
