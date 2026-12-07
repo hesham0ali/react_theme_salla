@@ -1,4 +1,4 @@
-import { type ComponentRef, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import React, { type ComponentRef, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-share';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
@@ -80,6 +80,10 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   const sliderId = `details-slider-${product.id}`;
   const sliderRef = useRef<ComponentRef<typeof SallaSlider>>(null);
   const objectFit = sliderObjectFit(theme.settings.slider_background_size);
+  // imageZoom: explicit true activates the fsLightbox fullscreen viewer.
+  // Default is false (setting.value=false), so existing stores without an explicit
+  // true value keep the same behaviour as before this was wired up.
+  const zoomEnabled = theme.settings?.imageZoom === true;
   const hydrated = useHydrated();
   const isMobile = useMobileViewport();
   // `onAfterInit` fires once Swiper actually finishes laying the slider out —
@@ -87,10 +91,10 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   // component upgrades and initializes on its own, separate timeline).
   const [sliderReady, setSliderReady] = useState(false);
 
-  // Twig Raed's fsLightbox; it reads `window` on import, so it loads once the slides are laid out.
+  // Twig Raed's fsLightbox; loads only when zoom is enabled.
   const lightboxReady = useRef(false);
   useEffect(() => {
-    if (!sliderReady) return;
+    if (!sliderReady || !zoomEnabled) return;
     let active = true;
     import('fslightbox')
       .then(() => active && window.refreshFsLightbox?.())
@@ -102,7 +106,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
     return () => {
       active = false;
     };
-  }, [sliderReady, product.id]);
+  }, [sliderReady, zoomEnabled, product.id]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -222,6 +226,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               objectFit={objectFit}
               lightboxReady={lightboxReady}
               onNativeOpen={openNativeGallery}
+              zoomEnabled={zoomEnabled}
             />
           ))}
         </div>
@@ -310,6 +315,7 @@ function ImageSlide({
   objectFit,
   lightboxReady,
   onNativeOpen,
+  zoomEnabled,
 }: {
   image: ProductImage;
   product: Product;
@@ -317,6 +323,7 @@ function ImageSlide({
   objectFit: 'cover' | 'contain';
   lightboxReady: RefObject<boolean>;
   onNativeOpen: (image: ProductImage) => boolean;
+  zoomEnabled: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -339,42 +346,66 @@ function ImageSlide({
     );
   }
 
+  const inApp = isNativeApp();
+  const imageContent = (
+    <div className={`w-full ${loaded ? '' : 'aspect-square bg-gray-100 animate-pulse'}`}>
+      <Image
+        id={String(image.id)}
+        src={image.url}
+        alt={image.alt || product.name}
+        className="h-full w-full"
+        objectFit={objectFit}
+        aspectRatio="1/1"
+        priority={index === 0}
+        noWrapper
+        onLoad={() => setLoaded(true)}
+      />
+    </div>
+  );
+
+  // Native app always uses <a> so the onClickCapture bridge can open the native gallery.
+  // Web with zoom enabled: <a> with fsLightbox attributes.
+  // Web with zoom disabled: plain <div> (no cursor-pointer, no lightbox).
+  if (!zoomEnabled && !inApp) {
+    return (
+      <div
+        className={`swiper-slide magnify-wrapper homeslider__slide ${image.video_url ? 'video-entry' : ''}`}
+      >
+        {imageContent}
+      </div>
+    );
+  }
+
   return (
     <a
-      data-fslightbox={`product_${product.id}`}
-      data-img-id={image.id}
-      data-slid-index={index}
-      {...(image.video_url ? { 'data-video-src': image.video_url } : {})}
-      data-caption={image.alt}
-      data-infinite="false"
-      data-type={image.video_type ?? (image.video_url ? 'youtube' : 'image')}
-      href={image.video_url || image.url}
+      {...(zoomEnabled
+        ? {
+            'data-fslightbox': `product_${product.id}`,
+            'data-img-id': image.id,
+            'data-slid-index': index,
+            ...(image.video_url ? { 'data-video-src': image.video_url } : {}),
+            'data-caption': image.alt,
+            'data-infinite': 'false',
+            'data-type': image.video_type ?? (image.video_url ? 'youtube' : 'image'),
+            href: image.video_url || image.url,
+            onClick: (event: React.MouseEvent) => {
+              if (!lightboxReady.current) event.preventDefault();
+            },
+          }
+        : {
+            href: image.url,
+            onClick: (event: React.MouseEvent) => event.preventDefault(),
+          })}
       // Capture runs before fsLightbox's own `onclick`, so the native app's gallery wins.
       onClickCapture={(event) => {
         if (!onNativeOpen(image)) return;
         event.preventDefault();
         event.stopPropagation();
       }}
-      // Until fsLightbox has loaded, the bare href would leave the page for the file.
-      onClick={(event) => {
-        if (!lightboxReady.current) event.preventDefault();
-      }}
       aria-label={product.name}
       className={`swiper-slide magnify-wrapper homeslider__slide ${image.video_url ? 'video-entry' : ''}`}
     >
-      <div className={`w-full ${loaded ? '' : 'aspect-square bg-gray-100 animate-pulse'}`}>
-        <Image
-          id={String(image.id)}
-          src={image.url}
-          alt={image.alt || product.name}
-          className="h-full w-full"
-          objectFit={objectFit}
-          aspectRatio="1/1"
-          priority={index === 0}
-          noWrapper
-          onLoad={() => setLoaded(true)}
-        />
-      </div>
+      {imageContent}
     </a>
   );
 }

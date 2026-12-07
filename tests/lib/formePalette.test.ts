@@ -385,6 +385,45 @@ describe('formeLayoutCss — header colours (T008)', () => {
   });
 });
 
+describe('formeLayoutCss — icon colour tokens (UX remediation)', () => {
+  it('outputs --forme-header-icon only when header_icon_color is a valid hex', () => {
+    expect(parseRoot(formeLayoutCss({ header_icon_color: '#FF5500' }))['--forme-header-icon']).toBe('#FF5500');
+    expect(parseRoot(formeLayoutCss({ header_icon_color: null }))['--forme-header-icon']).toBeUndefined();
+    expect(parseRoot(formeLayoutCss({ header_icon_color: '' }))['--forme-header-icon']).toBeUndefined();
+    expect(parseRoot(formeLayoutCss({}))['--forme-header-icon']).toBeUndefined();
+  });
+
+  it('outputs --forme-header-icon-dark only when header_icon_color_dark is a valid hex', () => {
+    expect(parseRoot(formeLayoutCss({ header_icon_color_dark: '#AABBCC' }))['--forme-header-icon-dark']).toBe('#AABBCC');
+    expect(parseRoot(formeLayoutCss({ header_icon_color_dark: null }))['--forme-header-icon-dark']).toBeUndefined();
+    expect(parseRoot(formeLayoutCss({}))['--forme-header-icon-dark']).toBeUndefined();
+  });
+
+  it('icon tokens are independent of text tokens', () => {
+    const tokens = parseRoot(
+      formeLayoutCss({ header_text_color: '#333333', header_icon_color: '#FF5500' }),
+    );
+    expect(tokens['--forme-header-text']).toBe('#333333');
+    expect(tokens['--forme-header-icon']).toBe('#FF5500');
+  });
+
+  it('light and dark icon tokens coexist independently', () => {
+    const tokens = parseRoot(
+      formeLayoutCss({ header_icon_color: '#111111', header_icon_color_dark: '#FFFFFF' }),
+    );
+    expect(tokens['--forme-header-icon']).toBe('#111111');
+    expect(tokens['--forme-header-icon-dark']).toBe('#FFFFFF');
+  });
+
+  it('icon token absent and text token present: icons inherit text via CSS cascade', () => {
+    // When --forme-header-icon is absent, header.scss falls back to currentColor,
+    // which inherits from the bar's color (--forme-header-text). No token output = correct.
+    const tokens = parseRoot(formeLayoutCss({ header_text_color: '#333333' }));
+    expect(tokens['--forme-header-text']).toBe('#333333');
+    expect(tokens['--forme-header-icon']).toBeUndefined();
+  });
+});
+
 describe('formeLayoutCss — dark scheme SSR block (T008)', () => {
   it('appends a second :root block remapping scheme tokens when forme_default_scheme is dark', () => {
     const css = formeLayoutCss({ forme_default_scheme: 'dark' });

@@ -81,6 +81,9 @@ beforeEach(() => {
 });
 
 describe('ProductGallery media', () => {
+  // These tests verify fslightbox behavior and require zoom to be on.
+  beforeEach(() => { settings.imageZoom = true; });
+
   it('tells fsLightbox which slide is an image, a YouTube video or an uploaded video', () => {
     const { container } = render(<ProductGallery product={product} />);
 
@@ -201,6 +204,11 @@ describe('ProductGallery first image', () => {
 });
 
 describe('ProductGallery in the Salla app', () => {
+  // Native app opens its own gallery regardless of imageZoom. These tests require
+  // imageZoom=true only to get <a> elements with data-fslightbox for the click target;
+  // the native-gallery path runs via onClickCapture, not via fsLightbox.
+  beforeEach(() => { settings.imageZoom = true; });
+
   // legacyGalleryMedia: sent when the SDK has no openGallery or it declines; the video link in `url`.
   const legacyMedia = [
     { url: 'https://cdn.test/a.webp', type: 'image' },
@@ -272,5 +280,39 @@ describe('ProductGallery wishlist button', () => {
     ];
     const saved = render(<ProductGallery product={product} />);
     await waitFor(() => expect(heart(saved.container)?.getAttribute('aria-pressed')).toBe('true'));
+  });
+});
+
+// UX remediation: imageZoom setting controls fsLightbox activation.
+describe('ProductGallery imageZoom setting', () => {
+  it('renders images as fslightbox links when imageZoom is true', async () => {
+    settings.imageZoom = true;
+    const { container } = render(<ProductGallery product={product} />);
+    await waitFor(() => expect(container.querySelector('.swiper-slide')).toBeTruthy());
+    expect(container.querySelectorAll('a[data-fslightbox]').length).toBeGreaterThan(0);
+  });
+
+  it('renders images as plain divs (no data-fslightbox) when imageZoom is false', async () => {
+    settings.imageZoom = false;
+    const { container } = render(<ProductGallery product={product} />);
+    await waitFor(() => expect(container.querySelector('.swiper-slide')).toBeTruthy());
+    expect(container.querySelectorAll('a[data-fslightbox]').length).toBe(0);
+    expect(container.querySelectorAll('.magnify-wrapper').length).toBeGreaterThan(0);
+  });
+
+  it('renders images as plain divs when imageZoom is not set (default: off)', async () => {
+    // imageZoom default is false per twilight.json; unset means no zoom
+    settings.imageZoom = undefined;
+    const { container } = render(<ProductGallery product={product} />);
+    await waitFor(() => expect(container.querySelector('.swiper-slide')).toBeTruthy());
+    expect(container.querySelectorAll('a[data-fslightbox]').length).toBe(0);
+  });
+
+  it('zoom-off: image wrapper is a div, not an anchor', async () => {
+    settings.imageZoom = false;
+    const { container } = render(<ProductGallery product={product} />);
+    await waitFor(() => expect(container.querySelector('.swiper-slide')).toBeTruthy());
+    const divSlides = container.querySelectorAll('div.magnify-wrapper');
+    expect(divSlides.length).toBeGreaterThan(0);
   });
 });

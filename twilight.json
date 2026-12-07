@@ -40,6 +40,1037 @@
   ],
   "settings": [
     {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-colours",
+      "value": "الهوية البصرية والألوان"
+    },
+    {
+      "id": "forme_palette",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "لوحة الألوان",
+      "description": "ست لوحات جاهزة، أو «مخصص» لاختيار ألوانك. تبقى النصوص والأزرار مقروءة في الأقسام الفاتحة والداكنة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "زيتوني (الافتراضي)",
+          "value": "olive",
+          "key": "forme-palette-olive"
+        }
+      ],
+      "options": [
+        {
+          "label": "أحادي اللون",
+          "description": "أبيض وأسود — أناقة كلاسيكية بلا لون",
+          "value": "monochrome",
+          "key": "forme-palette-monochrome"
+        },
+        {
+          "label": "غابة",
+          "description": "أخضر داكن وأبيض — طبيعي وهادئ",
+          "value": "forest",
+          "key": "forme-palette-forest"
+        },
+        {
+          "label": "فخامة",
+          "description": "بني دافئ وكريمي — راقٍ وأنيق",
+          "value": "luxury",
+          "key": "forme-palette-luxury"
+        },
+        {
+          "label": "محيط",
+          "description": "أزرق بحري وأبيض — منعش وحيوي",
+          "value": "ocean",
+          "key": "forme-palette-ocean"
+        },
+        {
+          "label": "زهري",
+          "description": "وردي عميق وكريمي — أنثوي ودافئ",
+          "value": "bloom",
+          "key": "forme-palette-bloom"
+        },
+        {
+          "label": "زيتوني (الافتراضي)",
+          "description": "زيتوني طبيعي وبيج — متوازن ومميز",
+          "value": "olive",
+          "key": "forme-palette-olive"
+        },
+        {
+          "label": "مخصص",
+          "description": "اختر ألوانك من الحقول أدناه؛ يعدّل FORME التباين تلقائيًا",
+          "value": "custom",
+          "key": "forme-palette-custom"
+        }
+      ]
+    },
+    {
+      "id": "forme_default_scheme",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "النمط الافتراضي للصفحة",
+      "description": "يحدد مظهر المتجر الافتراضي لجميع الزوار. يمكن تجاوزه لرأس الصفحة وتذييلها باستقلالية.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "فاتح",
+          "value": "light",
+          "key": "forme-scheme-light"
+        }
+      ],
+      "options": [
+        {
+          "label": "فاتح",
+          "value": "light",
+          "key": "forme-scheme-light"
+        },
+        {
+          "label": "داكن",
+          "value": "dark",
+          "key": "forme-scheme-dark"
+        }
+      ]
+    },
+    {
+      "id": "forme_accent_source",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "اللون المميز (الأزرار والروابط)",
+      "description": "لون اللوحة المختارة، أو اللون الأساسي للمتجر كما في لوحة التحكم. يُحسب لون النص فوقه تلقائيًا.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "لون لوحة FORME (الافتراضي)",
+          "value": "palette",
+          "key": "forme-accent-source-palette"
+        }
+      ],
+      "options": [
+        {
+          "label": "لون لوحة FORME (الافتراضي)",
+          "value": "palette",
+          "key": "forme-accent-source-palette"
+        },
+        {
+          "label": "اللون الأساسي للمتجر من لوحة التحكم",
+          "value": "store",
+          "key": "forme-accent-source-store"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون الخلفية",
+      "id": "forme_color_background",
+      "format": "color",
+      "required": false,
+      "value": "#F7F6F2",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة.",
+      "conditions": [
+        {
+          "id": "forme_palette",
+          "operation": "=",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون الأسطح والبطاقات",
+      "id": "forme_color_surface",
+      "format": "color",
+      "required": false,
+      "value": "#EEEDE9",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة.",
+      "conditions": [
+        {
+          "id": "forme_palette",
+          "operation": "=",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون النص الأساسي",
+      "id": "forme_color_text",
+      "format": "color",
+      "required": false,
+      "value": "#171717",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة.",
+      "conditions": [
+        {
+          "id": "forme_palette",
+          "operation": "=",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "لون النص الثانوي",
+      "id": "forme_color_muted",
+      "format": "color",
+      "required": false,
+      "value": "#5B5B52",
+      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة.",
+      "conditions": [
+        {
+          "id": "forme_palette",
+          "operation": "=",
+          "value": "custom"
+        }
+      ]
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "اللون المميز المخصص",
+      "id": "forme_color_accent",
+      "format": "color",
+      "required": false,
+      "value": "#565A42",
+      "description": "يُستخدم مع «لون لوحة FORME» في إعداد اللون المميز. يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة.",
+      "conditions": [
+        {
+          "id": "forme_palette",
+          "operation": "=",
+          "value": "custom"
+        },
+        {
+          "id": "forme_accent_source",
+          "operation": "=",
+          "value": "palette"
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-colours"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-design",
+      "value": "التصميم العام والحركة"
+    },
+    {
+      "id": "forme_border_radius",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "زوايا العناصر",
+      "description": "يُطبَّق على البطاقات والأزرار والحقول. لا يؤثر على الأيقونات والعناصر الدائرية.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "ناعمة خفيفة — FORME (2px)",
+          "value": "subtle",
+          "key": "forme-radius-subtle"
+        }
+      ],
+      "options": [
+        {
+          "label": "حادة",
+          "value": "sharp",
+          "key": "forme-radius-sharp"
+        },
+        {
+          "label": "خفيفة — افتراضي FORME",
+          "value": "subtle",
+          "key": "forme-radius-subtle"
+        },
+        {
+          "label": "ناعمة",
+          "value": "soft",
+          "key": "forme-radius-soft"
+        },
+        {
+          "label": "مستديرة",
+          "value": "rounded",
+          "key": "forme-radius-rounded"
+        },
+        {
+          "label": "مستديرة جداً",
+          "value": "extra-rounded",
+          "key": "forme-radius-extra"
+        }
+      ]
+    },
+    {
+      "id": "forme_section_spacing",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "المسافة بين الأقسام",
+      "description": "المسافة الرأسية بين أقسام الصفحة الرئيسية المخصصة. لا تؤثر على رأس الصفحة أو تذييلها.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "افتراضي",
+          "value": "default",
+          "key": "forme-spacing-default"
+        }
+      ],
+      "options": [
+        {
+          "label": "متقاربة",
+          "value": "compact",
+          "key": "spacing-compact"
+        },
+        {
+          "label": "متوازنة — افتراضي FORME",
+          "value": "default",
+          "key": "spacing-default"
+        },
+        {
+          "label": "واسعة",
+          "value": "spacious",
+          "key": "spacing-spacious"
+        }
+      ]
+    },
+    {
+      "id": "forme_animations",
+      "type": "boolean",
+      "icon": "sicon-move",
+      "label": "الحركات والانتقالات",
+      "description": "عند التعطيل تُزال جميع تأثيرات الحركة. مفيد لتحسين الأداء أو تجربة زوار يفضلون تقليل الحركة.",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-design"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-header",
+      "value": "رأس الصفحة",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-layout",
+      "value": "التخطيط والأبعاد",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "تخطيط رأس الصفحة",
+      "description": "مبسّط: شعار مركزي وأيقونات فقط. شريط علوي: روابط وعناصر التحكم مع قائمة أفقية كاملة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "المبسّط (Lite)",
+          "value": "lite",
+          "key": "header-layout-lite"
+        }
+      ],
+      "options": [
+        {
+          "label": "مبسّط",
+          "value": "lite",
+          "key": "header-lite"
+        },
+        {
+          "label": "شريط علوي وقائمة أفقية",
+          "value": "default",
+          "key": "header-default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_full_width",
+      "type": "boolean",
+      "icon": "sicon-layout-01",
+      "label": "رأس الصفحة بعرض الشاشة الكاملة",
+      "description": "عند التفعيل يمتد رأس الصفحة من حافة إلى حافة بدلاً من الحاوية المقيدة بالعرض الأقصى.",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-logo",
+      "value": "الشعار",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_logo_width",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "حجم الشعار (سطح المكتب)",
+      "description": "الحد الأقصى لعرض الشعار على شاشات سطح المكتب.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "افتراضي (160px)",
+          "value": "default",
+          "key": "logo-width-default"
+        }
+      ],
+      "options": [
+        {
+          "label": "صغير (96px)",
+          "value": "small",
+          "key": "logo-width-small"
+        },
+        {
+          "label": "متوسط (128px)",
+          "value": "medium",
+          "key": "logo-width-medium"
+        },
+        {
+          "label": "افتراضي — FORME (160px)",
+          "value": "default",
+          "key": "logo-width-default"
+        },
+        {
+          "label": "كبير (200px)",
+          "value": "large",
+          "key": "logo-width-large"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_logo_width_mobile",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "حجم الشعار (الجوال)",
+      "description": "الحد الأقصى لعرض الشعار على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "افتراضي (120px)",
+          "value": "default",
+          "key": "logo-width-m-default"
+        }
+      ],
+      "options": [
+        {
+          "label": "صغير (72px)",
+          "value": "small",
+          "key": "logo-width-m-small"
+        },
+        {
+          "label": "متوسط (96px)",
+          "value": "medium",
+          "key": "logo-width-m-medium"
+        },
+        {
+          "label": "افتراضي — FORME (120px)",
+          "value": "default",
+          "key": "logo-width-m-default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_logo_dark",
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "شعار للوضع الداكن (اختياري)",
+      "description": "يظهر تلقائياً حين يكون نظام الألوان داكناً. اتركه فارغاً لاستخدام شعار المتجر الأصلي.",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_logo_transparent",
+      "type": "string",
+      "icon": "sicon-image",
+      "label": "شعار الرأس الشفاف (اختياري)",
+      "description": "يظهر تلقائياً حين يكون رأس الصفحة شفافاً فوق صورة البطل (العنصر الأول). الأولوية: هذا الشعار > شعار الوضع الداكن > الشعار الأصلي.",
+      "format": "image",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-menu",
+      "value": "عناصر القائمة",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
+      "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
+      "id": "enable_more_menu",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض روابط الصفحات في الشريط العلوي",
+      "description": "روابط الصفحات الهامة في الشريط العلوي. يظهر في تخطيط «شريط علوي وقائمة أفقية» فقط.",
+      "id": "important_links",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ],
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
+      "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
+      "id": "header_show_store_info",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
+      "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
+      "id": "header_store_info_home_only",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        },
+        {
+          "id": "header_show_store_info",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-scroll",
+      "value": "سلوك التمرير",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_scroll_desktop",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-move",
+      "label": "سلوك التمرير (سطح المكتب)",
+      "description": "يحدد كيف يتصرف رأس الصفحة عند التمرير على شاشات سطح المكتب.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "ثابت",
+          "value": "static",
+          "key": "scroll-desktop-static"
+        }
+      ],
+      "options": [
+        {
+          "label": "ثابت (الافتراضي) — لا يتثبت",
+          "value": "static",
+          "key": "scroll-desktop-static"
+        },
+        {
+          "label": "مثبّت — يبقى في أعلى الصفحة",
+          "value": "sticky",
+          "key": "scroll-desktop-sticky"
+        },
+        {
+          "label": "مضغوط — يصغر عند التمرير",
+          "value": "compact",
+          "key": "scroll-desktop-compact"
+        },
+        {
+          "label": "إخفاء ذكي — يختفي عند النزول ويعود عند الصعود",
+          "value": "smart-hide",
+          "key": "scroll-desktop-smart"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_scroll_mobile",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-move",
+      "label": "سلوك التمرير (الجوال)",
+      "description": "يحدد كيف يتصرف رأس الصفحة عند التمرير على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "ثابت",
+          "value": "static",
+          "key": "scroll-mobile-static"
+        }
+      ],
+      "options": [
+        {
+          "label": "ثابت (الافتراضي) — لا يتثبت",
+          "value": "static",
+          "key": "scroll-mobile-static"
+        },
+        {
+          "label": "مثبّت — يبقى في أعلى الصفحة",
+          "value": "sticky",
+          "key": "scroll-mobile-sticky"
+        },
+        {
+          "label": "مضغوط — يصغر عند التمرير",
+          "value": "compact",
+          "key": "scroll-mobile-compact"
+        },
+        {
+          "label": "إخفاء ذكي — يختفي عند النزول ويعود عند الصعود",
+          "value": "smart-hide",
+          "key": "scroll-mobile-smart-hide"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_show_shadow",
+      "type": "boolean",
+      "icon": "sicon-layers-01",
+      "label": "ظل سفلي لرأس الصفحة",
+      "description": "يضيف ظلاً خفيفاً أسفل رأس الصفحة عند التثبيت. لا يظهر في وضع الرأس الشفاف.",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-colours",
+      "value": "الألوان والحدود",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_scheme",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-color-palette",
+      "label": "نظام ألوان رأس الصفحة",
+      "description": "يتيح ضبط نظام الألوان في رأس الصفحة بشكل مستقل عن النمط العام.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "يرث النمط العام",
+          "value": "inherit",
+          "key": "header-scheme-inherit"
+        }
+      ],
+      "options": [
+        {
+          "label": "يرث النمط العام",
+          "value": "inherit",
+          "key": "header-scheme-inherit"
+        },
+        {
+          "label": "فاتح دائماً",
+          "value": "light",
+          "key": "header-scheme-light"
+        },
+        {
+          "label": "داكن دائماً",
+          "value": "dark",
+          "key": "header-scheme-dark"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_bg_color",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "لون خلفية رأس الصفحة (اختياري)",
+      "description": "لون مخصص لخلفية رأس الصفحة عند وجوده. اتركه فارغاً لاستخدام لون خلفية الصفحة. لا يظهر في وضع الرأس الشفاف.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_text_color",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "النص والأيقونات — الوضع الفاتح (اختياري)",
+      "description": "يُطبَّق على النصوص والأيقونات في رأس الصفحة بالوضع الفاتح. اتركه فارغاً لاشتقاق اللون تلقائياً من الخلفية.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_border_color",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "لون حدود الرأس (فاتح — اختياري)",
+      "description": "الخط الفاصل أسفل رأس الصفحة في الوضع الفاتح. اتركه فارغاً لاستخدام لون الحد الافتراضي.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_bg_color_dark",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "لون خلفية الرأس (داكن — اختياري)",
+      "description": "يطبَّق على خلفية رأس الصفحة حين يكون بالوضع الداكن. اتركه فارغاً لاستخدام خلفية النمط الداكن.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_text_color_dark",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "النص والأيقونات — الوضع الداكن (اختياري)",
+      "description": "يُطبَّق على النصوص والأيقونات في رأس الصفحة بالوضع الداكن. اتركه فارغاً لاشتقاق اللون تلقائياً من الخلفية.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_border_color_dark",
+      "type": "string",
+      "icon": "sicon-paint-bucket",
+      "label": "لون حدود الرأس (داكن — اختياري)",
+      "description": "الخط الفاصل أسفل رأس الصفحة في الوضع الداكن. اتركه فارغاً لاستخدام لون الحد الافتراضي.",
+      "format": "color",
+      "required": false,
+      "value": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-icons",
+      "value": "الأيقونات",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_cart_icon",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-bag",
+      "label": "أيقونة السلة",
+      "description": "أيقونة زر السلة في رأس الصفحة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "حقيبة (الافتراضي)",
+          "value": "bag",
+          "key": "cart-icon-bag"
+        }
+      ],
+      "options": [
+        {
+          "label": "حقيبة (الافتراضي)",
+          "value": "bag",
+          "key": "cart-icon-bag"
+        },
+        {
+          "label": "عربة تسوق",
+          "value": "cart",
+          "key": "cart-icon-cart"
+        },
+        {
+          "label": "سلة",
+          "value": "basket",
+          "key": "cart-icon-basket"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_icon_color",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-color-palette",
+      "label": "لون الأيقونات — الوضع الفاتح (اختياري)",
+      "description": "لون مستقل لأيقونات رأس الصفحة (القائمة، السلة، المفضلة، البحث) في الوضع الفاتح. اتركه فارغاً لمطابقة لون النص.",
+      "required": false,
+      "value": null,
+      "selected": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_icon_color_dark",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-color-palette",
+      "label": "لون الأيقونات — الوضع الداكن (اختياري)",
+      "description": "لون مستقل لأيقونات رأس الصفحة في الوضع الداكن. اتركه فارغاً لمطابقة لون النص.",
+      "required": false,
+      "value": null,
+      "selected": null,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-header-legacy",
+      "value": "الإعدادات التالية خاصة بالمتاجر التي أُنشئت قبل إصدار إعدادات رأس الصفحة المحدَّثة. لا حاجة لتعديلها إذا كنت تستخدم الإعدادات الجديدة أعلاه.",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_is_sticky",
+      "label": "تثبيت رأس الصفحة عند التمرير — توافق قديم",
+      "description": "للتوافق مع المتاجر القديمة. استخدم «سلوك التمرير» أعلاه بدلاً منه. لا يُقرأ هذا الإعداد إذا حُدِّد «سلوك التمرير».",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "شريط علوي داكن — توافق قديم",
+      "description": "للتوافق مع المتاجر القديمة. استخدم «مظهر رأس الصفحة» أعلاه بدلاً منه.",
+      "id": "topnav_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-header"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-nav",
+      "value": "التنقل والجوال"
+    },
+    {
+      "id": "mobile_bottom_nav",
+      "label": "شريط التنقل السفلي في الجوال",
+      "description": "يعرض شريط تنقل ثابتاً في أسفل الشاشة على الأجهزة المحمولة (الرئيسية · الفئات · البحث · السلة · الحساب). عند تعطيله يعود التنقل إلى القائمة في رأس الصفحة.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "mobile_bottom_nav_categories",
+      "label": "عرض تبويب الفئات في شريط التنقل السفلي",
+      "description": "يظهر فقط عند تفعيل شريط التنقل السفلي.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ],
+      "conditions": [
+        {
+          "id": "mobile_bottom_nav",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "mobile_header_menu_btn",
+      "label": "عرض زر القائمة في رأس الصفحة على الجوال",
+      "description": "يتيح الوصول للقائمة مباشرةً من رأس الصفحة. يُنصح بتفعيله عند تعطيل شريط التنقل السفلي.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-nav"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-announcement",
+      "value": "شريط الإعلانات"
+    },
+    {
+      "id": "announcement_is_dark",
+      "label": "الشريط الإعلاني داكن",
+      "description": "للأشرطة الإعلانية التي لم تُحدَّد لها ألوان في لوحة التحكم.",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-announcement"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-product-cards",
+      "value": "بطاقات المنتجات"
+    },
+    {
       "id": "product_card_layout",
       "type": "items",
       "format": "dropdown-list",
@@ -105,306 +1136,36 @@
           "value": "portrait",
           "key": "product-card-img-ratio-portrait"
         }
+      ],
+      "conditions": [
+        {
+          "id": "product_card_layout",
+          "operation": "=",
+          "value": "vertical"
+        }
       ]
     },
     {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
+      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
+      "id": "notify_when_available_in_card",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
       "type": "static",
-      "id": "static-line0",
-      "format": "line"
+      "format": "line",
+      "id": "sect-line-product-cards"
     },
     {
       "type": "static",
       "format": "title",
-      "id": "static-label2",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات رأس الصفحة</h6></div>",
-      "variant": "h6",
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "header_layout",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-layout-01",
-      "label": "تخطيط رأس الصفحة",
-      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
-      "source": "Manual",
-      "required": true,
-      "selected": [
-        {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
-        }
-      ],
-      "options": [
-        {
-          "label": "المبسّط (Lite)",
-          "value": "lite",
-          "key": "header-layout-lite"
-        },
-        {
-          "label": "الافتراضي (Default)",
-          "value": "default",
-          "key": "header-layout-default"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
-      "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
-      "id": "enable_more_menu",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "default"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
-      "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
-      "id": "header_show_store_info",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "lite"
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
-      "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
-      "id": "header_store_info_home_only",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "conditions": [
-        {
-          "id": "header_layout",
-          "operation": "=",
-          "value": "lite"
-        },
-        {
-          "id": "header_show_store_info",
-          "operation": "=",
-          "value": true
-        }
-      ],
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "header_is_sticky",
-      "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
-      "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "mobile_bottom_nav",
-      "label": "شريط التنقل السفلي في الجوال",
-      "description": "يعرض شريط تنقل ثابتاً في أسفل الشاشة على الأجهزة المحمولة (الرئيسية · الفئات · البحث · السلة · الحساب). عند تعطيله يعود التنقل إلى القائمة في رأس الصفحة.",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "id": "mobile_bottom_nav_categories",
-      "label": "عرض تبويب الفئات في شريط التنقل السفلي",
-      "description": "يظهر فقط عند تفعيل شريط التنقل السفلي.",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "header"
-      ],
-      "conditions": [
-        {
-          "id": "mobile_bottom_nav",
-          "operation": "=",
-          "value": true
-        }
-      ]
-    },
-    {
-      "id": "mobile_header_menu_btn",
-      "label": "عرض زر القائمة في رأس الصفحة على الجوال",
-      "description": "يتيح الوصول للقائمة مباشرةً من رأس الصفحة. يُنصح بتفعيله عند تعطيل شريط التنقل السفلي.",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "شريط علوي داكن",
-      "description": null,
-      "id": "topnav_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "عرض روابط الصفحات الهامة في الشريط العلوي",
-      "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
-      "id": "important_links",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true,
-      "groups": [
-        "header"
-      ]
-    },
-    {
-      "type": "static",
-      "id": "static-line1",
-      "format": "line"
-    },
-    {
-      "id": "squar_photo_bg_image_size",
-      "type": "items",
-      "format": "dropdown-list",
-      "label": "طريقة عرض الصور في قسم قائمة عناصر ",
-      "description": null,
-      "labelHTML": null,
-      "icon": "sicon-list",
-      "selected": [
-        {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
-        }
-      ],
-      "options": [
-        {
-          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
-          "value": "cover",
-          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
-        },
-        {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
-        }
-      ],
-      "source": "Manual",
-      "required": true
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "وضع عمودي للمنتجات في مربع المنتجات الثابتة في الصفحة الرئيسية",
-      "description": null,
-      "id": "vertical_fixed_products",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false
-    },
-    {
-      "type": "boolean",
-      "id": "is_more_button_enabled",
-      "label": "عرض (زر الكل) في الصفحة الرئيسية",
-      "format": "switch"
-    },
-    {
-      "type": "static",
-      "id": "static-line3",
-      "format": "line"
-    },
-    {
-      "type": "static",
-      "format": "title",
-      "id": "static-label4",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات أسفل الصفحة</h6></div>",
-      "variant": "h6",
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "الوضع الداكن",
-      "description": null,
-      "id": "footer_is_dark",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": false,
-      "groups": [
-        "footer"
-      ]
-    },
-    {
-      "type": "static",
-      "id": "static-line5",
-      "format": "line"
-    },
-    {
-      "type": "static",
-      "format": "title",
-      "id": "static-label6",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
-      "variant": "h6"
+      "id": "sect-title-product-page",
+      "value": "صفحة المنتج"
     },
     {
       "type": "boolean",
@@ -420,35 +1181,54 @@
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
-      "label": "إظهار مسار التنقل في صفحة قائمة المنتجات",
+      "label": "اظهار الوسوم",
       "description": null,
-      "id": "product_index_show_breadcrumbs",
+      "id": "show_tags",
       "format": "switch",
       "required": false,
       "value": true,
       "selected": true
     },
     {
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "label": "تفعيل إشعار الإضافة للسلة المحسن",
+      "id": "slider_background_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "عرض صور معرض المنتج",
       "description": null,
-      "id": "enable_add_product_toast",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+        }
+      ],
+      "options": [
+        {
+          "label": "ملء الإطار",
+          "value": "cover",
+          "key": "slider-cover"
+        },
+        {
+          "label": "إظهار الصورة كاملة",
+          "value": "contain",
+          "key": "slider-contain"
+        }
+      ],
+      "source": "Manual",
+      "required": true
     },
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
-      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
-      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
-      "id": "notify_when_available_in_card",
+      "label": "تكبير صور المنتج عند النقر",
+      "description": "يفتح الصورة في عارض ملء الشاشة عند النقر عليها لرؤية التفاصيل.",
+      "id": "imageZoom",
       "format": "switch",
       "required": false,
-      "value": true,
-      "selected": true
+      "value": false,
+      "selected": false
     },
     {
       "type": "boolean",
@@ -473,21 +1253,65 @@
       "selected": true
     },
     {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-product-page"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-listings",
+      "value": "صفحات القوائم والفئات"
+    },
+    {
       "type": "boolean",
       "icon": "sicon-toggle-off",
-      "label": "اظهار الوسوم",
+      "label": "إظهار مسار التنقل في صفحة قائمة المنتجات",
       "description": null,
-      "id": "show_tags",
+      "id": "product_index_show_breadcrumbs",
       "format": "switch",
       "required": false,
       "value": true,
       "selected": true
     },
     {
-      "id": "slider_background_size",
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-listings"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-cart",
+      "value": "السلة وتجربة الشراء"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل إشعار الإضافة للسلة المحسن",
+      "description": null,
+      "id": "enable_add_product_toast",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "sect-line-cart"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-home-blocks",
+      "value": "أقسام الصفحة الرئيسية الجاهزة"
+    },
+    {
+      "id": "squar_photo_bg_image_size",
       "type": "items",
       "format": "dropdown-list",
-      "label": "طريقة عرض الصور في سليدر صور المنتج",
+      "label": "عرض الصور في قسم الصور المربعة",
       "description": null,
       "labelHTML": null,
       "icon": "sicon-list",
@@ -495,19 +1319,19 @@
         {
           "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
           "value": "contain",
-          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
         }
       ],
       "options": [
         {
-          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "label": "ملء الإطار",
           "value": "cover",
-          "key": "e9c8ea8f-c5c6-438e-9d45-3bce269afde4"
+          "key": "squar-cover"
         },
         {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "label": "إظهار الصورة كاملة",
           "value": "contain",
-          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+          "key": "squar-contain"
         }
       ],
       "source": "Manual",
@@ -516,208 +1340,36 @@
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
-      "label": "تكبير الصور في سليدر صور المنتج",
-      "description": "هذه الخاصية تمكنك من تكبير الصورة لتسهل رؤية المزيد من التفاصيل بها",
-      "id": "imageZoom",
+      "label": "بطاقات عمودية في قسم المنتجات الثابتة",
+      "description": "يعرض المنتجات بشكل عمودي في قسم المنتجات الثابتة بالصفحة الرئيسية.",
+      "id": "vertical_fixed_products",
       "format": "switch",
       "required": false,
       "value": false,
       "selected": false
     },
     {
+      "type": "boolean",
+      "id": "is_more_button_enabled",
+      "label": "إظهار «عرض الكل» في قسم العلامات التجارية",
+      "format": "switch",
+      "description": "يضيف رابط «عرض الكل» في أسفل قسم العلامات التجارية بالصفحة الرئيسية.",
+      "value": false,
+      "selected": false
+    },
+    {
       "type": "static",
-      "id": "static-line-forme-colours",
-      "format": "line"
+      "format": "line",
+      "id": "sect-line-home-blocks"
     },
     {
       "type": "static",
       "format": "title",
-      "id": "static-label-forme-colours",
-      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> ألوان FORME</h6></div>",
-      "variant": "h6"
-    },
-    {
-      "id": "forme_palette",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-color-palette",
-      "label": "لوحة الألوان",
-      "description": "ست لوحات جاهزة، أو «مخصص» لاختيار ألوانك. تبقى النصوص والأزرار مقروءة في الأقسام الفاتحة والداكنة.",
-      "source": "Manual",
-      "required": true,
-      "selected": [
-        {
-          "label": "زيتوني (الافتراضي)",
-          "value": "olive",
-          "key": "forme-palette-olive"
-        }
-      ],
-      "options": [
-        {
-          "label": "أحادي اللون",
-          "description": "أبيض وأسود — أناقة كلاسيكية بلا لون",
-          "value": "monochrome",
-          "key": "forme-palette-monochrome"
-        },
-        {
-          "label": "غابة",
-          "description": "أخضر داكن وأبيض — طبيعي وهادئ",
-          "value": "forest",
-          "key": "forme-palette-forest"
-        },
-        {
-          "label": "فخامة",
-          "description": "بني دافئ وكريمي — راقٍ وأنيق",
-          "value": "luxury",
-          "key": "forme-palette-luxury"
-        },
-        {
-          "label": "محيط",
-          "description": "أزرق بحري وأبيض — منعش وحيوي",
-          "value": "ocean",
-          "key": "forme-palette-ocean"
-        },
-        {
-          "label": "زهري",
-          "description": "وردي عميق وكريمي — أنثوي ودافئ",
-          "value": "bloom",
-          "key": "forme-palette-bloom"
-        },
-        {
-          "label": "زيتوني (الافتراضي)",
-          "description": "زيتوني طبيعي وبيج — متوازن ومميز",
-          "value": "olive",
-          "key": "forme-palette-olive"
-        },
-        {
-          "label": "مخصص",
-          "description": "اختر ألوانك من الحقول أدناه؛ يعدّل FORME التباين تلقائيًا",
-          "value": "custom",
-          "key": "forme-palette-custom"
-        }
+      "id": "sect-title-footer",
+      "value": "تذييل الصفحة",
+      "groups": [
+        "footer"
       ]
-    },
-    {
-      "id": "forme_accent_source",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-color-palette",
-      "label": "اللون المميز (الأزرار والروابط)",
-      "description": "لون اللوحة المختارة، أو اللون الأساسي للمتجر كما في لوحة التحكم. يُحسب لون النص فوقه تلقائيًا.",
-      "source": "Manual",
-      "required": true,
-      "selected": [
-        {
-          "label": "لون لوحة FORME (الافتراضي)",
-          "value": "palette",
-          "key": "forme-accent-source-palette"
-        }
-      ],
-      "options": [
-        {
-          "label": "لون لوحة FORME (الافتراضي)",
-          "value": "palette",
-          "key": "forme-accent-source-palette"
-        },
-        {
-          "label": "اللون الأساسي للمتجر من لوحة التحكم",
-          "value": "store",
-          "key": "forme-accent-source-store"
-        }
-      ]
-    },
-    {
-      "type": "string",
-      "icon": "sicon-color-palette",
-      "label": "لون الخلفية",
-      "id": "forme_color_background",
-      "format": "color",
-      "required": false,
-      "value": "#F7F6F2",
-      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
-    },
-    {
-      "type": "string",
-      "icon": "sicon-color-palette",
-      "label": "لون الأسطح والبطاقات",
-      "id": "forme_color_surface",
-      "format": "color",
-      "required": false,
-      "value": "#EEEDE9",
-      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
-    },
-    {
-      "type": "string",
-      "icon": "sicon-color-palette",
-      "label": "لون النص الأساسي",
-      "id": "forme_color_text",
-      "format": "color",
-      "required": false,
-      "value": "#171717",
-      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
-    },
-    {
-      "type": "string",
-      "icon": "sicon-color-palette",
-      "label": "لون النص الثانوي",
-      "id": "forme_color_muted",
-      "format": "color",
-      "required": false,
-      "value": "#5B5B52",
-      "description": "يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
-    },
-    {
-      "type": "string",
-      "icon": "sicon-color-palette",
-      "label": "اللون المميز المخصص",
-      "id": "forme_color_accent",
-      "format": "color",
-      "required": false,
-      "value": "#565A42",
-      "description": "يُستخدم مع «لون لوحة FORME» في إعداد اللون المميز. يُطبَّق فقط عند اختيار «مخصص» في لوحة الألوان. يعدّل FORME ألوان النصوص تلقائيًا لتبقى مقروءة."
-    },
-    {
-      "id": "announcement_is_dark",
-      "label": "الشريط الإعلاني داكن",
-      "description": "للأشرطة الإعلانية التي لم تُحدَّد لها ألوان في لوحة التحكم.",
-      "type": "boolean",
-      "icon": "sicon-toggle-off",
-      "format": "switch",
-      "required": false,
-      "value": true,
-      "selected": true
-    },
-    {
-      "id": "forme_default_scheme",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-color-palette",
-      "label": "النمط الافتراضي للصفحة",
-      "description": "يحدد مظهر المتجر الافتراضي لجميع الزوار. يمكن تجاوزه لرأس الصفحة وتذييلها باستقلالية.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "فاتح", "value": "light", "key": "forme-scheme-light" }],
-      "options": [
-        { "label": "فاتح", "value": "light", "key": "forme-scheme-light" },
-        { "label": "داكن", "value": "dark", "key": "forme-scheme-dark" }
-      ]
-    },
-    {
-      "id": "header_scheme",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-color-palette",
-      "label": "نظام ألوان رأس الصفحة",
-      "description": "يتيح ضبط نظام الألوان في رأس الصفحة بشكل مستقل عن النمط العام.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "header-scheme-inherit" }],
-      "options": [
-        { "label": "يرث النمط العام", "value": "inherit", "key": "header-scheme-inherit" },
-        { "label": "فاتح دائماً", "value": "light", "key": "header-scheme-light" },
-        { "label": "داكن دائماً", "value": "dark", "key": "header-scheme-dark" }
-      ],
-      "groups": ["header"]
     },
     {
       "id": "footer_scheme",
@@ -728,270 +1380,70 @@
       "description": "يتيح ضبط نظام الألوان في تذييل الصفحة بشكل مستقل عن النمط العام.",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "footer-scheme-inherit" }],
-      "options": [
-        { "label": "يرث النمط العام", "value": "inherit", "key": "footer-scheme-inherit" },
-        { "label": "فاتح دائماً", "value": "light", "key": "footer-scheme-light" },
-        { "label": "داكن دائماً", "value": "dark", "key": "footer-scheme-dark" }
+      "selected": [
+        {
+          "label": "يرث النمط العام",
+          "value": "inherit",
+          "key": "footer-scheme-inherit"
+        }
       ],
-      "groups": ["footer"]
+      "options": [
+        {
+          "label": "يرث النمط العام",
+          "value": "inherit",
+          "key": "footer-scheme-inherit"
+        },
+        {
+          "label": "فاتح دائماً",
+          "value": "light",
+          "key": "footer-scheme-light"
+        },
+        {
+          "label": "داكن دائماً",
+          "value": "dark",
+          "key": "footer-scheme-dark"
+        }
+      ],
+      "groups": [
+        "footer"
+      ]
     },
     {
       "id": "footer_show_watermark",
       "type": "boolean",
       "icon": "sicon-layers-01",
-      "label": "إظهار علامة FORME المائية في أسفل الصفحة",
-      "description": "الكلمة الكبيرة FORME في أسفل الصفحة. عند التعطيل لا تترك مساحة فارغة.",
+      "label": "إظهار اسم المتجر الكبير في التذييل",
+      "description": "الكتابة الكبيرة باسم متجرك في أسفل الصفحة. عند التعطيل لا تُترك مساحة فارغة.",
       "format": "switch",
       "required": false,
       "value": true,
       "selected": true,
-      "groups": ["footer"]
-    },
-    {
-      "id": "forme_border_radius",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-layout-01",
-      "label": "زوايا العناصر",
-      "description": "يطبَّق على البطاقات والأزرار والحقول وعناصر التخطيط. لا يؤثر على الأيقونات الدائرية والشارات والصور المستديرة.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "ناعمة خفيفة — FORME (2px)", "value": "subtle", "key": "forme-radius-subtle" }],
-      "options": [
-        { "label": "حادة (0px)", "value": "sharp", "key": "forme-radius-sharp" },
-        { "label": "ناعمة خفيفة — الافتراضي FORME (2px)", "value": "subtle", "key": "forme-radius-subtle" },
-        { "label": "ناعمة (4px)", "value": "soft", "key": "forme-radius-soft" },
-        { "label": "مدوّرة (8px)", "value": "rounded", "key": "forme-radius-rounded" },
-        { "label": "إضافية (16px)", "value": "extra-rounded", "key": "forme-radius-extra" }
+      "groups": [
+        "footer"
       ]
     },
     {
-      "id": "forme_section_spacing",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-layout-01",
-      "label": "المسافة بين الأقسام",
-      "description": "المسافة الرأسية بين أقسام الصفحة الرئيسية. لا تؤثر على رأس الصفحة أو تذييلها.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "افتراضي", "value": "default", "key": "forme-spacing-default" }],
-      "options": [
-        { "label": "متراص (80px)", "value": "compact", "key": "forme-spacing-compact" },
-        { "label": "افتراضي — FORME (112px)", "value": "default", "key": "forme-spacing-default" },
-        { "label": "مريح (144px)", "value": "spacious", "key": "forme-spacing-spacious" }
+      "type": "static",
+      "format": "description",
+      "id": "sect-desc-footer-legacy",
+      "value": "الإعداد التالي خاص بالمتاجر التي أُنشئت قبل إضافة إعداد «مظهر التذييل». لا حاجة لتعديله إذا كنت تستخدم الإعداد الجديد أعلاه.",
+      "groups": [
+        "footer"
       ]
     },
     {
-      "id": "forme_animations",
       "type": "boolean",
-      "icon": "sicon-move",
-      "label": "تفعيل الحركات والانتقالات",
-      "description": "عند التعطيل تُزال جميع تأثيرات الحركة من القالب. مفيد لتحسين الأداء أو تجربة الزوار الذين يفضلون تقليل الحركة.",
+      "icon": "sicon-toggle-off",
+      "label": "تذييل داكن — توافق قديم",
+      "description": "للتوافق مع المتاجر القديمة. استخدم «مظهر التذييل» أعلاه بدلاً منه.",
+      "id": "footer_is_dark",
       "format": "switch",
       "required": false,
       "value": true,
-      "selected": true
-    },
-    {
-      "id": "header_logo_width",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-image",
-      "label": "حجم الشعار (سطح المكتب)",
-      "description": "الحد الأقصى لعرض الشعار على شاشات سطح المكتب.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "افتراضي (160px)", "value": "default", "key": "logo-width-default" }],
-      "options": [
-        { "label": "صغير (96px)", "value": "small", "key": "logo-width-small" },
-        { "label": "متوسط (128px)", "value": "medium", "key": "logo-width-medium" },
-        { "label": "افتراضي — FORME (160px)", "value": "default", "key": "logo-width-default" },
-        { "label": "كبير (200px)", "value": "large", "key": "logo-width-large" }
-      ],
-      "groups": ["header"]
-    },
-    {
-      "id": "header_logo_width_mobile",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-image",
-      "label": "حجم الشعار (الجوال)",
-      "description": "الحد الأقصى لعرض الشعار على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "افتراضي (120px)", "value": "default", "key": "logo-width-m-default" }],
-      "options": [
-        { "label": "صغير (72px)", "value": "small", "key": "logo-width-m-small" },
-        { "label": "متوسط (96px)", "value": "medium", "key": "logo-width-m-medium" },
-        { "label": "افتراضي — FORME (120px)", "value": "default", "key": "logo-width-m-default" }
-      ],
-      "groups": ["header"]
-    },
-    {
-      "id": "header_logo_dark",
-      "type": "string",
-      "icon": "sicon-image",
-      "label": "شعار للوضع الداكن (اختياري)",
-      "description": "يظهر تلقائياً حين يكون نظام الألوان داكناً. اتركه فارغاً لاستخدام شعار المتجر الأصلي.",
-      "format": "image",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_logo_transparent",
-      "type": "string",
-      "icon": "sicon-image",
-      "label": "شعار الرأس الشفاف (اختياري)",
-      "description": "يظهر تلقائياً حين يكون رأس الصفحة شفافاً فوق صورة البطل (العنصر الأول). الأولوية: هذا الشعار > شعار الوضع الداكن > الشعار الأصلي.",
-      "format": "image",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_scroll_desktop",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-move",
-      "label": "سلوك التمرير (سطح المكتب)",
-      "description": "يحدد كيف يتصرف رأس الصفحة عند التمرير على شاشات سطح المكتب.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "ثابت", "value": "static", "key": "scroll-desktop-static" }],
-      "options": [
-        { "label": "ثابت (الافتراضي) — لا يتثبت", "value": "static", "key": "scroll-desktop-static" },
-        { "label": "مثبّت — يبقى في أعلى الصفحة", "value": "sticky", "key": "scroll-desktop-sticky" },
-        { "label": "مضغوط — يصغر عند التمرير", "value": "compact", "key": "scroll-desktop-compact" },
-        { "label": "إخفاء ذكي — يختفي عند النزول ويعود عند الصعود", "value": "smart-hide", "key": "scroll-desktop-smart" }
-      ],
-      "groups": ["header"]
-    },
-    {
-      "id": "header_scroll_mobile",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-move",
-      "label": "سلوك التمرير (الجوال)",
-      "description": "يحدد كيف يتصرف رأس الصفحة عند التمرير على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "ثابت", "value": "static", "key": "scroll-mobile-static" }],
-      "options": [
-        { "label": "ثابت (الافتراضي) — لا يتثبت", "value": "static", "key": "scroll-mobile-static" },
-        { "label": "مثبّت — يبقى في أعلى الصفحة", "value": "sticky", "key": "scroll-mobile-sticky" },
-        { "label": "مضغوط — يصغر عند التمرير", "value": "compact", "key": "scroll-mobile-compact" },
-        { "label": "إخفاء ذكي — يختفي عند النزول ويعود عند الصعود", "value": "smart-hide", "key": "scroll-mobile-smart-hide" }
-      ],
-      "groups": ["header"]
-    },
-    {
-      "id": "header_full_width",
-      "type": "boolean",
-      "icon": "sicon-layout-01",
-      "label": "رأس الصفحة بعرض الشاشة الكاملة",
-      "description": "عند التفعيل يمتد رأس الصفحة من حافة إلى حافة بدلاً من الحاوية المقيدة بالعرض الأقصى.",
-      "format": "switch",
-      "required": false,
-      "value": false,
       "selected": false,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_bg_color",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون خلفية رأس الصفحة (اختياري)",
-      "description": "لون مخصص لخلفية رأس الصفحة عند وجوده. اتركه فارغاً لاستخدام لون خلفية الصفحة. لا يظهر في وضع الرأس الشفاف.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_text_color",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون نصوص وأيقونات الرأس (فاتح — اختياري)",
-      "description": "يطبَّق على النصوص والأيقونات في رأس الصفحة حين يكون بالوضع الفاتح. اتركه فارغاً لاشتقاق اللون تلقائياً حسب خلفية الرأس.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_border_color",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون حدود الرأس (فاتح — اختياري)",
-      "description": "الخط الفاصل أسفل رأس الصفحة في الوضع الفاتح. اتركه فارغاً لاستخدام لون الحد الافتراضي.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_bg_color_dark",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون خلفية الرأس (داكن — اختياري)",
-      "description": "يطبَّق على خلفية رأس الصفحة حين يكون بالوضع الداكن. اتركه فارغاً لاستخدام خلفية النمط الداكن.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_text_color_dark",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون نصوص وأيقونات الرأس (داكن — اختياري)",
-      "description": "يطبَّق على النصوص والأيقونات في رأس الصفحة حين يكون بالوضع الداكن. اتركه فارغاً لاشتقاق اللون تلقائياً.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_border_color_dark",
-      "type": "string",
-      "icon": "sicon-paint-bucket",
-      "label": "لون حدود الرأس (داكن — اختياري)",
-      "description": "الخط الفاصل أسفل رأس الصفحة في الوضع الداكن. اتركه فارغاً لاستخدام لون الحد الافتراضي.",
-      "format": "color",
-      "required": false,
-      "value": null,
-      "groups": ["header"]
-    },
-    {
-      "id": "header_cart_icon",
-      "type": "items",
-      "format": "dropdown-list",
-      "icon": "sicon-bag",
-      "label": "أيقونة السلة",
-      "description": "أيقونة زر السلة في رأس الصفحة.",
-      "source": "Manual",
-      "required": true,
-      "selected": [{ "label": "حقيبة (الافتراضي)", "value": "bag", "key": "cart-icon-bag" }],
-      "options": [
-        { "label": "حقيبة (الافتراضي)", "value": "bag", "key": "cart-icon-bag" },
-        { "label": "عربة تسوق", "value": "cart", "key": "cart-icon-cart" },
-        { "label": "سلة", "value": "basket", "key": "cart-icon-basket" }
-      ],
-      "groups": ["header"]
-    },
-    {
-      "id": "header_show_shadow",
-      "type": "boolean",
-      "icon": "sicon-layers-01",
-      "label": "ظل سفلي لرأس الصفحة",
-      "description": "يضيف ظلاً خفيفاً أسفل رأس الصفحة عند التثبيت. لا يظهر في وضع الرأس الشفاف.",
-      "format": "switch",
-      "required": false,
-      "value": false,
-      "selected": false,
-      "groups": ["header"]
+      "groups": [
+        "footer"
+      ]
     }
   ],
   "components": [
@@ -4078,7 +4530,10 @@
     },
     {
       "key": "ed14c3f4-f358-4b71-aa64-dea5d9a7cad5",
-      "title": { "en": "Lookbook", "ar": "لوك بوك" },
+      "title": {
+        "en": "Lookbook",
+        "ar": "لوك بوك"
+      },
       "icon": "sicon-image",
       "path": "home.forme-lookbook",
       "is_default": false,
@@ -4171,9 +4626,21 @@
           "maxLength": 5,
           "item_label": "نقطة",
           "value": [
-            { "items.product": null, "items.x": 44, "items.y": 24 },
-            { "items.product": null, "items.x": 66, "items.y": 48 },
-            { "items.product": null, "items.x": 47, "items.y": 84 }
+            {
+              "items.product": null,
+              "items.x": 44,
+              "items.y": 24
+            },
+            {
+              "items.product": null,
+              "items.x": 66,
+              "items.y": 48
+            },
+            {
+              "items.product": null,
+              "items.x": 47,
+              "items.y": 84
+            }
           ],
           "fields": [
             {

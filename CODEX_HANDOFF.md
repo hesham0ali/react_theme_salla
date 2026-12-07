@@ -1,19 +1,19 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-06 (session 9 — 010 Theme Settings Phases 7–9)
+**Updated:** 2026-12-07 (session 10 — 010 UX Remediation)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** pending (see git log)
 **Push status:** pending
-**Working tree:** has uncommitted changes (session 9 work)
+**Working tree:** has uncommitted changes (session 10 work)
 
 ---
 
-## Automated check results (session 9 — 010 Phases 7–9, 2026-12-06)
+## Automated check results (session 10 — 010 UX Remediation, 2026-12-07)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1139/1139 across 82 files (+66 new tests) |
+| `pnpm test` | ✓ 1148/1148 across 82 files (+9 new tests) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
@@ -65,6 +65,33 @@
 - **docs/merchant-customization-audit.md**: Phase 010 note added
 - **CODEX_HANDOFF.md**: this document
 - **specs/010-theme-settings/tasks.md**: browser QA tasks T048/T049 remain pending (need `pnpm dev`)
+
+### UX Remediation (010 follow-up): ✅ complete (session 10)
+
+**Batch 1 — Manifest organization:**
+- `twilight.json` completely reorganized into 11 merchant-facing categories (86 entries: 57 functional + 29 static)
+- Inline HTML removed from static entries → plain `static/title`, `static/description`, `static/line`
+- 5 new conditional visibility rules: `forme_color_*` fields conditioned on `forme_palette=custom`; `forme_color_accent` also on `forme_accent_source=palette`; `important_links` conditioned on `header_layout=default`; `product_card_img_ratio` conditioned on `product_card_layout=vertical`
+- Arabic labels/descriptions improved throughout (see architecture doc Appendix A)
+- Legacy settings (`header_is_sticky`, `topnav_is_dark`, `footer_is_dark`) kept visible at section ends with compatibility notes
+
+**Batch 2 — Legacy hiding conclusion:**
+- No safe, documented mechanism exists for hiding legacy boolean settings without risking value loss
+- Kept visible with descriptive legacy labels and static/description explanatory notes
+
+**Batch 3 — Independent icon colors:**
+- NEW `header_icon_color` (light) + `header_icon_color_dark` (dark) added to twilight.json, formePalette.ts, header.scss
+- CSS tokens `--forme-header-icon` and `--forme-header-icon-dark` output by `formeLayoutCss()`
+- header.scss: new rules targeting `.header-action svg` stroke and `i` color within the bar
+- Fallback: unset token → `currentColor` → inherits text color → zero change for existing stores
+- 5 new tests in `tests/lib/formePalette.test.ts`
+- Contract updated in `specs/010-theme-settings/contracts/theme-settings-010.md`
+
+**Batch 4 — imageZoom restoration:**
+- `ProductGallery.tsx`: reads `theme.settings?.imageZoom === true`; gates `fslightbox` load; renders slides as `<div>` (no zoom) or `<a data-fslightbox>` (zoom on)
+- Native app gallery unaffected (uses `onClickCapture` path)
+- 4 new tests; existing tests updated with `beforeEach` to set `imageZoom=true` where fslightbox behavior is tested
+- Contract updated in `specs/010-theme-settings/contracts/theme-settings-010.md`
 
 ## Browser-only QA tasks outstanding for 010
 

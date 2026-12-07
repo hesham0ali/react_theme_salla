@@ -1380,6 +1380,31 @@ body.colour-mode-dark .site-header__bar,
   }
 }
 
+/* Independent icon colour — light/default scheme.
+   Falls back through currentColor (which is the bar's text colour) when unset,
+   preserving the pre-010-UX behaviour with zero change for existing stores. */
+.site-header__bar .header-action {
+  svg:not(.s-user-menu-dropdown-item *) {
+    stroke: var(--forme-header-icon, currentColor);
+  }
+
+  i:not(.s-user-menu-dropdown-item *) {
+    color: var(--forme-header-icon, currentColor);
+  }
+}
+
+/* Independent icon colour — dark scheme */
+body.colour-mode-dark .site-header__bar .header-action,
+.forme-scheme-dark .site-header__bar .header-action {
+  svg:not(.s-user-menu-dropdown-item *) {
+    stroke: var(--forme-header-icon-dark, currentColor);
+  }
+
+  i:not(.s-user-menu-dropdown-item *) {
+    color: var(--forme-header-icon-dark, currentColor);
+  }
+}
+
 /* Full-width header */
 body.header-full-width .site-header__bar-inner {
   max-width: none;

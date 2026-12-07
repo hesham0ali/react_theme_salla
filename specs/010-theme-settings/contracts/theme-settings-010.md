@@ -112,6 +112,31 @@
 - Default: `false`
 - Effect: Body class `header-shadow`. Applied only on sticky+solid state.
 
+### `header_icon_color` (color, optional, group: header) — UX remediation addition
+- Default: null (falls back through CSS cascade to effective text colour)
+- Effect: CSS token `--forme-header-icon` via `formeLayoutCss()`. Applied to SVG stroke and sicon `color` on `.header-action` elements in `header.scss`.
+- Fallback chain: `--forme-header-icon` → `currentColor` (inherits from bar `color` = `--forme-header-text`) → `--forme-text`.
+- Transparent header state is exempt (no token override there).
+
+### `header_icon_color_dark` (color, optional, group: header) — UX remediation addition
+- Default: null (falls back through CSS cascade to effective dark text colour)
+- Effect: CSS token `--forme-header-icon-dark`. Applied under `.forme-scheme-dark` and `body.colour-mode-dark` contexts.
+- Same fallback chain as `header_icon_color` in dark context.
+- Both light and dark icon tokens are independent and optional; either can be set without the other.
+
+---
+
+## Restored Existing Setting (UX remediation)
+
+### `imageZoom` (boolean switch) — consumer restored
+- Default: `false`
+- Effect: Controls whether `fslightbox` loads and whether image slides render as `<a data-fslightbox>` links.
+  When `false` (default), images render as `<div>` elements — no fullscreen viewer. When `true`, clicks open the
+  fsLightbox fullscreen viewer.
+- Native app behavior is not affected: `salla.mobile.openGallery` runs via `onClickCapture` regardless of this setting.
+- Note: The setting existed before this remediation but had no consumer in `ProductGallery.tsx`. This contract
+  entry records the corrected behavior.
+
 ---
 
 ## New Footer Setting (Phase 3)

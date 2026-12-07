@@ -1,15 +1,24 @@
 # FORME — Global Theme Settings Architecture
 
-**Status:** ✅ Implementation complete — all 23 settings live across Phases 1–7.
+**Status:** 010 storefront behavior complete; merchant settings UX remediation proposed and awaiting approval.
 **Date:** 2026-12-06
 **Branch:** `001-storefront-foundation`
 **Last implementation commit:** see CODEX_HANDOFF.md
 **Automated test baseline:** 1139 / 1139 passing (82 test files)
 **Related document:** `docs/merchant-customization-audit.md` (full field-level audit, 2026-12-05)
+**UX follow-up:** `specs/010-theme-settings/ux-remediation-plan.md` (post-implementation independent review)
 
 ---
 
 ## 1. Executive Summary
+
+> **Post-implementation review (2026-12-06):** The implementation is functionally complete, but
+> this document's earlier category proposal overestimated editor capabilities and undercounted the
+> current manifest. The authoritative UX remediation proposal is now
+> `specs/010-theme-settings/ux-remediation-plan.md`. It inventories all **55 functional global
+> settings plus 9 static entries**, distinguishes production dashboard support from the local 1.0.228
+> editor, and defines an ordered, backward-compatible information architecture. No implementation
+> change is authorized by that plan.
 
 This document is the authoritative architectural reference for FORME's merchant customization
 system. It sits above the per-component audit (`merchant-customization-audit.md`) and governs:
@@ -19,13 +28,13 @@ system. It sits above the per-component audit (`merchant-customization-audit.md`
 - The naming, inheritance, and ordering conventions for all settings
 - Pending product decisions that must be approved before any implementation begins
 
-**Current state:** 33 functional global settings + 9 static dividers + ~37 component-level
-fields across 3 FORME custom blocks (Hero, Shop by Category, New Arrivals). The color system is
-architecturally complete. The layout token system (spacing, radius, logo size) and several
-Header controls are the main gaps before Marketplace submission.
+**Current state:** 55 functional global settings + 9 static entries. The settings are functionally
+available but are ordered by implementation history rather than merchant task. The installed local
+editor drops static entries and renders colour fields as text, so it cannot be treated as a pixel-
+accurate representation of the production merchant editor.
 
-**Scope of this phase:** Global settings architecture + Header category in full detail.
-Subsequent phases will cover Footer, Product Card, Product Page, and remaining blocks.
+**Current planning scope:** Settings UX and information architecture only. Application code,
+`twilight.json`, engine code, and commits remain frozen until the follow-up is approved.
 
 ---
 
@@ -44,37 +53,39 @@ Do not repeat content from the audit in this document. Reference section numbers
 
 ## 3. Official Salla Capability Summary
 
-Full capability reference: audit §2.1–2.6. Summary for architecture decisions:
+The current React reference documents six semantic types: `boolean`, `items`, `string`, `number`,
+`collection`, and `static`. Documented formats include `switch`, `dropdown`, `dropdown-list`,
+`variable-list`, `text`, `textarea`, `hidden`, `image`, `url`, `email`, `color`, `icon`, `integer`,
+`number`, `numeric`, `collection`, `title`, `line`, and `description`.
 
-### Supported field types (all verified in this codebase)
-- `boolean / switch` — toggle
-- `items / dropdown-list` — single or multi-select
-- `items / radio-list` — radio variant
-- `string / text` — text input
-- `string / textarea` — multi-line text
-- `string / url` — URL input
-- `string / color` — color picker
-- `string / image` — image uploader (CDN URL)
-- `number / number` — numeric input
-- `collection / collection` — repeatable item group
-- `items / variable-list` — internal/external link picker
-- `static / description|title|line` — display-only dividers
+Important corrections to the pre-010 audit:
 
-### Conditional visibility
-`"conditions": [{ "id": "field_id", "operation": "="|"!=", "value": … }]` — works in editor.
-Only `=` and `!=` are supported. No `>` / `<` / range checks.
+- `radio-list` is not in the current Twilight React reference and must not be proposed.
+- FORME's existing `header`/`footer` group assignments are part of the 010 contract and must be
+  preserved. Arbitrary additional or nested/collapsible group types are not documented; use array
+  order plus plain `static/title|description|line` entries for the remaining IA.
+- Per-option visual previews are not documented for global settings.
+- Per-setting localized `label`/`description` objects are not documented; `multilanguage` applies
+  to a merchant-entered text value, not to the editor UI.
+- `conditions` are supported. The installed local editor handles `=`, `==`, and `!=`; production
+  changes should use the documented `=` form unless another operation is verified in the portal.
+- A generic hidden/deprecated flag does not exist. `string/hidden` is not a safe replacement for a
+  saved boolean or dropdown.
 
-### Not supported (do not propose)
-Rich text, CSS injection, range sliders, gradient editors, number input with units, animated
-previews, multi-step wizards. See audit §2.6.
+The complete production/local/traditional distinction and evidence links are in the 010 UX
+follow-up plan §2.
 
 ---
 
-## 4. Existing Settings Inventory — Classified
+## 4. Existing Settings Inventory — Classified (historical pre-010 view)
+
+This section records the inventory that preceded 010 and is retained for decision history. It is
+not the current count or UX proposal. The current inventory is 55 functional global settings plus
+9 static entries; see the UX follow-up plan §§3–5.
 
 For the full field-by-field table see audit §3.1–3.2. Classification summary:
 
-### 4.1 Global settings (33 functional)
+### 4.1 Pre-010 global settings (33 functional)
 
 | Group | IDs | Classification |
 |---|---|---|
@@ -105,7 +116,11 @@ For the full field-by-field table see audit §3.1–3.2. Classification summary:
 
 ---
 
-## 5. Proposed Information Architecture
+## 5. Proposed Information Architecture (superseded)
+
+The hierarchy below was the implementation-era proposal. It is superseded for merchant UX by
+`specs/010-theme-settings/ux-remediation-plan.md` §4 because it assumes grouping behavior that is
+not documented for Twilight React and does not include all post-010 fields.
 
 ### 5.1 Settings category hierarchy
 
@@ -673,7 +688,7 @@ For every approved Header setting, before marking implementation complete:
 |---|---|
 | `pnpm check:manifest` | 0 errors after twilight.json change |
 | `pnpm typecheck` | 0 errors |
-| `pnpm test` | Existing 993 tests still pass + ≥1 new test per setting |
+| `pnpm test` | Existing 1139-test baseline remains green |
 | `pnpm build` | Exit 0 |
 | **Browser — theme editor** | Setting appears with correct label (AR/EN), type, and conditional logic |
 | **Browser — storefront** | Setting change reflected immediately in preview |
@@ -687,7 +702,9 @@ For every approved Header setting, before marking implementation complete:
 
 ## Appendix A: Full Implemented Settings Inventory (010 — Complete)
 
-**Implementation status:** ✅ All 23 new settings implemented and tested.
+**Implementation status:** ✅ All 22 new settings implemented and tested. The earlier “23” count
+was an arithmetic/documentation error; 33 pre-010 functional settings + 22 additions = 55 current
+functional settings, matching `twilight.json` and specification 010 §Overview.
 
 ```
 # ─── NEW global settings ──────────────────────────────────────────────────────
@@ -790,5 +807,5 @@ Backward compatibility fallback:
 
 ---
 
-*Document version 2.0 — 010 implementation complete. All 23 new settings implemented, tested, and verified.*
-*Browser QA (T048 theme editor labels, T049 quickstart scenarios) requires `pnpm dev` — pending developer execution.*
+*Document version 2.1 — 010 storefront implementation complete; settings UX follow-up pending approval.*
+*Production editor verification remains required because local editor 1.0.228 is not presentation-equivalent.*

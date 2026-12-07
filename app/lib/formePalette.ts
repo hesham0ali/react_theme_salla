@@ -360,6 +360,10 @@ export interface FormeLayoutSettings {
   header_bg_color_dark?: unknown;
   header_text_color_dark?: unknown;
   header_border_color_dark?: unknown;
+  /** Independent icon colour for the solid header in light/default scheme. Falls back to text colour when unset. */
+  header_icon_color?: unknown;
+  /** Independent icon colour for the solid header in dark scheme. Falls back to dark text colour when unset. */
+  header_icon_color_dark?: unknown;
 }
 
 const SCROLL_MODES = ['static', 'sticky', 'compact', 'smart-hide'] as const;
@@ -488,6 +492,12 @@ export function formeLayoutCss(settings: FormeLayoutSettings | undefined): strin
   }
   const hBorderDark = normalizeHex(settings?.header_border_color_dark);
   if (hBorderDark) d.push(`--forme-header-border-dark:${hBorderDark}`);
+
+  // Icon colours — independent from text; fall back through CSS cascade when unset (FR-032 extension)
+  const hIcon = normalizeHex(settings?.header_icon_color);
+  if (hIcon) d.push(`--forme-header-icon:${hIcon}`);
+  const hIconDark = normalizeHex(settings?.header_icon_color_dark);
+  if (hIconDark) d.push(`--forme-header-icon-dark:${hIconDark}`);
 
   let css = `:root{${d.join(';')}}`;
 
