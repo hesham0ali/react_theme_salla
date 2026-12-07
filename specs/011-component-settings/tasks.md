@@ -263,18 +263,36 @@ Phases 2, 3, 4, and 5 may proceed simultaneously once Phase 1 is complete, since
 
 ---
 
-## Implementation Summary
+## Implementation Summary (مُحدَّث بعد المطابقة النهائية)
 
 | Phase | Tasks | New Tests | Settings Covered |
 |-------|-------|-----------|------------------|
-| 1 (Setup) | T001–T004 | — | — |
-| 2 (Hero height/align/CTA2) | T005–T019 | +12 | hero_height_desktop, hero_height_mobile, hero_mobile_align, hero_cta2_style |
-| 3 (Hero focal) | T020–T025 | +6 | slides.desktop_focal, slides.mobile_focal |
-| 4 (SBC) | T026–T034 | +3 | sbc_image_fit, sbc_show_count, sbc_scheme |
-| 5 (NA) | T035–T044 | +3 | na_columns, na_scheme, na_card_img_ratio |
-| 6 (Integration) | T045–T047 | +3 | cross-component |
-| 7 (Browser QA) | T048–T052 | — | all + spec 010 carry-forward |
-| **Total** | **52 tasks** | **+27 tests** | **12 new settings** |
+| 1 (Setup) | T001–T004 ✅ | — | — |
+| 2 (Hero height/align/CTA2) | T005–T019 ✅ | +12 | hero_height_desktop, hero_height_mobile, hero_mobile_align, hero_cta2_style |
+| 3 (Hero focal) | T020–T025 ✅ | +6 | slides.desktop_focal, slides.mobile_focal |
+| 4 (SBC core) | T026–T034 ✅ | +3 | sbc_image_fit, sbc_show_count, sbc_scheme |
+| 4B (SBC expanded) | T053–T070 ✅ | +35 | sbc_layout, sbc_columns_desktop, sbc_mobile_layout, sbc_bg_color, sbc_heading_color, sbc_text_color, sbc_spacing, sbc_radius |
+| 5 (NA full) | T035–T044b ✅ | +41 | na_layout, na_columns_(d/t/m), na_autoplay, na_show_arrows, na_scheme, na_card_img_ratio, na_bg_color, na_heading_color, na_description_color, na_spacing |
+| 6 (Integration) | T045–T047 ✅ | +7 | cross-component coexistence + backward compat |
+| 7 (Browser QA) | T048–T052 ⚠️ OPEN | — | all 011 + spec 010 carry-forward |
+| **Total** | **85 tasks (80 ✅ + 5 ⚠️ browser-only)** | **+104 tests** | **29 new settings** |
+
+### جرد الإعدادات الدقيق
+
+| الكتلة | إعدادات 011 الجديدة | الحساب |
+|--------|----------------------|--------|
+| Hero block-level | 4 | hero_height_desktop · hero_height_mobile · hero_mobile_align · hero_cta2_style |
+| Hero per-slide | 2 | slides.desktop_focal · slides.mobile_focal |
+| ShopByCategory | 11 | sbc_layout · sbc_columns_desktop · sbc_mobile_layout · sbc_image_fit · sbc_show_count · sbc_scheme · sbc_bg_color · sbc_heading_color · sbc_text_color · sbc_spacing · sbc_radius |
+| NewArrivals | 12 | na_layout · na_columns_desktop · na_columns_tablet · na_columns_mobile · na_autoplay · na_show_arrows · na_scheme · na_card_img_ratio · na_bg_color · na_heading_color · na_description_color · na_spacing |
+| **المجموع** | **29** | 4 + 2 + 11 + 12 = 29 ✓ |
+
+### تقييد رؤية نقاط التنقل (CarouselDots)
+
+**القرار المُعتمد**: `CarouselDots` تُخفي نفسها تلقائياً عندما تتسع جميع الشرائح في العرض (`pages < 2`).
+لا توجد إعداد تاجر معتمد لإخفاء النقاط يدوياً — النقاط ضرورة accessibility على الجوال.
+`na_show_arrows` يتحكم في الأسهم فقط (الإعداد رقم 29).
+هذا قرار تصميمي موثَّق وليس ثغرة.
 
 ---
 

@@ -1,6 +1,6 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 13 — 011 Component Settings: NA Phase 5 + Integration Phase 6)
+**Updated:** 2026-12-07 (session 14 — 011 Final Reconciliation)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** pending (see git log)
 **Push status:** pending
@@ -53,9 +53,14 @@ All 9 approved sources confirmed in `ProductsListSource` type. Runtime retrieval
 - `tests/integration/011-component-settings.test.tsx` — created, 7 tests
 - `specs/011-component-settings/tasks.md` — T035–T047 marked complete
 
-### Spec 011 — Implementation status:
-- **Automated**: ALL 52 tasks complete (T001–T047). 1274 tests pass.
-- **Browser QA pending**: T048–T052 (requires `pnpm dev` + demo store)
+### Spec 011 — Implementation status (مُطابَق):
+- **Automated**: 80 of 85 tasks complete (T001–T047). 1274 tests pass.
+- **Browser QA pending**: T048–T052 (5 tasks, requires `pnpm dev` + demo store)
+- **Settings count confirmed**: 4 Hero block + 2 Hero per-slide + 11 SBC + 12 NA = **29 total** ✓
+  (Earlier report said "Hero: 6+2=8" — arithmetic error; correct is 4+2=6)
+- **Pagination**: CarouselDots auto-hides when all slides fit — no merchant toggle approved/needed
+- **G4 fix**: Confirmed in HeroBlock.tsx + T045 regression test in integration suite
+- **FORME-MASTER-PLAN.md**: Does not exist; CODEX_HANDOFF.md is the authoritative state document
 - **Not fully verified**: spec 011 is NOT marked done until browser QA is complete
 
 ---
