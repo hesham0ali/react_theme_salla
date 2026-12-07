@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { getCdnImageSrcSet, getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
 
@@ -118,13 +119,20 @@ function toOpacity(raw: number | string | undefined): string | undefined {
  */
 export function HeroBlock({ data }: HeroBlockProps) {
   const { t } = useTranslation();
+  const { theme } = useTwilight();
   const motionAllowed = useMotionAllowed();
 
   const slides = (data.slides ?? []).filter((s) => !!s.image);
   const count = slides.length;
 
-  // Master animation toggle — when false it overrides all individual animation settings.
-  const animateEnabled = data.hero_animate !== false;
+  // G4 animation precedence (highest → lowest):
+  //   1. prefers-reduced-motion — handled by useMotionAllowed() and CSS @media rules.
+  //   2. forme_animations (global) — false disables all decorative theme animations.
+  //   3. hero_animate (block) — may further disable; never overrides a global disable.
+  //   4. individual flags (kenBurns, crossfade, animateText) — sub-switches only.
+  const themeSettings = theme?.settings as Record<string, unknown> | undefined;
+  const globalAnimationsOn = themeSettings?.forme_animations !== false;
+  const animateEnabled = globalAnimationsOn && data.hero_animate !== false;
   const autoplay = animateEnabled && data.hero_autoplay !== false;
   const slideDurMs = Math.max(2000, Math.min(30000, Number(data.hero_slide_duration ?? 7) * 1000));
   const transitionDurMs = Math.max(300, Math.min(5000, Number(data.hero_transition_duration ?? 1.1) * 1000));

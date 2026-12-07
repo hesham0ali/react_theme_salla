@@ -189,6 +189,16 @@
 
 ---
 
+## Post-ship fix: G4 animation precedence — HeroBlock (011-pre)
+
+**Bug confirmed in browser QA review (2026-12-07):** `HeroBlock` read only `hero_animate` (block setting); `forme_animations: false` did not propagate to Hero — Ken Burns, crossfade, and text animations stayed active despite global kill-switch.
+
+- [x] T051 Fix `app/components/home/HeroBlock.tsx` — add `useTwilight()` to read `theme.settings as Record<string,unknown>`; derive `globalAnimationsOn = themeSettings?.forme_animations !== false`; replace `animateEnabled = data.hero_animate !== false` with `animateEnabled = globalAnimationsOn && data.hero_animate !== false`. SSR-safe (server has theme.settings). No FOUC (class computed at render time, not in useEffect).
+- [x] T052 Add `useTwilight` mock (mutable `themeSettings`) to `HeroBlock.test.tsx`; add G4 describe block with 9 regression tests covering: global-false→no-animate, global-false overrides block-true, global-false suppresses autoplay, global-true→no-animate absent, unset→no-animate absent, block-false still disables when global-on, content visible when disabled, navigation functional when disabled.
+- [x] T053 Final gate: 1157/1157 tests ✅ | typecheck ✅ | build ✅ | check:manifest ✅ | git diff --check ✅
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

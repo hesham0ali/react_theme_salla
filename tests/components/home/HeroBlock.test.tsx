@@ -27,6 +27,12 @@ vi.mock('../../../app/hooks/useMotionAllowed', () => ({
   useMotionAllowed: () => motionAllowed,
 }));
 
+// useTwilight — mutable so individual tests can override forme_animations.
+let themeSettings: Record<string, unknown> = {};
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme: { settings: themeSettings }, store: {} }),
+}));
+
 // ---- helpers ---------------------------------------------------------------
 
 const makeSlide = (overrides: Record<string, string> = {}) => ({
@@ -44,6 +50,7 @@ function renderHero(slides: Record<string, string>[], extraData: Record<string, 
 describe('HeroBlock', () => {
   beforeEach(() => {
     motionAllowed = true;
+    themeSettings = {};
     vi.useFakeTimers();
   });
   afterEach(() => {
@@ -368,7 +375,7 @@ describe('resolveCta', () => {
 // =============================================================================
 
 describe('HeroBlock — animation settings', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
+  beforeEach(() => { themeSettings = {}; vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
   it('adds forme-hero--no-animate class when hero_animate is false', () => {
@@ -607,5 +614,103 @@ describe('HeroBlock — CTA destination rendering', () => {
       }} />
     );
     expect(container.querySelector<HTMLAnchorElement>('.btn--hero-light')?.getAttribute('href')).toBe('/');
+  });
+});
+
+// =============================================================================
+// HeroBlock — G4 global animation kill-switch (forme_animations)
+// Priority: prefers-reduced-motion > forme_animations > hero_animate > individual flags
+// =============================================================================
+
+describe('HeroBlock — G4 global animation kill-switch', () => {
+  beforeEach(() => { themeSettings = {}; vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
+
+  it('adds forme-hero--no-animate when forme_animations is false', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg' }] }} />
+    );
+    expect(container.querySelector('.forme-hero--no-animate')).not.toBeNull();
+  });
+
+  it('global false overrides block hero_animate: true', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg' }], hero_animate: true }} />
+    );
+    expect(container.querySelector('.forme-hero--no-animate')).not.toBeNull();
+  });
+
+  it('global false overrides all individual on flags (no-animate is sufficient)', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{
+        slides: [{ image: 'img.jpg' }],
+        hero_animate: true,
+        hero_ken_burns: true,
+        hero_crossfade: true,
+        hero_animate_text: true,
+      }} />
+    );
+    const section = container.querySelector('.forme-hero')!;
+    expect(section.classList.contains('forme-hero--no-animate')).toBe(true);
+    expect(section.classList.contains('forme-hero--no-ken-burns')).toBe(false);
+    expect(section.classList.contains('forme-hero--no-crossfade')).toBe(false);
+    expect(section.classList.contains('forme-hero--no-text-anim')).toBe(false);
+  });
+
+  it('suppresses autoplay when forme_animations is false', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{
+        slides: [{ image: 'img.jpg' }, { image: 'img2.jpg' }],
+        hero_autoplay: true,
+      }} />
+    );
+    act(() => vi.advanceTimersByTime(10000));
+    expect(container.querySelector('.hero__slide:first-child')!.classList.contains('is-active')).toBe(true);
+  });
+
+  it('does not add forme-hero--no-animate when forme_animations is true', () => {
+    themeSettings = { forme_animations: true };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg' }] }} />
+    );
+    expect(container.querySelector('.forme-hero--no-animate')).toBeNull();
+  });
+
+  it('does not add forme-hero--no-animate when forme_animations is unset (default on)', () => {
+    themeSettings = {};
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg' }] }} />
+    );
+    expect(container.querySelector('.forme-hero--no-animate')).toBeNull();
+  });
+
+  it('block hero_animate: false still disables when global is on', () => {
+    themeSettings = { forme_animations: true };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg' }], hero_animate: false }} />
+    );
+    expect(container.querySelector('.forme-hero--no-animate')).not.toBeNull();
+  });
+
+  it('slide content remains visible when forme_animations is false', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'img.jpg', title: 'Still visible' }] }} />
+    );
+    expect(container.querySelector('.hero__title')?.textContent).toBe('Still visible');
+    expect(container.querySelector('.hero__slide.is-active')).not.toBeNull();
+  });
+
+  it('carousel navigation still works when forme_animations is false', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = render(
+      <HeroBlock data={{ slides: [{ image: 'a.jpg' }, { image: 'b.jpg' }] }} />
+    );
+    fireEvent.click(container.querySelector('[aria-label="Next slide"]')!);
+    expect(container.querySelector('.hero__slide:nth-child(2)')!.classList.contains('is-active')).toBe(true);
   });
 });
