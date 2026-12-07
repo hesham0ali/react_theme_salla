@@ -1,21 +1,58 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 14 — 011 Final Reconciliation)
+**Updated:** 2026-12-07 (session 15 — 012 Planning + CategoryHeader Phase 1–2)
 **Branch:** `001-storefront-foundation`
-**Latest commit:** pending (see git log)
+**Latest commit:** see git log
 **Push status:** pending
 
 ---
 
-## Automated check results (session 13 — 011 NA + Integration, 2026-12-07)
+## Automated check results (session 15 — 012 CategoryHeader, 2026-12-07)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1274/1274 across 83 files (+48 new this session) |
+| `pnpm test` | ✓ 1292/1292 across 84 files (+18 new: CategoryHeader tests) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 012 PLP Category Pages — Phase 1–2 Complete
+
+### Planning (committed 223e028):
+- spec.md: 4 feature groups, FR-S08/FR-S09 added (subcats heading + bg color)
+- plan.md, data-model.md, tasks.md: 25 settings, 64 tasks
+- contracts/settings-012.md: all 25 setting contracts
+- quickstart.md: 10 QA scenarios
+- analysis.md: full consistency audit
+
+### CategoryHeader (Phase 2):
+- **twilight.json**: +10 settings in "صفحة الفئات / القوائم" section (10 for Category Header)
+- **app/components/product/CategoryHeader.tsx**: NEW — 3 layouts (banner/compact/text), fallback, overlay, scheme, focal, dvh/vh
+- **app/styles/04-components/product-list.scss**: CSS rules for `.plp-banner`, `.plp-head`, `.plp-overlay`, `.plp-head--compact`, `.plp-head--text`
+- **app/components/product/ProductListPage.tsx**: CategoryHeader integrated above BrandHeader
+
+### Implementation notes:
+- Settings read via `themeSettings = theme?.settings as Record<string, unknown>` (same pattern as HeroBlock/NewArrivals)
+- DVH support: `@supports not (height: 1dvh)` fallback to `vh`
+- `source.type !== 'categories'` → returns null (no impact on /products, /search, /brands)
+- Existing breadcrumb setting (`product_index_show_breadcrumbs`) unchanged
+
+### Outstanding (Phase 3–7 not started):
+- Phase 3: Product Grid & Density (5 settings, T026–T034)
+- Phase 4: SubcatNav (7 settings, T035–T042+T035b+T035c)
+- Phase 5: FilterChips (3 settings, T043–T048)
+- Phase 6: Integration + Token Migration
+- Phase 7: Browser QA (T053–T062)
+
+### Browser QA carry-forward (5 tasks — requires pnpm dev):
+- 012-T058 ← 011-T048: Hero settings browser QA
+- 012-T059 ← 011-T049: ShopByCategory browser QA
+- 012-T060 ← 011-T050: NewArrivals browser QA
+- 012-T061 ← 011-T051 ← 010-T048: Theme editor settings display
+- 012-T062 ← 011-T052 ← 010-T049: quickstart.md scenarios 1–8
 
 ---
 

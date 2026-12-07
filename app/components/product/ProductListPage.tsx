@@ -22,6 +22,16 @@ import { product, parseNextPageToken } from '@salla.sa/twilight-theme-engine/api
 import type { ProductListLoaderData } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { ProductCard } from './ProductCard';
+import {
+  CategoryHeader,
+  type Layout as PLPLayout,
+  type Scheme as PLPScheme,
+  type ImageFit as PLPImageFit,
+  type FocalX as PLPFocalX,
+  type FocalY as PLPFocalY,
+  type BannerHeightDesktop,
+  type BannerHeightMobile,
+} from './CategoryHeader';
 import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
@@ -434,6 +444,7 @@ export function ProductListPage({
   const { theme } = useTwilight();
   const navigate = useNavigate();
   const location = useLocation();
+  const themeSettings = theme?.settings as Record<string, unknown> | undefined;
 
   const selectedSort = query.sort;
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -536,6 +547,20 @@ export function ProductListPage({
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
       <BrandHeader source={source} />
+
+      <CategoryHeader
+        source={source}
+        layout={((themeSettings?.plp_category_header_layout as string) || 'banner') as PLPLayout}
+        showDescription={themeSettings?.plp_show_category_description !== false}
+        overlay={!!themeSettings?.plp_banner_overlay}
+        overlayOpacity={(themeSettings?.plp_banner_overlay_opacity as number) || 30}
+        scheme={((themeSettings?.plp_category_header_scheme as string) || 'dark') as PLPScheme}
+        imageFit={((themeSettings?.plp_banner_image_fit as string) || 'cover') as PLPImageFit}
+        focalX={((themeSettings?.plp_banner_focal_x as string) || 'center') as PLPFocalX}
+        focalY={((themeSettings?.plp_banner_focal_y as string) || 'center') as PLPFocalY}
+        bannerHeightDesktop={((themeSettings?.plp_banner_height_desktop as string) || 'medium') as BannerHeightDesktop}
+        bannerHeightMobile={((themeSettings?.plp_banner_height_mobile as string) || 'small') as BannerHeightMobile}
+      />
 
       <HookSlot name="product:list.start" />
 
