@@ -100,26 +100,26 @@
 
 ### 4A. twilight.json — SBC fields
 
-- [ ] T026 [US5] Add `sbc_image_fit` dropdown to `twilight.json` inside `components[path=home.forme-shop-by-category].fields[]` after `categories` — exact JSON from `contracts/settings-011.md §sbc_image_fit`; cover(default)/contain
-- [ ] T027 [P] [US6] Add `sbc_show_count` boolean to same location after `sbc_image_fit` — exact JSON from `contracts/settings-011.md §sbc_show_count`; value: true (default)
-- [ ] T028 [P] [US7] Add `sbc_scheme` dropdown to same location after `sbc_show_count` — exact JSON from `contracts/settings-011.md §sbc_scheme`; inherit(default)/light/dark
-- [ ] T029 Run `pnpm check:manifest` — verify 0 errors
+- [x] T026 [US5] Add `sbc_image_fit` dropdown to `twilight.json` — ✅ done in combined SBC expansion
+- [x] T027 [P] [US6] Add `sbc_show_count` boolean — ✅ done
+- [x] T028 [P] [US7] Add `sbc_scheme` dropdown — ✅ done
+- [x] T029 Run `pnpm check:manifest` — ✅ 0 errors
 
 ### 4B. home-blocks.scss — SBC CSS Rules
 
-- [ ] T030 [P] [US5] Edit `app/styles/04-components/home-blocks.scss` — after existing `.forme-sbc__img` rule (~line 1908): add `.forme-sbc--contain .forme-sbc__img { object-fit: contain; background: var(--forme-alt) }`
+- [x] T030 [P] [US5] Edit `app/styles/04-components/home-blocks.scss` — ✅ added `.forme-sbc--contain` rule and all SBC modifier CSS
 
 ### 4C. ShopByCategory.tsx — Logic
 
-- [ ] T031 [US5] Edit `app/components/home/ShopByCategory.tsx` — add imports: `import { readChoice, resolveScheme } from '../../lib/formePalette'`. Derive: `imageFit = readChoice(data?.sbc_image_fit) ?? 'cover'`; `imageFitClass = imageFit === 'contain' ? ' forme-sbc--contain' : ''`; `showCount = data?.sbc_show_count !== false`; `sbcScheme = resolveScheme(readChoice(data?.sbc_scheme), undefined)`; `schemeClass = sbcScheme === 'dark' ? ' forme-scheme-dark' : sbcScheme === 'light' ? ' forme-scheme-light' : ''`. Apply `${imageFitClass}${schemeClass}` on `.forme-sbc` div. Wrap `<p className="forme-sbc__meta">` in `{showCount && cat.products_count != null && cat.products_count > 0 && ( ... )}`
+- [x] T031 [US5] Edit `app/components/home/ShopByCategory.tsx` — ✅ full rewrite with all 11 settings
 
 ### 4D. ShopByCategory.test.tsx — Tests
 
-- [ ] T032 [P] [US5] Edit `tests/components/home/ShopByCategory.test.tsx` — add test: `sbc_image_fit: 'contain'` → `.forme-sbc--contain` class exists on wrapper; `sbc_image_fit: 'cover'` (or unset) → no `forme-sbc--contain`
-- [ ] T033 [P] [US6] Edit `tests/components/home/ShopByCategory.test.tsx` — add test: `sbc_show_count: false` → no `.forme-sbc__meta` elements rendered; `sbc_show_count: true` (default) → `.forme-sbc__meta` present when category has `products_count > 0`
-- [ ] T034 [P] [US7] Edit `tests/components/home/ShopByCategory.test.tsx` — add test: `sbc_scheme: 'dark'` → `.forme-scheme-dark` on wrapper; `sbc_scheme: 'light'` → `.forme-scheme-light`; `sbc_scheme: 'inherit'` (or unset) → neither class
+- [x] T032 [P] [US5] Tests for sbc_image_fit — ✅ 3 tests in Image fit describe block
+- [x] T033 [P] [US6] Tests for sbc_show_count — ✅ 3 tests in Show count describe block
+- [x] T034 [P] [US7] Tests for sbc_scheme — ✅ 4 tests in Scheme describe block
 
-**Phase 4 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 4 Checkpoint**: ✅ pnpm test (1226/1226) + pnpm typecheck (0) + pnpm check:manifest (0)
 
 ---
 
@@ -131,35 +131,35 @@
 
 ### 4B-A. twilight.json — SBC expanded fields
 
-- [ ] T053 [P] [US-S05] Add `sbc_layout` dropdown to `twilight.json` SBC component before `sbc_image_fit` — JSON from `contracts/settings-011.md §sbc_layout`; asymmetric(default)/uniform/carousel
-- [ ] T054 [P] [US-S06] Add `sbc_columns_desktop` dropdown after `sbc_layout` with condition `sbc_layout = uniform` — JSON from `contracts/settings-011.md §sbc_columns_desktop`; 2/3/4/5, default 3
-- [ ] T055 [P] [US-S07] Add `sbc_mobile_layout` dropdown after `sbc_columns_desktop` — JSON from `contracts §sbc_mobile_layout`; carousel(default)/grid
-- [ ] T056 [P] [US-S08] Add `sbc_bg_color` color field after `sbc_mobile_layout` — JSON from contracts
-- [ ] T057 [P] [US-S09] Add `sbc_heading_color` color field after `sbc_bg_color` — JSON from contracts
-- [ ] T058 [P] [US-S10] Add `sbc_text_color` color field after `sbc_heading_color` — JSON from contracts
-- [ ] T059 [P] [US-S11] Add `sbc_spacing` dropdown after `sbc_text_color` — inherit(default)/compact/default/spacious
-- [ ] T060 [P] [US-S12] Add `sbc_radius` dropdown after `sbc_spacing` — inherit(default)/sharp/subtle/soft/rounded/extra-rounded
-- [ ] T061 Run `pnpm check:manifest` — 0 errors
+- [x] T053 [P] [US-S05] Add `sbc_layout` dropdown — ✅ done (combined with all SBC fields)
+- [x] T054 [P] [US-S06] Add `sbc_columns_desktop` with condition sbc_layout=uniform — ✅ done
+- [x] T055 [P] [US-S07] Add `sbc_mobile_layout` — ✅ done
+- [x] T056 [P] [US-S08] Add `sbc_bg_color` — ✅ done
+- [x] T057 [P] [US-S09] Add `sbc_heading_color` — ✅ done
+- [x] T058 [P] [US-S10] Add `sbc_text_color` — ✅ done
+- [x] T059 [P] [US-S11] Add `sbc_spacing` — ✅ done
+- [x] T060 [P] [US-S12] Add `sbc_radius` — ✅ done
+- [x] T061 Run `pnpm check:manifest` — ✅ 0 errors
 
 ### 4B-B. home-blocks.scss — SBC layout + tokens CSS
 
-- [ ] T062 [P] [US-S05] Edit `app/styles/04-components/home-blocks.scss` — add `.forme-sbc--uniform` CSS grid rules: `display: grid; grid-template-columns: repeat(var(--sbc-cols, 3), 1fr)`. Add `.forme-sbc--carousel` rules wrapping items in scroll layout (reuses scroll-carousel patterns)
-- [ ] T063 [P] [US-S08] Edit `app/styles/04-components/home-blocks.scss` — add SBC color token rules: `.forme-sbc { background: var(--sbc-bg, transparent); --forme-heading: var(--sbc-heading-color, var(--forme-text)); --forme-muted: var(--sbc-text-color, var(--forme-muted)) }`. Add spacing rule: `.forme-sbc { padding-block: var(--sbc-section, var(--forme-section)) }`. Add radius rule: `.forme-sbc__card { border-radius: var(--sbc-radius, var(--forme-radius)) }`
+- [x] T062 [P] [US-S05] Added `.forme-sbc--uniform` (grid + slot resets), `.forme-sbc--carousel` (slide rules), `.forme-sbc--m-grid` (mobile override) ✅
+- [x] T063 [P] [US-S08] Added SBC color/spacing/radius tokens (bg, heading color, text color, padding-block, border-radius) ✅
 
 ### 4B-C. ShopByCategory.tsx — Layout + Token Logic
 
-- [ ] T064 [US-S05] Edit `app/components/home/ShopByCategory.tsx` — derive `sbcLayout = readChoice(data?.sbc_layout) ?? 'asymmetric'`; `layoutClass = sbcLayout !== 'asymmetric' ? \` forme-sbc--${sbcLayout}\` : ''`; `colsDesktop = readChoice(data?.sbc_columns_desktop) ?? '3'`; `mobileLayout = readChoice(data?.sbc_mobile_layout) ?? 'carousel'`; apply `--sbc-cols: ${colsDesktop}` as inline style when `sbcLayout === 'uniform'`; apply `--sbc-mobile-layout: ${mobileLayout}` as inline style on wrapper
-- [ ] T065 [P] [US-S08] Edit `app/components/home/ShopByCategory.tsx` — derive color inline styles: `bgColor = normalizeHex(data?.sbc_bg_color)`; `headingColor = normalizeHex(data?.sbc_heading_color)`; `textColor = normalizeHex(data?.sbc_text_color)`. Map to `--sbc-bg`, `--sbc-heading-color`, `--sbc-text-color` as inline styles on wrapper when non-null
-- [ ] T066 [P] [US-S11] Edit `app/components/home/ShopByCategory.tsx` — derive `sbcSpacing = readChoice(data?.sbc_spacing) ?? 'inherit'`; `sbcRadius = readChoice(data?.sbc_radius) ?? 'inherit'`. Map to spacing clamp values and radius px values via lookup maps. Apply as inline CSS vars `--sbc-section` and `--sbc-radius` when non-inherit. Reuse `SPACING_MAP` and `RADIUS_MAP` from `formePalette.ts`.
-- [ ] T067 [P] [US-S05] Edit `app/components/home/ShopByCategory.tsx` — when `sbcLayout === 'carousel'`, wrap the `<ul className="forme-sbc__grid">` items in `<ScrollCarousel>` with appropriate heading and labels. Import `ScrollCarousel` from `../common`
+- [x] T064 [US-S05] Full layout logic (sbcLayout, layoutClass, colsDesktop → --sbc-cols, carousel → ScrollCarousel) ✅
+- [x] T065 [P] [US-S08] Color inline styles (--sbc-bg, --sbc-heading-color, --sbc-text-color) ✅
+- [x] T066 [P] [US-S11] Spacing + radius from SPACING_MAP/RADIUS_MAP (exported from formePalette.ts) ✅
+- [x] T067 [P] [US-S05] ScrollCarousel import + carousel branch with heading passthrough ✅
 
 ### 4B-D. ShopByCategory.test.tsx — Tests
 
-- [ ] T068 [P] [US-S05] Edit `tests/components/home/ShopByCategory.test.tsx` — add: `sbc_layout: 'uniform'` → `.forme-sbc--uniform` + `--sbc-cols: 3` (default); `sbc_layout: 'uniform' + sbc_columns_desktop: '4'` → `--sbc-cols: 4`; `sbc_layout: 'carousel'` → `.forme-sbc--carousel`; `sbc_layout: 'asymmetric'` (or unset) → no layout class
-- [ ] T069 [P] [US-S08] Edit `tests/components/home/ShopByCategory.test.tsx` — add: `sbc_bg_color: '#111111'` → `--sbc-bg: #111111` inline; unset → no `--sbc-bg`. Add `sbc_spacing: 'compact'` → `--sbc-section` inline; `inherit` → no inline var
-- [ ] T070 [P] [US-S12] Edit `tests/components/home/ShopByCategory.test.tsx` — add: `sbc_radius: 'rounded'` → `--sbc-radius: 8px` inline; `inherit` → no inline var
+- [x] T068 [P] [US-S05] Layout variants (5 tests), uniform columns (4 tests), carousel slides ✅
+- [x] T069 [P] [US-S08] Local colors (5 tests), spacing (4 tests) ✅
+- [x] T070 [P] [US-S12] Radius (5 tests), combined coexistence (2 tests) ✅
 
-**Phase 4B Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 4B Checkpoint**: ✅ pnpm test (1226/1226) + pnpm typecheck (0) + pnpm check:manifest (0) + pnpm build (✓)
 
 ---
 

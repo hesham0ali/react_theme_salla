@@ -1,21 +1,57 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 11 — 011 Component Settings: Hero Phases 1–3)
+**Updated:** 2026-12-07 (session 12 — 011 Component Settings: SBC Phases 4+4B)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** pending (see git log)
 **Push status:** pending
 
 ---
 
-## Automated check results (session 11 — 011 Hero Phases 1–3, 2026-12-07)
+## Automated check results (session 12 — 011 SBC Phases 4+4B, 2026-12-07)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1188/1188 across 82 files (+49 new since session 10) |
+| `pnpm test` | ✓ 1226/1226 across 82 files (+38 new this session) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 011 Component Settings — ShopByCategory (Phases 4+4B) — ✅ COMPLETE
+
+### Implemented settings (all 11):
+- **sbc_layout**: asymmetric(default)/uniform/carousel — modifier class + ScrollCarousel for carousel mode
+- **sbc_columns_desktop**: 2/3(default)/4/5 — `--sbc-cols` inline style (uniform only, conditional in editor)
+- **sbc_mobile_layout**: carousel(default)/grid — `forme-sbc--m-grid` modifier class
+- **sbc_image_fit**: cover(default)/contain — `forme-sbc--contain` modifier class
+- **sbc_show_count**: boolean (default: true) — conditional render of `.forme-sbc__meta`
+- **sbc_scheme**: inherit(default)/light/dark — `forme-scheme-dark`/`forme-scheme-light` class
+- **sbc_bg_color**: optional color → `--sbc-bg` inline style
+- **sbc_heading_color**: optional color → `--sbc-heading-color` inline style
+- **sbc_text_color**: optional color → `--sbc-text-color` inline style
+- **sbc_spacing**: inherit(default)/compact/default/spacious → `--sbc-section` inline style
+- **sbc_radius**: inherit(default)/sharp/subtle/soft/rounded/extra-rounded → `--sbc-radius` inline style
+
+### Technical notes:
+- SPACING_MAP and RADIUS_MAP exported from formePalette.ts (previously private constants)
+- Carousel mode: `ScrollCarousel` with heading passthrough; `forme-sbc__slide` items
+- Uniform mode: CSS grid with slot neutralization (all --a/--b/--c/--d/--e → auto); aspect-ratio: 4/3 cards
+- Mobile grid override: `.forme-sbc--m-grid` forces 2-col CSS grid at ≤ 480px breakpoint
+- Background color applies on `.forme-sbc` div (content-width area)
+- All inline styles absent when settings are unset → zero visual regression
+
+### Files changed in this session:
+- `twilight.json` — +11 SBC fields (with static title dividers + conditions on sbc_columns_desktop)
+- `app/lib/formePalette.ts` — SPACING_MAP + RADIUS_MAP exported
+- `app/styles/04-components/home-blocks.scss` — SBC modifier CSS (~90 lines)
+- `app/components/home/ShopByCategory.tsx` — full rewrite (177 lines)
+- `specs/011-component-settings/tasks.md` — T026–T034, T053–T070 marked complete
+- `tests/components/home/ShopByCategory.test.tsx` — +38 tests (146→176 tests total in file)
+
+### Outstanding browser QA (this session):
+- T049: SBC layout variants, image fit, scheme, colors (requires `pnpm dev`)
 
 ---
 

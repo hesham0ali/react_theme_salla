@@ -402,7 +402,7 @@ export function resolveScheme(
   return null;
 }
 
-const RADIUS_MAP: Record<string, string> = {
+export const RADIUS_MAP: Record<string, string> = {
   sharp: '0px',
   subtle: '2px',
   soft: '4px',
@@ -410,7 +410,7 @@ const RADIUS_MAP: Record<string, string> = {
   'extra-rounded': '16px',
 };
 
-const SPACING_MAP: Record<string, string> = {
+export const SPACING_MAP: Record<string, string> = {
   compact: 'clamp(40px, 3.6vw + 28px, 80px)',
   default: 'clamp(56px, 5vw + 40px, 112px)',
   spacious: 'clamp(72px, 6.4vw + 52px, 144px)',

@@ -2074,6 +2074,157 @@ salla-reviews:not(:has(.s-reviews-swiper-slide)) {
   }
 }
 
+// ─── SBC 011: Modifier classes ───────────────────────────────────────────────
+
+// Color + spacing tokens
+.forme-sbc {
+  background: var(--sbc-bg, transparent);
+  padding-block: var(--sbc-section, 0);
+}
+
+.forme-sbc__title {
+  color: var(--sbc-heading-color, var(--forme-text));
+}
+
+// sbc_text_color affects category name text; overlay keeps it white by default.
+// Use currentColor as token base so normal overlay text (#fff) wins if unset.
+.forme-sbc__name,
+.forme-sbc__meta {
+  color: var(--sbc-text-color, currentColor);
+}
+
+.forme-sbc__card {
+  border-radius: var(--sbc-radius, 0);
+  overflow: hidden; // re-assert for radius clipping
+}
+
+// Image fit: contain
+.forme-sbc--contain .forme-sbc__img {
+  object-fit: contain;
+  background: var(--forme-alt);
+}
+
+// Uniform grid layout (sbc_layout: uniform)
+.forme-sbc--uniform {
+  .forme-sbc__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--sbc-cols, 3), 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+
+  // Neutralise asymmetric slot assignments
+  .forme-sbc__item {
+    &--a, &--b, &--c, &--d, &--e {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  // Consistent card height via aspect ratio
+  .forme-sbc__card {
+    aspect-ratio: 4 / 3;
+    position: relative;
+    height: auto;
+  }
+
+  // Reset count-based column overrides
+  .forme-sbc__grid--4,
+  .forme-sbc__grid--3,
+  .forme-sbc__grid--2 {
+    grid-template-columns: repeat(var(--sbc-cols, 3), 1fr);
+  }
+}
+
+// Carousel layout (sbc_layout: carousel) — scroll carousel slide
+.forme-sbc--carousel {
+  .forme-sbc__slide {
+    flex: 0 0 clamp(200px, 48%, 280px);
+    min-width: 0;
+
+    @media (max-width: 768px) {
+      flex: 0 0 72%;
+    }
+  }
+
+  .forme-sbc__card {
+    aspect-ratio: 3 / 4;
+    position: relative;
+    height: auto;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--forme-alt);
+    color: #fff;
+    isolation: isolate;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(15, 14, 12, 0.5), rgba(15, 14, 12, 0) 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--forme-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .forme-sbc__img,
+  .forme-sbc__img-placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--forme-alt);
+  }
+
+  .forme-sbc__label {
+    position: absolute;
+    inset-inline: 24px;
+    bottom: 20px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+
+// Mobile grid override (sbc_mobile_layout: grid)
+.forme-sbc--m-grid {
+  @media (max-width: 480px) {
+    .forme-sbc__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      overflow: visible;
+      scroll-snap-type: none;
+      margin-inline: 0;
+      padding-inline: 0;
+      gap: 10px;
+    }
+
+    .forme-sbc__item {
+      flex: none;
+      aspect-ratio: auto;
+
+      &--a, &--b, &--c, &--d, &--e {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+
+    .forme-sbc__card {
+      height: 180px;
+    }
+  }
+}
+
 // ─── New Arrivals (Product Carousel) ─────────────────────────────────────────
 
 .s-block--forme-new-arrivals {

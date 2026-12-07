@@ -3912,6 +3912,181 @@
           "required": true,
           "format": "dropdown-list",
           "description": "يُعرض حتى 5 تصنيفات في الشبكة. يستخدم صورة التصنيف واسمه من لوحة التحكم."
+        },
+        {
+          "type": "static",
+          "id": "sbc-layout-title",
+          "format": "title",
+          "value": "التخطيط والعرض"
+        },
+        {
+          "id": "sbc_layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "تخطيط قسم الفئات",
+          "description": "«غير متساوية» هو التخطيط الأصلي الحالي. «متساوية» يعرض الفئات في شبكة منتظمة. «شريط متحرك» يعرضها أفقياً بالتمرير.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "غير متساوية (الافتراضي)", "value": "asymmetric", "key": "sbc-layout-asym" }],
+          "options": [
+            { "label": "غير متساوية (الافتراضي)", "value": "asymmetric", "key": "sbc-layout-asym" },
+            { "label": "شبكة متساوية", "value": "uniform", "key": "sbc-layout-uniform" },
+            { "label": "شريط متحرك", "value": "carousel", "key": "sbc-layout-carousel" }
+          ]
+        },
+        {
+          "id": "sbc_columns_desktop",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "أعمدة الشبكة المتساوية (سطح المكتب)",
+          "description": "يحدد عدد الأعمدة في تخطيط «الشبكة المتساوية» على شاشات سطح المكتب. لا يؤثر على التخطيطات الأخرى.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "3 أعمدة (الافتراضي)", "value": "3", "key": "sbc-cols-3" }],
+          "options": [
+            { "label": "2 أعمدة", "value": "2", "key": "sbc-cols-2" },
+            { "label": "3 أعمدة (الافتراضي)", "value": "3", "key": "sbc-cols-3" },
+            { "label": "4 أعمدة", "value": "4", "key": "sbc-cols-4" },
+            { "label": "5 أعمدة", "value": "5", "key": "sbc-cols-5" }
+          ],
+          "conditions": [{ "id": "sbc_layout", "operation": "=", "value": "uniform" }]
+        },
+        {
+          "id": "sbc_mobile_layout",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-move",
+          "label": "تخطيط الجوال",
+          "description": "كيفية عرض بطاقات الفئات على الأجهزة المحمولة — شريط متحرك أفقي أو شبكة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "sbc-m-carousel" }],
+          "options": [
+            { "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "sbc-m-carousel" },
+            { "label": "شبكة", "value": "grid", "key": "sbc-m-grid" }
+          ]
+        },
+        {
+          "id": "sbc_image_fit",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-image",
+          "label": "عرض صور الفئات",
+          "description": "«ملء الإطار» يقص الصورة لتملأ البطاقة. «إظهار الصورة كاملة» يعرض الصورة كاملة بدون قص.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "sbc-fit-cover" }],
+          "options": [
+            { "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "sbc-fit-cover" },
+            { "label": "إظهار الصورة كاملة", "value": "contain", "key": "sbc-fit-contain" }
+          ]
+        },
+        {
+          "id": "sbc_show_count",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-toggle-off",
+          "label": "إظهار عدد المنتجات في بطاقة الفئة",
+          "description": "يعرض عدد المنتجات أسفل اسم كل فئة. عند الإيقاف لا تُترك مساحة فارغة.",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "static",
+          "id": "sbc-colors-title",
+          "format": "title",
+          "value": "الألوان والمظهر"
+        },
+        {
+          "id": "sbc_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-color-palette",
+          "label": "نظام ألوان قسم «تسوق حسب الفئة»",
+          "description": "يتيح ضبط نظام الألوان لهذا القسم بشكل مستقل عن النمط العام للصفحة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "sbc-scheme-inherit" }],
+          "options": [
+            { "label": "يرث النمط العام", "value": "inherit", "key": "sbc-scheme-inherit" },
+            { "label": "فاتح دائماً", "value": "light", "key": "sbc-scheme-light" },
+            { "label": "داكن دائماً", "value": "dark", "key": "sbc-scheme-dark" }
+          ]
+        },
+        {
+          "id": "sbc_bg_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون خلفية القسم (اختياري)",
+          "description": "يُطبَّق على خلفية قسم «تسوق حسب الفئة». اتركه فارغاً للون الخلفية التلقائي.",
+          "required": false,
+          "value": null
+        },
+        {
+          "id": "sbc_heading_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون العنوان (اختياري)",
+          "description": "يُطبَّق على عنوان القسم. اتركه فارغاً لاستخدام لون النص التلقائي.",
+          "required": false,
+          "value": null
+        },
+        {
+          "id": "sbc_text_color",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-bucket",
+          "label": "لون النص (اختياري)",
+          "description": "يُطبَّق على أسماء الفئات وعداد المنتجات. اتركه فارغاً لاستخدام لون النص التلقائي.",
+          "required": false,
+          "value": null
+        },
+        {
+          "type": "static",
+          "id": "sbc-spacing-title",
+          "format": "title",
+          "value": "المسافات والشكل"
+        },
+        {
+          "id": "sbc_spacing",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "المسافة الرأسية للقسم",
+          "description": "يتجاوز الإعداد العالمي للمسافات لهذا القسم فقط.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-spacing-inherit" }],
+          "options": [
+            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-spacing-inherit" },
+            { "label": "متقاربة", "value": "compact", "key": "sbc-spacing-compact" },
+            { "label": "متوازنة", "value": "default", "key": "sbc-spacing-default" },
+            { "label": "واسعة", "value": "spacious", "key": "sbc-spacing-spacious" }
+          ]
+        },
+        {
+          "id": "sbc_radius",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "زوايا بطاقات الفئات",
+          "description": "يتجاوز الإعداد العالمي لزوايا العناصر لبطاقات الفئات فقط.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-radius-inherit" }],
+          "options": [
+            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-radius-inherit" },
+            { "label": "حادة", "value": "sharp", "key": "sbc-radius-sharp" },
+            { "label": "خفيفة", "value": "subtle", "key": "sbc-radius-subtle" },
+            { "label": "ناعمة", "value": "soft", "key": "sbc-radius-soft" },
+            { "label": "مستديرة", "value": "rounded", "key": "sbc-radius-rounded" },
+            { "label": "مستديرة جداً", "value": "extra-rounded", "key": "sbc-radius-extra" }
+          ]
         }
       ]
     },
