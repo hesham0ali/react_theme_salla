@@ -12,11 +12,89 @@
   position: relative;
   /* Separate-header mode (default): no overlap, header sits above the hero normally. */
   margin-top: 0;
-  /* Height: fills the viewport width at 56.25% aspect (16:9) on desktop, capped. */
-  height: clamp(640px, min(56.25vw, calc(100vh - 40px)), 880px);
+  /* Height: controlled by --hero-height CSS var (set via modifier class); falls back to
+     the original FORME aspect-ratio clamp when no modifier is applied. */
+  height: var(--hero-height, clamp(640px, min(56.25vw, calc(100vh - 40px)), 880px));
   background: #1d1c1a;
   color: #FFFFFF;
   overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+   Height modifiers — desktop (011-component-settings FR-H01)
+   Applied when hero_height_desktop ≠ 'original'.
+   ------------------------------------------------------------------------- */
+
+.forme-hero--h-desktop-compact { --hero-height: 60vh }
+.forme-hero--h-desktop-medium  { --hero-height: 75vh }
+.forme-hero--h-desktop-full {
+  --hero-height: 100dvh;
+  @supports not (height: 1dvh) { --hero-height: 100vh }
+}
+
+/* -------------------------------------------------------------------------
+   Height modifiers — mobile only (011-component-settings FR-H02 + FR-H03)
+   svh = small viewport height; keeps content above browser chrome.
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .forme-hero--h-mobile-compact {
+    --hero-height: 55svh;
+    @supports not (height: 1svh) { --hero-height: 55vh }
+  }
+  .forme-hero--h-mobile-medium {
+    --hero-height: 70svh;
+    @supports not (height: 1svh) { --hero-height: 70vh }
+  }
+  .forme-hero--h-mobile-full {
+    --hero-height: 100dvh;
+    @supports not (height: 1dvh) { --hero-height: 100vh }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Mobile content alignment (011-component-settings FR-H04 + FR-H05)
+   Logical CSS — RTL-safe. Only overrides on viewports < 1024px.
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .forme-hero--mobile-align-center .hero__copy {
+    text-align: center;
+    align-items: center;
+  }
+  .forme-hero--mobile-align-end .hero__copy {
+    text-align: end;
+    align-items: flex-end;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   CTA2 style modifiers (011-component-settings FR-H06 + FR-H07)
+   Per-slide --hero-cta2-bg / --hero-cta2-color inline styles override these.
+   ------------------------------------------------------------------------- */
+
+.forme-hero--cta2-solid .btn--hero-ghost {
+  background: var(--hero-cta2-bg, var(--forme-accent, #565A42));
+  color: var(--hero-cta2-color, var(--forme-on-accent, #FFFFFF));
+  border-color: transparent;
+
+  &:hover {
+    background: var(--forme-accent-hover, #565A42);
+    color: var(--forme-on-accent, #FFFFFF);
+  }
+}
+
+.forme-hero--cta2-text-link .btn--hero-ghost {
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 0;
+  min-height: auto;
+
+  &:hover {
+    text-decoration: underline;
+    background: transparent;
+    color: inherit;
+  }
 }
 
 /* Integrated-header mode: `forme-hero-block` class is present when
@@ -104,6 +182,25 @@
 
   @media (max-width: 640px) {
     display: block;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Focal point — image anchoring (011-component-settings FR-H08 + FR-H09)
+   --focal-x / --focal-y set as inline styles on .hero__slide by HeroBlock.
+   mobile_focal: 'inherit-desktop' leaves --focal-m-x/y unset → cascade inherits.
+   Direction-neutral: physical left/right apply identically in LTR and RTL.
+   ------------------------------------------------------------------------- */
+
+.hero__img {
+  object-position: var(--focal-x, center) var(--focal-y, center);
+}
+
+@media (max-width: 1023px) {
+  .hero__img {
+    object-position:
+      var(--focal-m-x, var(--focal-x, center))
+      var(--focal-m-y, var(--focal-y, center));
   }
 }
 

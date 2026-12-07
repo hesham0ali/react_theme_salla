@@ -1507,6 +1507,51 @@
               "description": "قصاصة مخصصة للشاشات الصغيرة ≤ 640 بكسل. إذا لم تُحدد تُستخدم الصورة الرئيسية."
             },
             {
+              "id": "slides.desktop_focal",
+              "type": "items",
+              "format": "dropdown-list",
+              "icon": "sicon-image",
+              "label": "نقطة ارتكاز الصورة (سطح المكتب)",
+              "description": "يحدد الجزء المرئي الأساسي من الصورة على سطح المكتب عند القص. اليسار واليمين يشيران إلى الموضع الفيزيائي في الصورة.",
+              "source": "Manual",
+              "required": false,
+              "selected": [{ "label": "وسط (الافتراضي)", "value": "center", "key": "focal-d-center" }],
+              "options": [
+                { "label": "أعلى - يسار", "value": "top-left", "key": "focal-d-top-left" },
+                { "label": "أعلى - وسط", "value": "top-center", "key": "focal-d-top-center" },
+                { "label": "أعلى - يمين", "value": "top-right", "key": "focal-d-top-right" },
+                { "label": "وسط - يسار", "value": "center-left", "key": "focal-d-center-left" },
+                { "label": "وسط (الافتراضي)", "value": "center", "key": "focal-d-center" },
+                { "label": "وسط - يمين", "value": "center-right", "key": "focal-d-center-right" },
+                { "label": "أسفل - يسار", "value": "bottom-left", "key": "focal-d-bottom-left" },
+                { "label": "أسفل - وسط", "value": "bottom-center", "key": "focal-d-bottom-center" },
+                { "label": "أسفل - يمين", "value": "bottom-right", "key": "focal-d-bottom-right" }
+              ]
+            },
+            {
+              "id": "slides.mobile_focal",
+              "type": "items",
+              "format": "dropdown-list",
+              "icon": "sicon-image",
+              "label": "نقطة ارتكاز الصورة (الجوال)",
+              "description": "يحدد الجزء المرئي الأساسي من الصورة على الجوال. «يرث سطح المكتب» يستخدم نفس إعداد سطح المكتب.",
+              "source": "Manual",
+              "required": false,
+              "selected": [{ "label": "يرث سطح المكتب (الافتراضي)", "value": "inherit-desktop", "key": "focal-m-inherit" }],
+              "options": [
+                { "label": "يرث سطح المكتب (الافتراضي)", "value": "inherit-desktop", "key": "focal-m-inherit" },
+                { "label": "أعلى - يسار", "value": "top-left", "key": "focal-m-top-left" },
+                { "label": "أعلى - وسط", "value": "top-center", "key": "focal-m-top-center" },
+                { "label": "أعلى - يمين", "value": "top-right", "key": "focal-m-top-right" },
+                { "label": "وسط - يسار", "value": "center-left", "key": "focal-m-center-left" },
+                { "label": "وسط", "value": "center", "key": "focal-m-center" },
+                { "label": "وسط - يمين", "value": "center-right", "key": "focal-m-center-right" },
+                { "label": "أسفل - يسار", "value": "bottom-left", "key": "focal-m-bottom-left" },
+                { "label": "أسفل - وسط", "value": "bottom-center", "key": "focal-m-bottom-center" },
+                { "label": "أسفل - يمين", "value": "bottom-right", "key": "focal-m-bottom-right" }
+              ]
+            },
+            {
               "type": "string",
               "icon": "sicon-format-text-alt",
               "value": null,
@@ -1927,6 +1972,78 @@
           "format": "color",
           "required": false,
           "description": "اتركه فارغاً لاستخدام الأبيض الافتراضي."
+        },
+        {
+          "type": "static",
+          "id": "hero-height-title",
+          "format": "title",
+          "value": "الارتفاع والمحاذاة"
+        },
+        {
+          "id": "hero_height_desktop",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-move",
+          "label": "ارتفاع البطل (سطح المكتب)",
+          "description": "يحدد ارتفاع قسم البطل على شاشات سطح المكتب. «أصلي» يحافظ على النسبة الحالية (16:9 مع حدود). «ملء الشاشة» يملأ ارتفاع النافذة بالكامل.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-d-original" }],
+          "options": [
+            { "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-d-original" },
+            { "label": "مضغوط — 60% من الشاشة", "value": "compact", "key": "hero-height-d-compact" },
+            { "label": "متوسط — 75% من الشاشة", "value": "medium", "key": "hero-height-d-medium" },
+            { "label": "ملء الشاشة الكاملة", "value": "full", "key": "hero-height-d-full" }
+          ]
+        },
+        {
+          "id": "hero_height_mobile",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-move",
+          "label": "ارتفاع البطل (الجوال)",
+          "description": "يحدد ارتفاع قسم البطل على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب. «ملء الشاشة» يتكيف مع ظهور شريط المتصفح.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-m-original" }],
+          "options": [
+            { "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-m-original" },
+            { "label": "مضغوط — 55% من الشاشة", "value": "compact", "key": "hero-height-m-compact" },
+            { "label": "متوسط — 70% من الشاشة", "value": "medium", "key": "hero-height-m-medium" },
+            { "label": "ملء الشاشة الكاملة", "value": "full", "key": "hero-height-m-full" }
+          ]
+        },
+        {
+          "id": "hero_mobile_align",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "محاذاة المحتوى على الجوال",
+          "description": "يحدد محاذاة النصوص والأزرار أفقياً على الأجهزة المحمولة، بصرف النظر عن محاذاة سطح المكتب.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "بداية (الافتراضي)", "value": "start", "key": "hero-align-m-start" }],
+          "options": [
+            { "label": "بداية (يرث إعداد سطح المكتب)", "value": "start", "key": "hero-align-m-start" },
+            { "label": "مركز", "value": "center", "key": "hero-align-m-center" },
+            { "label": "نهاية", "value": "end", "key": "hero-align-m-end" }
+          ]
+        },
+        {
+          "id": "hero_cta2_style",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-type-square",
+          "label": "نمط الزر الثاني",
+          "description": "يتحكم في مظهر زر الدعوة الثاني في جميع شرائح البطل. تبقى ألوان الشريحة الفردية (cta2_bg, cta2_color) فاعلة.",
+          "source": "Manual",
+          "required": true,
+          "selected": [{ "label": "إطار فقط (الافتراضي)", "value": "outline", "key": "hero-cta2-outline" }],
+          "options": [
+            { "label": "إطار فقط (الافتراضي)", "value": "outline", "key": "hero-cta2-outline" },
+            { "label": "مملوء", "value": "solid", "key": "hero-cta2-solid" },
+            { "label": "نص رابط", "value": "text-link", "key": "hero-cta2-text" }
+          ]
         },
         {
           "type": "static",

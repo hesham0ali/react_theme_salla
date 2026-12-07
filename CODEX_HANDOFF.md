@@ -1,22 +1,66 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 10 — 010 UX Remediation)
+**Updated:** 2026-12-07 (session 11 — 011 Component Settings: Hero Phases 1–3)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** pending (see git log)
 **Push status:** pending
-**Working tree:** has uncommitted changes (session 10 work)
 
 ---
 
-## Automated check results (session 10 — 010 UX Remediation, 2026-12-07)
+## Automated check results (session 11 — 011 Hero Phases 1–3, 2026-12-07)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1148/1148 across 82 files (+9 new tests) |
+| `pnpm test` | ✓ 1188/1188 across 82 files (+49 new since session 10) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 011 Component Settings — Hero (Phases 1–3) — ✅ COMPLETE
+
+### Planning corrections completed:
+- **data-model.md**: Full rewrite — all 29 settings documented with complete inheritance rules and backward compat
+- **quickstart.md**: Added scenarios 10–18 (SBC layouts, NA layouts, colors, spacing, arrows)
+- **contracts/settings-011.md**: Added `na_show_arrows` as the 29th setting
+- **tasks.md**: Added T035f (`na_show_arrows` twilight.json) and T040c (CSS), T042d (test)
+
+### Count discrepancy resolved:
+29th setting = `na_show_arrows` boolean — merchant control over carousel navigation arrows. The contracts previously listed 28; this brings the total to 29 as specified in SC-004.
+
+### Product source picker verified:
+`ProductsListSource` type (engine v1.0.228) includes all 9 approved sources: latest, best_selling, sales, top-rated, categories, selected, brands, tags, offers. ✓
+
+### Hero implementation — 6 new settings:
+- **hero_height_desktop**: original(default)/compact(60vh)/medium(75vh)/full(100dvh) — via `--hero-height` CSS variable
+- **hero_height_mobile**: original(default)/compact(55svh)/medium(70svh)/full(100dvh) — svh with vh fallback
+- **hero_mobile_align**: start(default)/center/end — logical CSS on `.hero__copy` at ≤1023px
+- **hero_cta2_style**: outline(default)/solid/text-link — modifier classes on `.btn--hero-ghost`
+- **slides.desktop_focal**: 9 physical presets → `--focal-x`/`--focal-y` inline CSS vars on slide
+- **slides.mobile_focal**: 9 presets + inherit-desktop(default) → `--focal-m-x`/`--focal-m-y` vars
+
+### Files changed in this session:
+- `twilight.json` — +4 hero block-level fields + +2 per-slide focal fields
+- `app/styles/04-components/hero.scss` — height var, height modifiers (desktop+mobile), mobile align, CTA2 styles, focal point CSS vars (2 rules)
+- `app/components/home/HeroBlock.tsx` — FOCAL_MAP, HeroSlide interface (desktop_focal/mobile_focal), HeroBlockProps (new fields), logic in HeroBlock() and slides.map()
+- `specs/011-component-settings/data-model.md` — full rewrite
+- `specs/011-component-settings/quickstart.md` — +9 QA scenarios
+- `specs/011-component-settings/contracts/settings-011.md` — +na_show_arrows
+- `specs/011-component-settings/tasks.md` — T001–T025 marked complete; T035f/T040c/T042d added
+- `tests/components/home/HeroBlock.test.tsx` — +30 tests (phases 2+3)
+
+### Outstanding browser QA (this session):
+- T048: Hero height/align/CTA2/focal — browser verification required (`pnpm dev`)
+
+### Outstanding (next session — SBC + NA phases):
+- Phase 4 (SBC core): T026–T034
+- Phase 4B (SBC expanded): T053–T070
+- Phase 5 (NA full): T035–T044b (incl. T035f `na_show_arrows`)
+- Phase 6 (Integration): T045–T047
+
+---
 
 ---
 

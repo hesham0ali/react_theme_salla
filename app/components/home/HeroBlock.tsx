@@ -5,6 +5,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
+import { readChoice } from '../../lib/formePalette';
 
 /** CDN widths for a full-viewport hero image. */
 const HERO_WIDTHS = [640, 828, 1080, 1280, 1920, 2560] as const;
@@ -41,9 +42,26 @@ export function resolveCta(dest: string | Array<{value?: string}> | undefined, u
   return url || '/';
 }
 
+/** Maps a focal preset value to its physical [x, y] CSS object-position values. */
+export const FOCAL_MAP: Record<string, [string, string]> = {
+  'top-left':     ['left',   'top'],
+  'top-center':   ['center', 'top'],
+  'top-right':    ['right',  'top'],
+  'center-left':  ['left',   'center'],
+  'center':       ['center', 'center'],
+  'center-right': ['right',  'center'],
+  'bottom-left':  ['left',   'bottom'],
+  'bottom-center':['center', 'bottom'],
+  'bottom-right': ['right',  'bottom'],
+};
+
 export interface HeroSlide {
   image?: string;
   mobile_image?: string;
+  /** Desktop image focal point preset (FR-H08). Physical position — identical in RTL/LTR. */
+  desktop_focal?: string | Array<{value?: string}>;
+  /** Mobile image focal point. 'inherit-desktop' (default) → no mobile vars set → CSS cascade. */
+  mobile_focal?: string | Array<{value?: string}>;
   eyebrow?: string;
   title?: string;
   subtitle?: string;
@@ -90,6 +108,14 @@ export interface HeroBlockProps {
     hero_header_overlap?: boolean;
     /** Progress bar and nav arrow color (default white). */
     hero_control_color?: string;
+    /** Hero height on desktop (original | compact | medium | full). Default: original. */
+    hero_height_desktop?: unknown;
+    /** Hero height on mobile (original | compact | medium | full). Default: original. */
+    hero_height_mobile?: unknown;
+    /** Horizontal content alignment on mobile (start | center | end). Default: start. */
+    hero_mobile_align?: unknown;
+    /** Secondary CTA button style (outline | solid | text-link). Default: outline. */
+    hero_cta2_style?: unknown;
     [key: string]: unknown;
   };
 }
@@ -169,12 +195,30 @@ export function HeroBlock({ data }: HeroBlockProps) {
     if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false);
   };
 
+  // Height modifier classes (FR-H01, FR-H02).
+  const heightDesktop = readChoice(data.hero_height_desktop) ?? 'original';
+  const heightMobile  = readChoice(data.hero_height_mobile)  ?? 'original';
+  const heightDesktopClass = heightDesktop !== 'original' ? `forme-hero--h-desktop-${heightDesktop}` : '';
+  const heightMobileClass  = heightMobile  !== 'original' ? `forme-hero--h-mobile-${heightMobile}`  : '';
+
+  // Mobile content alignment modifier (FR-H04).
+  const mobileAlign = readChoice(data.hero_mobile_align) ?? 'start';
+  const alignMod = mobileAlign !== 'start' ? `forme-hero--mobile-align-${mobileAlign}` : '';
+
+  // CTA2 style modifier (FR-H06).
+  const cta2Style = readChoice(data.hero_cta2_style) ?? 'outline';
+  const cta2Mod = cta2Style !== 'outline' ? `forme-hero--cta2-${cta2Style}` : '';
+
   // CSS modifier classes for animation settings.
   const heroMods = [
     !animateEnabled && 'forme-hero--no-animate',
     animateEnabled && !kenBurns && 'forme-hero--no-ken-burns',
     animateEnabled && !crossfade && 'forme-hero--no-crossfade',
     animateEnabled && !animateText && 'forme-hero--no-text-anim',
+    heightDesktopClass,
+    heightMobileClass,
+    alignMod,
+    cta2Mod,
   ]
     .filter(Boolean)
     .join(' ');
@@ -199,9 +243,26 @@ export function HeroBlock({ data }: HeroBlockProps) {
         const align = slide.align === 'end' ? 'end' : 'start';
         const hasMobile = !!slide.mobile_image;
 
+        // Per-slide focal point (FR-H08, FR-H09).
+        const dFocal = readChoice(slide.desktop_focal) ?? 'center';
+        const mFocal = readChoice(slide.mobile_focal) ?? 'inherit-desktop';
+        const [dfx, dfy] = FOCAL_MAP[dFocal] ?? ['center', 'center'];
+        const focalDesktopVars =
+          dFocal !== 'center'
+            ? { '--focal-x': dfx, '--focal-y': dfy }
+            : {};
+        const focalMobileVars =
+          mFocal !== 'inherit-desktop' && mFocal !== 'center'
+            ? { '--focal-m-x': (FOCAL_MAP[mFocal] ?? ['center', 'center'])[0], '--focal-m-y': (FOCAL_MAP[mFocal] ?? ['center', 'center'])[1] }
+            : mFocal === 'center' && dFocal !== 'center'
+            ? { '--focal-m-x': 'center', '--focal-m-y': 'center' }
+            : {};
+
         // Per-slide CSS custom properties for color overrides.
         const overlayOpacity = toOpacity(slide.overlay_opacity);
         const slideStyle = {
+          ...focalDesktopVars,
+          ...focalMobileVars,
           ...(slide.eyebrow_color ? { '--hero-eyebrow-color': slide.eyebrow_color } : {}),
           ...(slide.heading_color ? { '--hero-heading-color': slide.heading_color } : {}),
           ...(slide.sub_color ? { '--hero-sub-color': slide.sub_color } : {}),

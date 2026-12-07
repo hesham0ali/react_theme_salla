@@ -713,4 +713,221 @@ describe('HeroBlock — G4 global animation kill-switch', () => {
     fireEvent.click(container.querySelector('[aria-label="Next slide"]')!);
     expect(container.querySelector('.hero__slide:nth-child(2)')!.classList.contains('is-active')).toBe(true);
   });
+
+  // ---- 011: Hero height desktop (FR-H01) -----------------------------------
+
+  describe('Hero height desktop', () => {
+    it('original → no desktop height class', () => {
+      const { container } = renderHero([{}], { hero_height_desktop: 'original' });
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--h-desktop-/);
+    });
+
+    it('unset → no desktop height class (backward compat)', () => {
+      const { container } = renderHero([{}]);
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--h-desktop-/);
+    });
+
+    it('compact → forme-hero--h-desktop-compact', () => {
+      const { container } = renderHero([{}], { hero_height_desktop: 'compact' });
+      expect(container.querySelector('.forme-hero--h-desktop-compact')).not.toBeNull();
+    });
+
+    it('medium → forme-hero--h-desktop-medium', () => {
+      const { container } = renderHero([{}], { hero_height_desktop: 'medium' });
+      expect(container.querySelector('.forme-hero--h-desktop-medium')).not.toBeNull();
+    });
+
+    it('full → forme-hero--h-desktop-full', () => {
+      const { container } = renderHero([{}], { hero_height_desktop: 'full' });
+      expect(container.querySelector('.forme-hero--h-desktop-full')).not.toBeNull();
+    });
+
+    it('accepts items-array format from engine', () => {
+      const { container } = renderHero([{}], {
+        hero_height_desktop: [{ value: 'compact' }],
+      });
+      expect(container.querySelector('.forme-hero--h-desktop-compact')).not.toBeNull();
+    });
+  });
+
+  // ---- 011: Hero height mobile (FR-H02) ------------------------------------
+
+  describe('Hero height mobile', () => {
+    it('original → no mobile height class', () => {
+      const { container } = renderHero([{}], { hero_height_mobile: 'original' });
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--h-mobile-/);
+    });
+
+    it('compact → forme-hero--h-mobile-compact', () => {
+      const { container } = renderHero([{}], { hero_height_mobile: 'compact' });
+      expect(container.querySelector('.forme-hero--h-mobile-compact')).not.toBeNull();
+    });
+
+    it('medium → forme-hero--h-mobile-medium', () => {
+      const { container } = renderHero([{}], { hero_height_mobile: 'medium' });
+      expect(container.querySelector('.forme-hero--h-mobile-medium')).not.toBeNull();
+    });
+
+    it('full → forme-hero--h-mobile-full', () => {
+      const { container } = renderHero([{}], { hero_height_mobile: 'full' });
+      expect(container.querySelector('.forme-hero--h-mobile-full')).not.toBeNull();
+    });
+  });
+
+  // ---- 011: Mobile content alignment (FR-H04) ------------------------------
+
+  describe('Hero mobile align', () => {
+    it('start → no align class (default)', () => {
+      const { container } = renderHero([{}], { hero_mobile_align: 'start' });
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--mobile-align-/);
+    });
+
+    it('unset → no align class (backward compat)', () => {
+      const { container } = renderHero([{}]);
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--mobile-align-/);
+    });
+
+    it('center → forme-hero--mobile-align-center', () => {
+      const { container } = renderHero([{}], { hero_mobile_align: 'center' });
+      expect(container.querySelector('.forme-hero--mobile-align-center')).not.toBeNull();
+    });
+
+    it('end → forme-hero--mobile-align-end', () => {
+      const { container } = renderHero([{}], { hero_mobile_align: 'end' });
+      expect(container.querySelector('.forme-hero--mobile-align-end')).not.toBeNull();
+    });
+  });
+
+  // ---- 011: CTA2 style (FR-H06) --------------------------------------------
+
+  describe('Hero CTA2 style', () => {
+    it('outline → no cta2 class (default)', () => {
+      const { container } = renderHero([{}], { hero_cta2_style: 'outline' });
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--cta2-/);
+    });
+
+    it('unset → no cta2 class (backward compat)', () => {
+      const { container } = renderHero([{}]);
+      const section = container.querySelector('section.forme-hero')!;
+      expect(section.className).not.toMatch(/forme-hero--cta2-/);
+    });
+
+    it('solid → forme-hero--cta2-solid', () => {
+      const { container } = renderHero([{}], { hero_cta2_style: 'solid' });
+      expect(container.querySelector('.forme-hero--cta2-solid')).not.toBeNull();
+    });
+
+    it('text-link → forme-hero--cta2-text-link', () => {
+      const { container } = renderHero([{}], { hero_cta2_style: 'text-link' });
+      expect(container.querySelector('.forme-hero--cta2-text-link')).not.toBeNull();
+    });
+
+    it('per-slide cta2_bg inline style is preserved alongside cta2 class', () => {
+      const { container } = renderHero(
+        [{ cta2_text: 'Shop', cta2_bg: '#FF0000' } as unknown as Record<string, string>],
+        { hero_cta2_style: 'solid' }
+      );
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--hero-cta2-bg')).toBe('#FF0000');
+      expect(container.querySelector('.forme-hero--cta2-solid')).not.toBeNull();
+    });
+  });
+
+  // ---- 011: G4 animation + height coexistence (FR-C05) ---------------------
+
+  it('forme-hero--no-animate and height modifier coexist when both are set', () => {
+    themeSettings = { forme_animations: false };
+    const { container } = renderHero([{}], { hero_height_desktop: 'compact' });
+    const section = container.querySelector('section.forme-hero')!;
+    expect(section.className).toContain('forme-hero--no-animate');
+    expect(section.className).toContain('forme-hero--h-desktop-compact');
+  });
+
+  // ---- 011: Focal points (FR-H08, FR-H09) ----------------------------------
+
+  describe('Focal point — desktop', () => {
+    it('center → no focal CSS vars (default)', () => {
+      const { container } = renderHero([{ desktop_focal: 'center' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('');
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('');
+    });
+
+    it('unset → no focal CSS vars (backward compat)', () => {
+      const { container } = renderHero([{}]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('');
+    });
+
+    it('top-left → --focal-x: left, --focal-y: top', () => {
+      const { container } = renderHero([{ desktop_focal: 'top-left' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('left');
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('top');
+    });
+
+    it('bottom-right → --focal-x: right, --focal-y: bottom', () => {
+      const { container } = renderHero([{ desktop_focal: 'bottom-right' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('right');
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('bottom');
+    });
+
+    it('center-right → --focal-x: right, --focal-y: center', () => {
+      const { container } = renderHero([{ desktop_focal: 'center-right' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('right');
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('center');
+    });
+
+    it('accepts items-array format from engine', () => {
+      const { container } = renderHero([{ desktop_focal: [{ value: 'top-center' }] } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('top');
+    });
+  });
+
+  describe('Focal point — mobile', () => {
+    it('inherit-desktop → no mobile focal vars', () => {
+      const { container } = renderHero([{ desktop_focal: 'top-left', mobile_focal: 'inherit-desktop' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-m-x')).toBe('');
+      expect(slide.style.getPropertyValue('--focal-m-y')).toBe('');
+    });
+
+    it('unset mobile_focal → no mobile focal vars', () => {
+      const { container } = renderHero([{ desktop_focal: 'top-left' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-m-x')).toBe('');
+    });
+
+    it('bottom-center → --focal-m-x: center, --focal-m-y: bottom', () => {
+      const { container } = renderHero([{ mobile_focal: 'bottom-center' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-m-x')).toBe('center');
+      expect(slide.style.getPropertyValue('--focal-m-y')).toBe('bottom');
+    });
+
+    it('mobile focal set independently of desktop focal', () => {
+      const { container } = renderHero([{ desktop_focal: 'top-left', mobile_focal: 'bottom-right' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-x')).toBe('left');
+      expect(slide.style.getPropertyValue('--focal-y')).toBe('top');
+      expect(slide.style.getPropertyValue('--focal-m-x')).toBe('right');
+      expect(slide.style.getPropertyValue('--focal-m-y')).toBe('bottom');
+    });
+
+    it('mobile_focal: center with non-center desktop → sets --focal-m-x/y to center', () => {
+      const { container } = renderHero([{ desktop_focal: 'top-left', mobile_focal: 'center' } as unknown as Record<string, string>]);
+      const slide = container.querySelector('.hero__slide') as HTMLElement;
+      expect(slide.style.getPropertyValue('--focal-m-x')).toBe('center');
+      expect(slide.style.getPropertyValue('--focal-m-y')).toBe('center');
+    });
+  });
 });
