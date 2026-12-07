@@ -1,0 +1,243 @@
+# Tasks: 012 — PLP Category Pages
+
+**Spec**: spec.md | **Plan**: plan.md | **Contracts**: contracts/settings-012.md
+
+---
+
+## Phase 1: Setup (Read-only prereqs)
+
+- [ ] T001 Read `app/components/product/ProductListPage.tsx` كاملاً — تأكيد بنية CatalogToolbar وCatalogGrid قبل أي تعديل
+- [ ] T002 [P] Read `app/styles/04-components/product-list.scss` — تحديد نقاط إضافة CSS Rules
+- [ ] T003 [P] Read `.s-products-list-wrapper` rules في `product.scss` — تأكيد grid rules الحالية
+- [ ] T004 [P] Read قسم المنتجات في `twilight.json` — تأكيد موضع الإضافة
+
+**Checkpoint**: جميع نقاط التوسيع مؤكَّدة.
+
+---
+
+## Phase 2: Category Header (FR-H01–FR-H12)
+
+### 2A. twilight.json
+
+- [ ] T005 Add قسم static title "صفحة الفئات / القوائم" إلى twilight.json
+- [ ] T006 [P] Add `plp_category_header_layout` dropdown — contracts §plp_category_header_layout
+- [ ] T007 [P] Add `plp_banner_height_desktop` dropdown — مشروط: plp_category_header_layout=banner
+- [ ] T008 [P] Add `plp_banner_height_mobile` dropdown — مشروط: plp_category_header_layout=banner
+- [ ] T009 [P] Add `plp_banner_image_fit` dropdown — مشروط: banner
+- [ ] T010 [P] Add `plp_banner_focal_x` + `plp_banner_focal_y` — مشروط: banner
+- [ ] T011 [P] Add `plp_show_category_description` boolean
+- [ ] T012 [P] Add `plp_banner_overlay` boolean — مشروط: banner
+- [ ] T013 [P] Add `plp_banner_overlay_opacity` number — مشروط: banner + overlay
+- [ ] T014 [P] Add `plp_category_header_scheme` dropdown
+- [ ] T015 Run `pnpm check:manifest` — 0 errors
+
+### 2B. CategoryHeader.tsx (جديد)
+
+- [ ] T016 Create `app/components/product/CategoryHeader.tsx` — 3 modes (banner/compact/text) + fallback
+  - Props: `source`, `layout`, `showDescription`, `overlay`, `overlayOpacity`, `scheme`, `imageFit`, `focalX`, `focalY`, `bannerHeightDesktop`, `bannerHeightMobile`
+  - Mode banner + !image → mode text (fallback)
+  - overlay → `<div class="plp-overlay">` بـ `--plp-overlay-opacity`
+  - scheme → `forme-scheme-dark/light` على `.plp-head-wrap`
+  - صورة focal → inline `--plp-focal-x`/`--plp-focal-y` على img
+
+### 2C. product-list.scss — Category Header Rules
+
+- [ ] T017 Add `.plp-banner` styles: position relative, height var(--plp-banner-h, 320px), img absolute cover
+- [ ] T018 [P] Add `.plp-head` styles: FORME typography tokens للعنوان والوصف
+- [ ] T019 [P] Add `.plp-overlay`: absolute inset-0, background var(--forme-text), opacity var(--plp-overlay-opacity)/100
+- [ ] T020 [P] Add `@media (max-width: 1023px)` override لـ `--plp-banner-h`
+- [ ] T021 [P] Add `@supports not (height: 1dvh)` fallback لـ `full` height
+- [ ] T022 [P] Add `.plp-head--compact` styles: flex row مع صورة
+
+### 2D. ProductListPage.tsx — ربط CategoryHeader
+
+- [ ] T023 Import `CategoryHeader` وإضافتها للـ JSX (للفئات فقط: `source.type === 'categories'`)
+- [ ] T024 Read theme settings ذات الصلة وتمريرها كـ props
+
+### 2E. Tests
+
+- [ ] T025 [P] Create `tests/components/product/CategoryHeader.test.tsx` — +10 tests:
+  - banner + image → .plp-banner ظاهر
+  - banner + !image → fallback text mode
+  - compact → .plp-head--compact
+  - text → لا .plp-banner
+  - overlay true → .plp-overlay
+  - showDescription false → لا .plp-desc
+  - scheme dark → forme-scheme-dark
+  - focal → --plp-focal-x/y inline style
+
+**Phase 2 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+
+---
+
+## Phase 3: Product Grid & Density (FR-G01–FR-G08)
+
+### 3A. twilight.json
+
+- [ ] T026 Add `plp_desktop_columns`, `plp_tablet_columns`, `plp_mobile_columns` dropdowns
+- [ ] T027 [P] Add `plp_show_density_controls`, `plp_enable_list_view` booleans
+- [ ] T028 Run `pnpm check:manifest`
+
+### 3B. product-list.scss — Grid CSS Vars
+
+- [ ] T029 Replace fixed `grid-template-columns` rules بـ CSS var approach:
+  - `repeat(var(--plp-cols-desktop, 4), minmax(0, 1fr))`
+  - `@media (max-width: 1023px): repeat(var(--plp-cols-tablet, 2), ...)`
+  - `@media (max-width: 767px): repeat(var(--plp-cols-mobile, 2), ...)`
+  - يحافظ على `s-products-list-cols-5` rule الموجودة كـ override
+
+### 3C. ProductListPage.tsx — inline style + density controls
+
+- [ ] T030 Derive `plpColsDesktop`, `plpColsTablet`, `plpColsMobile` من theme settings
+- [ ] T031 [P] Apply inline style `{ '--plp-cols-desktop': X, '--plp-cols-tablet': Y, '--plp-cols-mobile': Z }` على `.s-products-list-wrapper`
+- [ ] T032 [P] Add density controls إلى CatalogToolbar (comfortable/compact buttons + localStorage)
+- [ ] T033 [P] Add list view button بشرط `plp_enable_list_view: true`
+
+### 3D. Tests
+
+- [ ] T034 [P] Update `tests/components/product/ProductListPage.test.tsx` — +10 tests:
+  - `plp_desktop_columns: '5'` → `--plp-cols-desktop: 5` on grid wrapper
+  - `plp_tablet_columns: '3'` → `--plp-cols-tablet: 3`
+  - unset → `--plp-cols-desktop: 4` (backward compat)
+  - density controls ظاهرة عند `plp_show_density_controls: true`
+  - list view button ظاهر عند `plp_enable_list_view: true`
+
+**Phase 3 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+
+---
+
+## Phase 4: Subcategory Navigation (FR-S01–FR-S07)
+
+### 4A. twilight.json
+
+- [ ] T035 Add `plp_show_subcategories`, `plp_subcats_layout`, `plp_subcats_image_fit`, `plp_subcats_desktop_cols`, `plp_subcats_show_products`
+- [ ] T035b [P] Add `plp_subcats_heading` (string, format: text, multilanguage: true, value: null) — contracts §plp_subcats_heading
+- [ ] T035c [P] Add `plp_subcats_bg_color` (string, format: color, value: null) — contracts §plp_subcats_bg_color
+- [ ] T036 Run `pnpm check:manifest`
+
+### 4B. SubcatNav.tsx (جديد)
+
+- [ ] T037 Create `app/components/product/SubcatNav.tsx`
+  - Props: `subcategories`, `layout`, `imageFit`, `desktopCols`, `heading?`, `bgColor?`
+  - إرجاع null إذا `!subcategories.length`
+  - 4 تخطيطات: pills/circles/squares/text
+  - `<Link to={cat.url}>` من المحرك
+  - horizontal scroll بـ `scroll-snap-type: x mandatory`
+  - عند desktopCols ≠ auto: `--subcats-cols: N` inline style
+  - heading: `<h2 class="plp-subcats-heading">` فقط عند قيمة غير فارغة
+  - bgColor: `style={{ '--plp-subcats-bg': bgColor }}` على `.plp-subcats-wrap` عند قيمة غير null
+  - صورة غائبة: `<div class="subcats__img-placeholder" aria-hidden="true">` (circles/squares/pills فقط)
+
+### 4C. product-list.scss — Subcats Rules
+
+- [ ] T038 Add `.plp-subcats-wrap`, `.plp-subcats-heading`, `.subcats`, `.subcats--pills`, `.subcats--circles`, `.subcats--squares`, `.subcats__img` rules
+  - `.subcats--circles .subcats__img { border-radius: 50%; }` — شكل دائري مستقل
+  - `.subcats--squares .subcats__img { border-radius: var(--forme-radius, 4px); }` — يرث global radius
+  - `.plp-subcats-wrap { background: var(--plp-subcats-bg, transparent); }`
+- [ ] T039 [P] Add `.subcats__img-placeholder` fallback: مربع رمادي + أيقونة زخرفية، `aria-hidden="true"`
+
+### 4D. ProductListPage.tsx — ربط SubcatNav
+
+- [ ] T040 Import SubcatNav وإضافتها بعد CategoryHeader
+- [ ] T041 [P] منطق `plp_subcats_show_products`: إخفاء CatalogGrid عند `hide_when_subcats`
+
+### 4E. Tests
+
+- [ ] T042 [P] Create `tests/components/product/SubcatNav.test.tsx` — +12 tests:
+  - [] → null
+  - layout pills → .subcats--pills
+  - layout circles → .subcats--circles
+  - text → لا صور
+  - desktopCols '4' → --subcats-cols: 4
+  - كل link → href صحيح
+  - heading موجود → <h2> في الـ DOM
+  - heading فارغ/null → لا <h2>
+  - bgColor موجود → --plp-subcats-bg inline style
+  - bgColor null → لا inline style
+  - صورة غائبة → .subcats__img-placeholder
+  - تخطيط text + صورة غائبة → لا placeholder
+
+**Phase 4 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+
+---
+
+## Phase 5: Active Filter Chips (FR-F01–FR-F09)
+
+### 5A. twilight.json
+
+- [ ] T043 Add `plp_show_filter_chips`, `plp_show_clear_all`, `plp_show_filter_count_badge`
+- [ ] T044 Run `pnpm check:manifest`
+
+### 5B. FilterChips.tsx (جديد)
+
+- [ ] T045 Create `app/components/product/FilterChips.tsx`
+  - يستورد `parseFiltersFromSearch` من المحرك
+  - يقرأ `location.searchStr` بـ `useLocation`
+  - يطابق keys بـ `filters` من loader للتسميات
+  - يرندر null عند لا chips
+  - كل chip: label + value + زر × يُنفِّذ URL mutation بـ `useNavigate`
+  - "مسح الكل": يحذف جميع `filters[*]` params
+  - Props: `filters` (loader), `showClearAll`, `showFilterChips`
+
+### 5C. product-list.scss — Chips Rules
+
+- [ ] T046 Add `.plp-chips` + `.fchip` + `.fchip-clear` FORME-token-styled rules
+
+### 5D. CatalogToolbar — filter count badge
+
+- [ ] T047 Add badge لعداد الفلاتر النشطة على زر الفلاتر (desktop + mobile trigger)
+  - يظهر عند `showFilterCountBadge && activeCount > 0`
+
+### 5E. Tests
+
+- [ ] T048 [P] Create `tests/components/product/FilterChips.test.tsx` — +10 tests:
+  - search '' → null
+  - search ?filters[color]=red → chip "اللون: أحمر"
+  - × على chip → navigate بدون ذلك الفلتر
+  - مسح الكل → navigate بدون filters params
+  - search params الأخرى محفوظة بعد الإزالة
+  - showClearAll false → لا زر مسح
+
+**Phase 5 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+
+---
+
+## Phase 6: Integration, Token Migration & Final Gate
+
+- [ ] T049 Migrate Tailwind utilities في product-list.scss → FORME tokens:
+  - `bg-white` → `var(--forme-bg)`
+  - `border-gray-100/200` → `var(--forme-border)`
+  - `text-gray-700/400` → `var(--forme-text)` / `var(--forme-muted)`
+- [ ] T050 [P] Create `tests/integration/012-plp-integration.test.tsx` — +8 tests backward compat
+- [ ] T051 [P] Final gate: `pnpm test` (expect ≥ 1322+) + `pnpm typecheck` + `pnpm build` + `pnpm check:manifest` + `git diff --check`
+- [ ] T052 Update `CODEX_HANDOFF.md` و`FORME-MASTER-PLAN.md`
+
+---
+
+## Phase 7: Browser QA (requires `pnpm dev`)
+
+- [ ] T053 ⚠️ BROWSER-ONLY — Category banner: 3 تخطيطات، fallback بدون صورة، overlay، focal، mobile heights
+- [ ] T054 ⚠️ BROWSER-ONLY — Subcategory nav: 4 تخطيطات، scrolling، navigation، fallback بدون صور
+- [ ] T055 ⚠️ BROWSER-ONLY — Grid columns: 2/3/4/5 desktop، density controls، localStorage persistence
+- [ ] T056 ⚠️ BROWSER-ONLY — Filter chips: تطبيق فلتر → ظهور chip، × للإزالة، مسح الكل، URL sync، back/forward
+- [ ] T057 ⚠️ BROWSER-ONLY — FORME tokens: dark/light scheme، RTL/LTR، mobile responsiveness
+- [ ] T058 ⚠️ BROWSER-ONLY — [011-T048] Hero settings browser QA: height/align/CTA2/focal — requires `pnpm dev`
+- [ ] T059 ⚠️ BROWSER-ONLY — [011-T049] ShopByCategory browser QA: layout variants, image fit, scheme, colors
+- [ ] T060 ⚠️ BROWSER-ONLY — [011-T050] NewArrivals browser QA: layout/grid, columns, autoplay, source retrieval
+- [ ] T061 ⚠️ BROWSER-ONLY — [011-T051 / 010-T048] Theme editor browser QA: all 23 settings (010) with correct Arabic labels
+- [ ] T062 ⚠️ BROWSER-ONLY — [011-T052 / 010-T049] quickstart.md scenarios 1–8: logo sizes, scroll modes, dark scheme, cart icon, watermark
+
+---
+
+## Implementation Summary
+
+| Phase | Tasks | New Tests | Settings |
+|-------|-------|-----------|----------|
+| 1 (Setup) | T001–T004 | — | — |
+| 2 (CategoryHeader) | T005–T025 | +10 | 10 |
+| 3 (Grid/Density) | T026–T034 | +10 | 5 |
+| 4 (SubcatNav) | T035–T042 (+ T035b,T035c) | +12 | 7 |
+| 5 (FilterChips) | T043–T048 | +10 | 3 |
+| 6 (Integration) | T049–T052 | +8 | — |
+| 7 (Browser QA) | T053–T062 | — | — |
+| **Total** | **64 tasks** | **+50 tests** | **25 settings** |
