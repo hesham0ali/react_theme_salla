@@ -1926,6 +1926,275 @@
         "ar": "يتيح للعميل التبديل إلى عرض بطاقات منتجات أفقية",
         "en": "Let customers switch to horizontal product card list view"
       }
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-title-plp-subcats",
+      "value": {
+        "ar": "التصنيفات الفرعية",
+        "en": "Subcategory Navigation"
+      }
+    },
+    {
+      "id": "plp_show_subcategories",
+      "type": "boolean",
+      "icon": "sicon-category",
+      "value": true,
+      "label": {
+        "ar": "إظهار التصنيفات الفرعية",
+        "en": "Show Subcategories"
+      },
+      "description": {
+        "ar": "يعرض التصنيفات الفرعية المباشرة أعلى القائمة. يُخفى تلقائياً إذا لم تكن هناك فئات فرعية.",
+        "en": "Shows direct subcategories above the product list. Hidden automatically when there are none."
+      }
+    },
+    {
+      "id": "plp_subcats_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "value": "pills",
+      "label": {
+        "ar": "تخطيط التصنيفات الفرعية",
+        "en": "Subcategory Layout"
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "شرائح مصوّرة أفقية (الافتراضي)",
+            "en": "Image Pills (Default)"
+          },
+          "value": "pills",
+          "key": "subcats-pills"
+        },
+        {
+          "label": {
+            "ar": "صور دائرية",
+            "en": "Circles"
+          },
+          "value": "circles",
+          "key": "subcats-circles"
+        },
+        {
+          "label": {
+            "ar": "صور مربعة",
+            "en": "Squares"
+          },
+          "value": "squares",
+          "key": "subcats-squares"
+        },
+        {
+          "label": {
+            "ar": "نصوص فقط",
+            "en": "Text Only"
+          },
+          "value": "text",
+          "key": "subcats-text"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "plp_subcats_image_fit",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "value": "cover",
+      "label": {
+        "ar": "عرض صور التصنيفات الفرعية",
+        "en": "Subcategory Image Fit"
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "ملء الإطار (الافتراضي)",
+            "en": "Cover (Default)"
+          },
+          "value": "cover",
+          "key": "subcats-fit-cover"
+        },
+        {
+          "label": {
+            "ar": "إظهار الصورة كاملة",
+            "en": "Contain"
+          },
+          "value": "contain",
+          "key": "subcats-fit-contain"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "plp_subcats_layout",
+          "operation": "!=",
+          "value": "text"
+        }
+      ]
+    },
+    {
+      "id": "plp_subcats_desktop_cols",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "value": "auto",
+      "label": {
+        "ar": "عرض التصنيفات الفرعية (سطح المكتب)",
+        "en": "Subcategory Desktop Layout"
+      },
+      "description": {
+        "ar": "«تمرير» يعرضها في شريط أفقي. اختر عدد أعمدة لعرض شبكة ثابتة.",
+        "en": "Scroll shows them as a horizontal strip. Choose columns for a fixed grid."
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "تمرير أفقي (الافتراضي)",
+            "en": "Horizontal Scroll (Default)"
+          },
+          "value": "auto",
+          "key": "subcats-dc-auto"
+        },
+        {
+          "label": {
+            "ar": "3 أعمدة",
+            "en": "3 Columns"
+          },
+          "value": "3",
+          "key": "subcats-dc-3"
+        },
+        {
+          "label": {
+            "ar": "4 أعمدة",
+            "en": "4 Columns"
+          },
+          "value": "4",
+          "key": "subcats-dc-4"
+        },
+        {
+          "label": {
+            "ar": "5 أعمدة",
+            "en": "5 Columns"
+          },
+          "value": "5",
+          "key": "subcats-dc-5"
+        },
+        {
+          "label": {
+            "ar": "6 أعمدة",
+            "en": "6 Columns"
+          },
+          "value": "6",
+          "key": "subcats-dc-6"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "plp_subcats_show_products",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-products",
+      "value": "always",
+      "label": {
+        "ar": "عرض المنتجات مع التصنيفات الفرعية",
+        "en": "Product Grid Visibility"
+      },
+      "description": {
+        "ar": "«إخفاء عند وجود فئات فرعية» يُبرز التصنيفات فقط ويخفي شبكة المنتجات.",
+        "en": "\"Hide when subcats\" highlights subcategories and hides the product grid."
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "إظهار دائماً (الافتراضي)",
+            "en": "Always Show (Default)"
+          },
+          "value": "always",
+          "key": "subcats-sp-always"
+        },
+        {
+          "label": {
+            "ar": "إخفاء عند وجود فئات فرعية",
+            "en": "Hide When Subcats Exist"
+          },
+          "value": "hide_when_subcats",
+          "key": "subcats-sp-hide"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "plp_subcats_heading",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "value": null,
+      "multilanguage": true,
+      "label": {
+        "ar": "عنوان قسم التصنيفات الفرعية",
+        "en": "Subcategory Section Heading"
+      },
+      "description": {
+        "ar": "نص يظهر فوق التصنيفات الفرعية. اتركه فارغاً لإخفاء العنوان تماماً.",
+        "en": "Text shown above subcategories. Leave empty to hide the heading entirely."
+      },
+      "placeholder": {
+        "ar": "مثال: تصفح حسب الفئة",
+        "en": "e.g. Browse by Category"
+      },
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "plp_subcats_bg_color",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-bucket",
+      "value": null,
+      "label": {
+        "ar": "لون خلفية قسم التصنيفات الفرعية",
+        "en": "Subcategory Background Color"
+      },
+      "description": {
+        "ar": "اتركه فارغاً لاستخدام الخلفية التلقائية. تأكد من تباين كافٍ مع لون النص.",
+        "en": "Leave empty for the default page background. Ensure sufficient contrast with text."
+      },
+      "conditions": [
+        {
+          "id": "plp_show_subcategories",
+          "operation": "=",
+          "value": true
+        }
+      ]
     }
   ],
   "components": [

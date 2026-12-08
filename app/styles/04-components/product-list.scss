@@ -202,6 +202,169 @@
   }
 }
 
+/* ─────────────────────────────────────────────
+   Subcategory Navigation (spec 012 Phase 4)
+   SubcatNav.tsx — .plp-subcats-wrap > .subcats
+   ───────────────────────────────────────────── */
+
+.plp-subcats-wrap {
+  background: var(--plp-subcats-bg, transparent);
+  margin-block-end: 1.25rem;
+}
+
+.plp-subcats-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--forme-text, inherit);
+  margin-block-end: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+/* Base: horizontal scroll strip (default for all layouts) */
+.subcats {
+  list-style: none;
+  margin: 0;
+  padding-inline-start: 0;
+  padding-block-end: 0.25rem;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.subcats__item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.subcats__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  text-decoration: none;
+  color: var(--forme-text, inherit);
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.subcats__name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  max-width: 6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shared image base */
+.subcats__img {
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  display: block;
+  object-fit: cover;
+
+  &--contain {
+    object-fit: contain;
+  }
+}
+
+/* Layout: pills — small horizontal chips with inline image + name */
+.subcats--pills {
+  .subcats__link {
+    flex-direction: row;
+    padding: 0.375rem 0.625rem 0.375rem 0.375rem;
+    border-radius: var(--forme-radius, 4px);
+    border: 1px solid var(--forme-border, #e5e7eb);
+    background: var(--forme-surface, #fff);
+    gap: 0.5rem;
+  }
+
+  .subcats__img,
+  .subcats__img-placeholder {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: calc(var(--forme-radius, 4px) - 2px);
+  }
+
+  .subcats__name {
+    max-width: 9rem;
+    white-space: nowrap;
+  }
+}
+
+/* Layout: circles — round images, name below */
+.subcats--circles {
+  .subcats__img,
+  .subcats__img-placeholder {
+    border-radius: 50%;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+/* Layout: squares — rounded-rect images, name below */
+.subcats--squares {
+  .subcats__img,
+  .subcats__img-placeholder {
+    border-radius: var(--forme-radius, 4px);
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+/* Layout: text-only links, no images */
+.subcats--text {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  scroll-snap-type: none;
+
+  .subcats__link {
+    flex-direction: row;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--forme-radius, 4px);
+    border: 1px solid var(--forme-border, #e5e7eb);
+    background: var(--forme-surface, #fff);
+  }
+}
+
+/* Desktop grid mode — when plp_subcats_desktop_cols ≠ 'auto' */
+.subcats--grid-cols {
+  @media (min-width: 1024px) {
+    display: grid;
+    grid-template-columns: repeat(var(--subcats-cols, 4), minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+
+    .subcats__item {
+      flex-shrink: unset;
+    }
+
+    /* text layout in grid: allow names to wrap */
+    &.subcats--text .subcats__name {
+      white-space: normal;
+    }
+  }
+}
+
+/* Missing-image placeholder */
+.subcats__img-placeholder {
+  background: var(--forme-surface, #f3f4f6);
+  border: 1px solid var(--forme-border, #e5e7eb);
+  flex-shrink: 0;
+}
+
 /*
   List view — the engine's horizontal product card. Space the image off the
   content and make the add-to-cart solid + pill, matching the grid card.

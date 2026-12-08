@@ -32,6 +32,13 @@ import {
   type BannerHeightDesktop,
   type BannerHeightMobile,
 } from './CategoryHeader';
+import {
+  SubcatNav,
+  type SubcatLayout,
+  type SubcatImageFit,
+  type SubcatDesktopCols,
+  type SubcatItem,
+} from './SubcatNav';
 import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
@@ -485,6 +492,27 @@ export function ProductListPage({
   const location = useLocation();
   const themeSettings = theme?.settings as Record<string, unknown> | undefined;
 
+  // Phase 4: subcategory navigation settings
+  const showSubcats = themeSettings?.plp_show_subcategories !== false;
+  const subcatsLayout = ((themeSettings?.plp_subcats_layout as string) || 'pills') as SubcatLayout;
+  const subcatsImageFit = ((themeSettings?.plp_subcats_image_fit as string) || 'cover') as SubcatImageFit;
+  const subcatsDesktopCols = ((themeSettings?.plp_subcats_desktop_cols as string) || 'auto') as SubcatDesktopCols;
+  const subcatsShowProducts = (themeSettings?.plp_subcats_show_products as string) || 'always';
+  const subcatsHeading = (themeSettings?.plp_subcats_heading as string) || null;
+  const subcatsBgColor = (themeSettings?.plp_subcats_bg_color as string) || null;
+
+  // Derive subcategories from source entity (categories pages only)
+  type CategoryEntity = {
+    name: string;
+    image?: string | null;
+    description?: string | null;
+    sub_categories?: SubcatItem[];
+    items?: SubcatItem[];
+  };
+  const categoryEntity =
+    source.type === 'categories' ? (source.entity as CategoryEntity | undefined) : undefined;
+  const subcategories: SubcatItem[] = categoryEntity?.sub_categories ?? categoryEntity?.items ?? [];
+
   // Phase 3: grid column settings
   const merchantDesktopCols = Number(themeSettings?.plp_desktop_columns) || 4;
   const merchantTabletCols = Number(themeSettings?.plp_tablet_columns) || 2;
@@ -606,6 +634,10 @@ export function ProductListPage({
     '--plp-cols-mobile': String(merchantMobileCols),
   } as React.CSSProperties;
 
+  // Phase 4: hide product grid when subcats-only mode and there are subcategories
+  const hideProducts =
+    subcatsShowProducts === 'hide_when_subcats' && subcategories.length > 0;
+
   return (
     <div
       key={listKey}
@@ -631,6 +663,17 @@ export function ProductListPage({
         bannerHeightDesktop={((themeSettings?.plp_banner_height_desktop as string) || 'medium') as BannerHeightDesktop}
         bannerHeightMobile={((themeSettings?.plp_banner_height_mobile as string) || 'small') as BannerHeightMobile}
       />
+
+      {showSubcats && (
+        <SubcatNav
+          subcategories={subcategories}
+          layout={subcatsLayout}
+          imageFit={subcatsImageFit}
+          desktopCols={subcatsDesktopCols}
+          heading={subcatsHeading}
+          bgColor={subcatsBgColor}
+        />
+      )}
 
       <HookSlot name="product:list.start" />
 
@@ -666,20 +709,22 @@ export function ProductListPage({
         />
       </MobileStickyToolbar>
 
-      <CatalogGrid
-        filtersVisible={filtersVisible}
-        filters={filters}
-        listKey={`${listKey}${filteredKey}`}
-        filterStatus={filterStatus}
-        onRetry={retryFilters}
-        selectedSort={selectedSort}
-        view={view}
-        products={shownProducts}
-        pagination={{ next: shownNext ?? null }}
-        loader={loader}
-        listLayoutClass={listLayoutClass}
-        wideGridClass={wideGridClass}
-      />
+      {!hideProducts && (
+        <CatalogGrid
+          filtersVisible={filtersVisible}
+          filters={filters}
+          listKey={`${listKey}${filteredKey}`}
+          filterStatus={filterStatus}
+          onRetry={retryFilters}
+          selectedSort={selectedSort}
+          view={view}
+          products={shownProducts}
+          pagination={{ next: shownNext ?? null }}
+          loader={loader}
+          listLayoutClass={listLayoutClass}
+          wideGridClass={wideGridClass}
+        />
+      )}
 
       {/* App-block hook `product.index.after_products_group_with_filter` — below the listing */}
       <BlockHookSlot

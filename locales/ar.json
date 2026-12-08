@@ -94,6 +94,7 @@
   "blocks.catalog.density": "كثافة العرض",
   "blocks.catalog.density_comfortable": "عرض مريح",
   "blocks.catalog.density_compact": "عرض مضغوط",
+  "blocks.catalog.subcats_label": "التصنيفات الفرعية",
   "blocks.catalog.view_grid": "عرض شبكي",
   "blocks.catalog.view_list": "عرض قائمة",
   "pages.wishlist.share": "شارك",

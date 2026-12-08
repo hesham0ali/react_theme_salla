@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-08
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `[pending — 012 Phase 3]` — prev: `8165388`
-**Remote sync:** Pending push after Phase 3 commit
+**Latest commit:** `[pending — 012 Phase 4]` — prev: `75f5bce`
+**Remote sync:** Pending push after Phase 4 commit
 **Working tree:** Changes staged for commit
 
 ---
@@ -12,7 +12,7 @@
 
 | Check | Result |
 |---|---|
-| `pnpm test` | ✓ **1305 / 1305** (85 files) |
+| `pnpm test` | ✓ **1323 / 1323** (86 files) |
 | `pnpm typecheck` | ✓ 0 errors |
 | `pnpm build` | ✓ clean (14 known best-practice warnings) |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
@@ -46,7 +46,7 @@
 | Phase 1: Setup (prereqs) | ⚠️ Tasks.md not updated — DONE per CODEX_HANDOFF | T001–T004 |
 | Phase 2: CategoryHeader | ✅ COMPLETE (commit `8165388`) | T005–T025 (+10 settings, +18 tests) |
 | Phase 3: Product Grid & Density | ✅ COMPLETE (session 16) | T026–T034 (+13 tests, +5 settings) |
-| Phase 4: SubcatNav | ⬜ Not started | T035–T042 (+ T035b, T035c) |
+| Phase 4: SubcatNav | ✅ COMPLETE (session 17) | T035–T042 (+18 tests, +7 settings) |
 | Phase 5: FilterChips | ⬜ Not started | T043–T048 |
 | Phase 6: Integration | ⬜ Not started | T049–T052 |
 | Phase 7: Browser QA | ⬜ Not started | T053–T062 (+ 5 carry-forward from 010/011) |

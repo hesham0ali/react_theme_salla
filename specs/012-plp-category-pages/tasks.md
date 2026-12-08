@@ -115,54 +115,61 @@
 
 ### 4A. twilight.json
 
-- [ ] T035 Add `plp_show_subcategories`, `plp_subcats_layout`, `plp_subcats_image_fit`, `plp_subcats_desktop_cols`, `plp_subcats_show_products`
-- [ ] T035b [P] Add `plp_subcats_heading` (string, format: text, multilanguage: true, value: null) — contracts §plp_subcats_heading
-- [ ] T035c [P] Add `plp_subcats_bg_color` (string, format: color, value: null) — contracts §plp_subcats_bg_color
-- [ ] T036 Run `pnpm check:manifest`
+- [x] T035 Add `plp_show_subcategories`, `plp_subcats_layout`, `plp_subcats_image_fit`, `plp_subcats_desktop_cols`, `plp_subcats_show_products`
+- [x] T035b [P] Add `plp_subcats_heading` (string, format: text, multilanguage: true, value: null)
+- [x] T035c [P] Add `plp_subcats_bg_color` (string, format: color, value: null)
+- [x] T036 Run `pnpm check:manifest` — ✓ 0 errors
 
 ### 4B. SubcatNav.tsx (جديد)
 
-- [ ] T037 Create `app/components/product/SubcatNav.tsx`
+- [x] T037 Create `app/components/product/SubcatNav.tsx`
   - Props: `subcategories`, `layout`, `imageFit`, `desktopCols`, `heading?`, `bgColor?`
   - إرجاع null إذا `!subcategories.length`
   - 4 تخطيطات: pills/circles/squares/text
   - `<Link to={cat.url}>` من المحرك
   - horizontal scroll بـ `scroll-snap-type: x mandatory`
-  - عند desktopCols ≠ auto: `--subcats-cols: N` inline style
-  - heading: `<h2 class="plp-subcats-heading">` فقط عند قيمة غير فارغة
+  - عند desktopCols ≠ auto: `subcats--grid-cols` class + `--subcats-cols: N` inline style
+  - heading: `<h2 class="plp-subcats-heading" data-testid="subcat-heading">` فقط عند قيمة غير فارغة
   - bgColor: `style={{ '--plp-subcats-bg': bgColor }}` على `.plp-subcats-wrap` عند قيمة غير null
   - صورة غائبة: `<div class="subcats__img-placeholder" aria-hidden="true">` (circles/squares/pills فقط)
 
 ### 4C. product-list.scss — Subcats Rules
 
-- [ ] T038 Add `.plp-subcats-wrap`, `.plp-subcats-heading`, `.subcats`, `.subcats--pills`, `.subcats--circles`, `.subcats--squares`, `.subcats__img` rules
-  - `.subcats--circles .subcats__img { border-radius: 50%; }` — شكل دائري مستقل
-  - `.subcats--squares .subcats__img { border-radius: var(--forme-radius, 4px); }` — يرث global radius
-  - `.plp-subcats-wrap { background: var(--plp-subcats-bg, transparent); }`
-- [ ] T039 [P] Add `.subcats__img-placeholder` fallback: مربع رمادي + أيقونة زخرفية، `aria-hidden="true"`
+- [x] T038 Add `.plp-subcats-wrap`, `.plp-subcats-heading`, `.subcats`, `.subcats--pills/circles/squares/text`, `.subcats__img` rules
+  - `.subcats--circles .subcats__img { border-radius: 50%; }` ✓
+  - `.subcats--squares .subcats__img { border-radius: var(--forme-radius, 4px); }` ✓
+  - `.plp-subcats-wrap { background: var(--plp-subcats-bg, transparent); }` ✓
+  - `.subcats--grid-cols @media ≥1024px { grid + --subcats-cols }` ✓
+- [x] T039 [P] Add `.subcats__img-placeholder` fallback (grey surface box, aria-hidden="true") ✓
 
 ### 4D. ProductListPage.tsx — ربط SubcatNav
 
-- [ ] T040 Import SubcatNav وإضافتها بعد CategoryHeader
-- [ ] T041 [P] منطق `plp_subcats_show_products`: إخفاء CatalogGrid عند `hide_when_subcats`
+- [x] T040 Import SubcatNav وإضافتها بعد CategoryHeader (مشروطة بـ showSubcats)
+- [x] T041 [P] منطق `plp_subcats_show_products`: `hideProducts` boolean → CatalogGrid مُرفَّقة بـ `{!hideProducts && ...}`
 
 ### 4E. Tests
 
-- [ ] T042 [P] Create `tests/components/product/SubcatNav.test.tsx` — +12 tests:
-  - [] → null
-  - layout pills → .subcats--pills
-  - layout circles → .subcats--circles
-  - text → لا صور
-  - desktopCols '4' → --subcats-cols: 4
-  - كل link → href صحيح
-  - heading موجود → <h2> في الـ DOM
-  - heading فارغ/null → لا <h2>
-  - bgColor موجود → --plp-subcats-bg inline style
-  - bgColor null → لا inline style
-  - صورة غائبة → .subcats__img-placeholder
-  - تخطيط text + صورة غائبة → لا placeholder
+- [x] T042 [P] Create `tests/components/product/SubcatNav.test.tsx` — +18 tests (exceeds +12):
+  - empty list → null ✓
+  - pills → .subcats--pills ✓
+  - circles → .subcats--circles ✓
+  - squares → .subcats--squares ✓
+  - text → .subcats--text, no images ✓
+  - desktopCols '4' → subcats--grid-cols + --subcats-cols: 4 ✓
+  - desktopCols 'auto' → no subcats--grid-cols ✓
+  - links → correct hrefs ✓
+  - heading non-empty → <h2> in DOM ✓
+  - heading null → no <h2> ✓
+  - heading omitted → no <h2> ✓
+  - bgColor → --plp-subcats-bg inline style ✓
+  - bgColor null → no inline style ✓
+  - missing image (pills) → .subcats__img-placeholder ✓
+  - missing image (circles) → .subcats__img-placeholder ✓
+  - text layout + missing image → no placeholder ✓
+  - imageFit cover → .subcats__img--cover ✓
+  - imageFit contain → .subcats__img--contain ✓
 
-**Phase 4 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 4 Checkpoint**: ✅ commit `[pending]` — 1323/1323 tests, typecheck ✓, build ✓, manifest ✓
 
 ---
 

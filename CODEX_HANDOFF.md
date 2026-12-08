@@ -1,25 +1,50 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-08 (session 16 — 012 Phase 3: Product Grid & Density + project reconciliation)
+**Updated:** 2026-12-08 (session 17 — 012 Phase 4: Subcategory Navigation)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** see git log
 **Push status:** pending
 
 ---
 
-## Automated check results (session 16 — 012 Phase 3, 2026-12-08)
+## Automated check results (session 17 — 012 Phase 4, 2026-12-08)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ **1305/1305** across 85 files (+13 new: ProductListPage Phase 3 tests) |
+| `pnpm test` | ✓ **1323/1323** across 86 files (+18 new: SubcatNav tests) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
 
 ---
 
-## 012 PLP Category Pages — Phase 3 Complete (Phase 4+ pending)
+## 012 PLP Category Pages — Phase 4 Complete (Phase 5+ pending)
+
+### Phase 4: Subcategory Navigation (T035–T042)
+- **twilight.json**: +8 entries (1 section title + 7 settings): `plp_show_subcategories`, `plp_subcats_layout`, `plp_subcats_image_fit`, `plp_subcats_desktop_cols`, `plp_subcats_show_products`, `plp_subcats_heading`, `plp_subcats_bg_color`
+- **SubcatNav.tsx** (NEW): 4 layouts (pills/circles/squares/text), horizontal scroll default, grid on desktop when cols≠auto, heading/bgColor optional, placeholder for missing images in visual layouts
+- **product-list.scss**: ~110 lines of subcats CSS — `.plp-subcats-wrap`, `.subcats`, layout modifiers (circles=50% radius; squares=FORME radius), grid mode `.subcats--grid-cols`, placeholder `.subcats__img-placeholder`
+- **ProductListPage.tsx**: SubcatNav integrated after CategoryHeader; `hideProducts` logic for `plp_subcats_show_products: hide_when_subcats`; subcategories derived from `source.entity.sub_categories ?? items`
+- **locales**: +1 key each in ar.json + en.json (`blocks.catalog.subcats_label`)
+- **Tests**: `tests/components/product/SubcatNav.test.tsx` — 18 tests
+
+### Implementation notes:
+- `showSubcats` reads `plp_show_subcategories !== false`; SubcatNav itself returns null when `subcategories.length === 0` (double guard)
+- `hideProducts = subcatsShowProducts === 'hide_when_subcats' && subcategories.length > 0` → conditional render of CatalogGrid (`{!hideProducts && <CatalogGrid …/>}`)
+- Grid mode on desktop: `subcats--grid-cols` class + `--subcats-cols: N` inline style; mobile always scrolls
+- bgColor → `--plp-subcats-bg` CSS var on `.plp-subcats-wrap`; null = no inline style
+- `data-testid="subcat-nav"` on wrapper and `data-testid="subcat-heading"` on `<h2>` for testability
+- ProductListPage test updated: SubcatNav is mocked (returns null) to avoid circular complexity
+
+### Outstanding (Phase 5–7 not started):
+- Phase 5: FilterChips (3 settings, T043–T048) — ~10 new tests
+- Phase 6: Integration + Token Migration (T049–T052)
+- Phase 7: Browser QA (T053–T062, includes carry-forwards from 010/011)
+
+---
+
+## 012 PLP Category Pages — Phase 3 Complete
 
 ### Phase 3: Product Grid & Density (T026–T034)
 - **twilight.json**: +6 entries (1 section title + 5 settings): `plp_desktop_columns`, `plp_tablet_columns`, `plp_mobile_columns`, `plp_show_density_controls`, `plp_enable_list_view`

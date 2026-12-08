@@ -94,6 +94,7 @@
   "blocks.catalog.density": "Density",
   "blocks.catalog.density_comfortable": "Comfortable",
   "blocks.catalog.density_compact": "Compact",
+  "blocks.catalog.subcats_label": "Subcategories",
   "blocks.catalog.view_grid": "Grid view",
   "blocks.catalog.view_list": "List view",
   "pages.wishlist.share": "Share",
