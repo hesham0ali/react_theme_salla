@@ -47,6 +47,7 @@ import {
 } from '../icons';
 
 type View = 'grid' | 'list';
+type Density = 'comfortable' | 'compact';
 
 /** localStorage-backed toolbar preference, read after mount to avoid SSR mismatch. */
 function usePref<T extends string>(
@@ -209,6 +210,10 @@ function CatalogToolbar({
   onOpenMobileFilters,
   view,
   onViewChange,
+  enableListView,
+  showDensityControls,
+  density,
+  onDensityChange,
   selectedSort,
   sortOptionsWithTrans,
   currentSortLabel,
@@ -220,6 +225,10 @@ function CatalogToolbar({
   onOpenMobileFilters: () => void;
   view: View;
   onViewChange: (view: View) => void;
+  enableListView: boolean;
+  showDensityControls: boolean;
+  density: Density;
+  onDensityChange: (d: Density) => void;
   selectedSort: string;
   sortOptionsWithTrans: ReturnType<typeof sortOptions>;
   currentSortLabel: string | undefined;
@@ -255,6 +264,33 @@ function CatalogToolbar({
       )}
 
       <div className="s-catalog-toolbar__group s-catalog-toolbar__options">
+        {showDensityControls && (
+          <div
+            className="s-catalog-toolbar__views"
+            role="group"
+            aria-label={t('blocks.catalog.density', 'Density')}
+          >
+            <button
+              type="button"
+              aria-pressed={density === 'comfortable'}
+              aria-label={t('blocks.catalog.density_comfortable', 'Comfortable')}
+              data-testid="density-comfortable"
+              onClick={() => onDensityChange('comfortable')}
+            >
+              <DashboardSquare01Icon aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-pressed={density === 'compact'}
+              aria-label={t('blocks.catalog.density_compact', 'Compact')}
+              data-testid="density-compact"
+              onClick={() => onDensityChange('compact')}
+            >
+              <DashboardSquare01Icon aria-hidden="true" className="scale-75" />
+            </button>
+          </div>
+        )}
+
         <div
           className="s-catalog-toolbar__views"
           role="group"
@@ -268,14 +304,17 @@ function CatalogToolbar({
           >
             <DashboardSquare01Icon aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            aria-pressed={view === 'list'}
-            aria-label={t('blocks.catalog.view_list', 'List view')}
-            onClick={() => onViewChange('list')}
-          >
-            <RightToLeftListBulletIcon aria-hidden="true" />
-          </button>
+          {enableListView && (
+            <button
+              type="button"
+              aria-pressed={view === 'list'}
+              aria-label={t('blocks.catalog.view_list', 'List view')}
+              data-testid="list-view-btn"
+              onClick={() => onViewChange('list')}
+            >
+              <RightToLeftListBulletIcon aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         {sortOptionsWithTrans.length > 0 && (
@@ -446,6 +485,13 @@ export function ProductListPage({
   const location = useLocation();
   const themeSettings = theme?.settings as Record<string, unknown> | undefined;
 
+  // Phase 3: grid column settings
+  const merchantDesktopCols = Number(themeSettings?.plp_desktop_columns) || 4;
+  const merchantTabletCols = Number(themeSettings?.plp_tablet_columns) || 2;
+  const merchantMobileCols = Number(themeSettings?.plp_mobile_columns) || 2;
+  const showDensityControls = themeSettings?.plp_show_density_controls === true;
+  const enableListView = themeSettings?.plp_enable_list_view === true;
+
   const selectedSort = query.sort;
   const [filtersOpen, setFiltersOpen] = useState(false);
   // The merchant's card layout picks the view until the visitor switches it.
@@ -462,6 +508,17 @@ export function ProductListPage({
     ['0', '1'],
     '0'
   );
+  const [density, setDensity] = usePref<Density>(
+    'catalog-density',
+    ['comfortable', 'compact'],
+    'comfortable'
+  );
+
+  // Compact density adds 1 column on desktop (capped at 5), tablet stays at merchant setting.
+  const effectiveDesktopCols =
+    showDensityControls && density === 'compact'
+      ? Math.min(merchantDesktopCols + 1, 5)
+      : merchantDesktopCols;
 
   const showFilters = !!(query.filters && store?.settings?.product?.filters);
   const filtersVisible = showFilters && filtersHidden === '0';
@@ -535,14 +592,27 @@ export function ProductListPage({
 
   const listLayoutClass =
     view === 'list' ? 's-products-list-horizontal-cards' : 's-products-list-vertical-cards';
-  // Offers (and other filter-less lists) get the full row: 5 columns on desktop.
-  const wideGridClass = !query.filters && view === 'grid' ? ' s-products-list-cols-5' : '';
+  // Preserve 5-column legacy behavior for filter-less lists only when the merchant
+  // has NOT explicitly set a column count (backward compat). When a merchant setting
+  // exists, the CSS vars from colsStyle take precedence via higher specificity.
+  const merchantHasColsSet = !!(themeSettings?.plp_desktop_columns);
+  const wideGridClass =
+    !merchantHasColsSet && !query.filters && view === 'grid' ? ' s-products-list-cols-5' : '';
+
+  // CSS vars injected on the page container; cascade into .s-products-list-wrapper.
+  const colsStyle = {
+    '--plp-cols-desktop': String(effectiveDesktopCols),
+    '--plp-cols-tablet': String(merchantTabletCols),
+    '--plp-cols-mobile': String(merchantMobileCols),
+  } as React.CSSProperties;
 
   return (
     <div
       key={listKey}
       className="container px-2.5 mb-10"
       data-source={isReorder ? 'reorder' : undefined}
+      style={colsStyle}
+      data-testid="plp-container"
     >
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
@@ -585,6 +655,10 @@ export function ProductListPage({
           onOpenMobileFilters={() => setFiltersOpen(true)}
           view={view}
           onViewChange={setView}
+          enableListView={enableListView}
+          showDensityControls={showDensityControls}
+          density={density}
+          onDensityChange={setDensity}
           selectedSort={selectedSort}
           sortOptionsWithTrans={sortOptionsWithTrans}
           currentSortLabel={currentSortLabel}

@@ -176,10 +176,29 @@
   Filter-less lists (offers, etc.) — no sidebar, so the grid takes the full
   row: 5 columns on desktop. Tablet/mobile fall through to the base grid
   (`home-blocks.scss`): 4 columns >= 768px, 2 below.
+  Preserved for backward compatibility; overridden when merchant sets columns explicitly.
 */
 .s-products-list-wrapper.s-products-list-vertical-cards.s-products-list-cols-5 {
   @media (min-width: 1024px) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/*
+  Merchant-configurable grid columns (spec 012 Phase 3).
+  --plp-cols-desktop/tablet/mobile injected as inline style on the page container
+  from ProductListPage when the merchant has set plp_desktop/tablet/mobile_columns.
+  Defaults mirror the engine's base grid so unstyled pages are unchanged.
+*/
+.s-products-list-wrapper.s-products-list-vertical-cards {
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(var(--plp-cols-desktop, 4), minmax(0, 1fr));
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    grid-template-columns: repeat(var(--plp-cols-tablet, 2), minmax(0, 1fr));
+  }
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(var(--plp-cols-mobile, 2), minmax(0, 1fr));
   }
 }
 

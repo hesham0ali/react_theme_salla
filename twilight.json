@@ -1465,11 +1465,29 @@
       "description": "يتحكم في كيفية عرض عنوان الفئة وصورتها. «بنر كامل» يعرض الصورة كبنر بارز. «مضغوط» يضع الصورة بجانب العنوان. «نصي» يعرض العنوان والوصف فقط.",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "بنر كامل (الافتراضي)", "value": "banner", "key": "plp-header-banner" }],
+      "selected": [
+        {
+          "label": "بنر كامل (الافتراضي)",
+          "value": "banner",
+          "key": "plp-header-banner"
+        }
+      ],
       "options": [
-        { "label": "بنر كامل (الافتراضي)", "value": "banner", "key": "plp-header-banner" },
-        { "label": "مضغوط — صورة بجانب العنوان", "value": "compact", "key": "plp-header-compact" },
-        { "label": "نصي فقط", "value": "text", "key": "plp-header-text" }
+        {
+          "label": "بنر كامل (الافتراضي)",
+          "value": "banner",
+          "key": "plp-header-banner"
+        },
+        {
+          "label": "مضغوط — صورة بجانب العنوان",
+          "value": "compact",
+          "key": "plp-header-compact"
+        },
+        {
+          "label": "نصي فقط",
+          "value": "text",
+          "key": "plp-header-text"
+        }
       ]
     },
     {
@@ -1480,14 +1498,42 @@
       "label": "ارتفاع البنر (سطح المكتب)",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "متوسط — 320px (الافتراضي)", "value": "medium", "key": "plp-bh-d-m" }],
-      "options": [
-        { "label": "صغير — 240px", "value": "small", "key": "plp-bh-d-s" },
-        { "label": "متوسط — 320px (الافتراضي)", "value": "medium", "key": "plp-bh-d-m" },
-        { "label": "كبير — 440px", "value": "large", "key": "plp-bh-d-l" },
-        { "label": "ملء الشاشة", "value": "full", "key": "plp-bh-d-f" }
+      "selected": [
+        {
+          "label": "متوسط — 320px (الافتراضي)",
+          "value": "medium",
+          "key": "plp-bh-d-m"
+        }
       ],
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "options": [
+        {
+          "label": "صغير — 240px",
+          "value": "small",
+          "key": "plp-bh-d-s"
+        },
+        {
+          "label": "متوسط — 320px (الافتراضي)",
+          "value": "medium",
+          "key": "plp-bh-d-m"
+        },
+        {
+          "label": "كبير — 440px",
+          "value": "large",
+          "key": "plp-bh-d-l"
+        },
+        {
+          "label": "ملء الشاشة",
+          "value": "full",
+          "key": "plp-bh-d-f"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_banner_height_mobile",
@@ -1497,13 +1543,37 @@
       "label": "ارتفاع البنر (الجوال)",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "صغير — 160px (الافتراضي)", "value": "small", "key": "plp-bh-m-s" }],
-      "options": [
-        { "label": "صغير — 160px (الافتراضي)", "value": "small", "key": "plp-bh-m-s" },
-        { "label": "متوسط — 220px", "value": "medium", "key": "plp-bh-m-m" },
-        { "label": "كبير — 300px", "value": "large", "key": "plp-bh-m-l" }
+      "selected": [
+        {
+          "label": "صغير — 160px (الافتراضي)",
+          "value": "small",
+          "key": "plp-bh-m-s"
+        }
       ],
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "options": [
+        {
+          "label": "صغير — 160px (الافتراضي)",
+          "value": "small",
+          "key": "plp-bh-m-s"
+        },
+        {
+          "label": "متوسط — 220px",
+          "value": "medium",
+          "key": "plp-bh-m-m"
+        },
+        {
+          "label": "كبير — 300px",
+          "value": "large",
+          "key": "plp-bh-m-l"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_banner_image_fit",
@@ -1513,12 +1583,32 @@
       "label": "عرض صورة البنر",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "plp-fit-cover" }],
-      "options": [
-        { "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "plp-fit-cover" },
-        { "label": "إظهار الصورة كاملة", "value": "contain", "key": "plp-fit-contain" }
+      "selected": [
+        {
+          "label": "ملء الإطار (الافتراضي)",
+          "value": "cover",
+          "key": "plp-fit-cover"
+        }
       ],
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "options": [
+        {
+          "label": "ملء الإطار (الافتراضي)",
+          "value": "cover",
+          "key": "plp-fit-cover"
+        },
+        {
+          "label": "إظهار الصورة كاملة",
+          "value": "contain",
+          "key": "plp-fit-contain"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_banner_focal_x",
@@ -1529,13 +1619,37 @@
       "description": "يحدد الجزء المرئي من الصورة أفقياً. يسار/يمين يشير إلى الموضع الفيزيائي.",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "وسط (الافتراضي)", "value": "center", "key": "plp-fx-c" }],
-      "options": [
-        { "label": "يسار", "value": "left", "key": "plp-fx-l" },
-        { "label": "وسط (الافتراضي)", "value": "center", "key": "plp-fx-c" },
-        { "label": "يمين", "value": "right", "key": "plp-fx-r" }
+      "selected": [
+        {
+          "label": "وسط (الافتراضي)",
+          "value": "center",
+          "key": "plp-fx-c"
+        }
       ],
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "options": [
+        {
+          "label": "يسار",
+          "value": "left",
+          "key": "plp-fx-l"
+        },
+        {
+          "label": "وسط (الافتراضي)",
+          "value": "center",
+          "key": "plp-fx-c"
+        },
+        {
+          "label": "يمين",
+          "value": "right",
+          "key": "plp-fx-r"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_banner_focal_y",
@@ -1545,13 +1659,37 @@
       "label": "نقطة ارتكاز الصورة (رأسي)",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "وسط (الافتراضي)", "value": "center", "key": "plp-fy-c" }],
-      "options": [
-        { "label": "أعلى", "value": "top", "key": "plp-fy-t" },
-        { "label": "وسط (الافتراضي)", "value": "center", "key": "plp-fy-c" },
-        { "label": "أسفل", "value": "bottom", "key": "plp-fy-b" }
+      "selected": [
+        {
+          "label": "وسط (الافتراضي)",
+          "value": "center",
+          "key": "plp-fy-c"
+        }
       ],
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "options": [
+        {
+          "label": "أعلى",
+          "value": "top",
+          "key": "plp-fy-t"
+        },
+        {
+          "label": "وسط (الافتراضي)",
+          "value": "center",
+          "key": "plp-fy-c"
+        },
+        {
+          "label": "أسفل",
+          "value": "bottom",
+          "key": "plp-fy-b"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_show_category_description",
@@ -1574,7 +1712,13 @@
       "required": false,
       "value": false,
       "selected": false,
-      "conditions": [{ "id": "plp_category_header_layout", "operation": "=", "value": "banner" }]
+      "conditions": [
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        }
+      ]
     },
     {
       "id": "plp_banner_overlay_opacity",
@@ -1587,8 +1731,16 @@
       "minLength": 0,
       "maxLength": 80,
       "conditions": [
-        { "id": "plp_category_header_layout", "operation": "=", "value": "banner" },
-        { "id": "plp_banner_overlay", "operation": "=", "value": true }
+        {
+          "id": "plp_category_header_layout",
+          "operation": "=",
+          "value": "banner"
+        },
+        {
+          "id": "plp_banner_overlay",
+          "operation": "=",
+          "value": true
+        }
       ]
     },
     {
@@ -1600,12 +1752,180 @@
       "description": "يُطبَّق على نصوص رأس الصفحة (العنوان، الوصف) داخل البنر فقط.",
       "source": "Manual",
       "required": true,
-      "selected": [{ "label": "داكن — نص أبيض (الافتراضي)", "value": "dark", "key": "plp-hs-dark" }],
+      "selected": [
+        {
+          "label": "داكن — نص أبيض (الافتراضي)",
+          "value": "dark",
+          "key": "plp-hs-dark"
+        }
+      ],
       "options": [
-        { "label": "يرث النمط العام", "value": "inherit", "key": "plp-hs-inherit" },
-        { "label": "فاتح — نص داكن", "value": "light", "key": "plp-hs-light" },
-        { "label": "داكن — نص أبيض (الافتراضي)", "value": "dark", "key": "plp-hs-dark" }
+        {
+          "label": "يرث النمط العام",
+          "value": "inherit",
+          "key": "plp-hs-inherit"
+        },
+        {
+          "label": "فاتح — نص داكن",
+          "value": "light",
+          "key": "plp-hs-light"
+        },
+        {
+          "label": "داكن — نص أبيض (الافتراضي)",
+          "value": "dark",
+          "key": "plp-hs-dark"
+        }
       ]
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "sect-subtitle-plp-grid",
+      "value": {
+        "ar": "شبكة المنتجات وكثافة العرض",
+        "en": "Product Grid & Density"
+      }
+    },
+    {
+      "id": "plp_desktop_columns",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-grid",
+      "value": "4",
+      "label": {
+        "ar": "أعمدة الشبكة — سطح المكتب",
+        "en": "Grid Columns — Desktop"
+      },
+      "description": {
+        "ar": "عدد أعمدة المنتجات على شاشات سطح المكتب (≥ 1024 بكسل)",
+        "en": "Number of product columns on desktop screens (≥ 1024 px)"
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "2 أعمدة",
+            "en": "2 Columns"
+          },
+          "value": "2",
+          "key": "plp-cols-d-2"
+        },
+        {
+          "label": {
+            "ar": "3 أعمدة",
+            "en": "3 Columns"
+          },
+          "value": "3",
+          "key": "plp-cols-d-3"
+        },
+        {
+          "label": {
+            "ar": "4 أعمدة (افتراضي)",
+            "en": "4 Columns (Default)"
+          },
+          "value": "4",
+          "key": "plp-cols-d-4"
+        },
+        {
+          "label": {
+            "ar": "5 أعمدة",
+            "en": "5 Columns"
+          },
+          "value": "5",
+          "key": "plp-cols-d-5"
+        }
+      ]
+    },
+    {
+      "id": "plp_tablet_columns",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-grid",
+      "value": "2",
+      "label": {
+        "ar": "أعمدة الشبكة — جهاز لوحي",
+        "en": "Grid Columns — Tablet"
+      },
+      "description": {
+        "ar": "عدد أعمدة المنتجات على الأجهزة اللوحية (768–1023 بكسل)",
+        "en": "Number of product columns on tablet screens (768–1023 px)"
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "2 أعمدة (افتراضي)",
+            "en": "2 Columns (Default)"
+          },
+          "value": "2",
+          "key": "plp-cols-t-2"
+        },
+        {
+          "label": {
+            "ar": "3 أعمدة",
+            "en": "3 Columns"
+          },
+          "value": "3",
+          "key": "plp-cols-t-3"
+        }
+      ]
+    },
+    {
+      "id": "plp_mobile_columns",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-grid",
+      "value": "2",
+      "label": {
+        "ar": "أعمدة الشبكة — جوال",
+        "en": "Grid Columns — Mobile"
+      },
+      "description": {
+        "ar": "عدد أعمدة المنتجات على شاشات الجوال (< 768 بكسل)",
+        "en": "Number of product columns on mobile screens (< 768 px)"
+      },
+      "options": [
+        {
+          "label": {
+            "ar": "عمود واحد",
+            "en": "1 Column"
+          },
+          "value": "1",
+          "key": "plp-cols-m-1"
+        },
+        {
+          "label": {
+            "ar": "عمودان (افتراضي)",
+            "en": "2 Columns (Default)"
+          },
+          "value": "2",
+          "key": "plp-cols-m-2"
+        }
+      ]
+    },
+    {
+      "id": "plp_show_density_controls",
+      "type": "boolean",
+      "value": false,
+      "label": {
+        "ar": "إظهار أزرار كثافة العرض",
+        "en": "Show Density Controls"
+      },
+      "description": {
+        "ar": "يتيح للعميل التبديل بين العرض المريح والمضغوط داخل شبكة المنتجات",
+        "en": "Let customers switch between comfortable and compact grid density"
+      }
+    },
+    {
+      "id": "plp_enable_list_view",
+      "type": "boolean",
+      "value": false,
+      "label": {
+        "ar": "تفعيل عرض القائمة الأفقي",
+        "en": "Enable List View"
+      },
+      "description": {
+        "ar": "يتيح للعميل التبديل إلى عرض بطاقات منتجات أفقية",
+        "en": "Let customers switch to horizontal product card list view"
+      }
     }
   ],
   "components": [
@@ -1677,17 +1997,59 @@
               "description": "يحدد الجزء المرئي الأساسي من الصورة على سطح المكتب عند القص. اليسار واليمين يشيران إلى الموضع الفيزيائي في الصورة.",
               "source": "Manual",
               "required": false,
-              "selected": [{ "label": "وسط (الافتراضي)", "value": "center", "key": "focal-d-center" }],
+              "selected": [
+                {
+                  "label": "وسط (الافتراضي)",
+                  "value": "center",
+                  "key": "focal-d-center"
+                }
+              ],
               "options": [
-                { "label": "أعلى - يسار", "value": "top-left", "key": "focal-d-top-left" },
-                { "label": "أعلى - وسط", "value": "top-center", "key": "focal-d-top-center" },
-                { "label": "أعلى - يمين", "value": "top-right", "key": "focal-d-top-right" },
-                { "label": "وسط - يسار", "value": "center-left", "key": "focal-d-center-left" },
-                { "label": "وسط (الافتراضي)", "value": "center", "key": "focal-d-center" },
-                { "label": "وسط - يمين", "value": "center-right", "key": "focal-d-center-right" },
-                { "label": "أسفل - يسار", "value": "bottom-left", "key": "focal-d-bottom-left" },
-                { "label": "أسفل - وسط", "value": "bottom-center", "key": "focal-d-bottom-center" },
-                { "label": "أسفل - يمين", "value": "bottom-right", "key": "focal-d-bottom-right" }
+                {
+                  "label": "أعلى - يسار",
+                  "value": "top-left",
+                  "key": "focal-d-top-left"
+                },
+                {
+                  "label": "أعلى - وسط",
+                  "value": "top-center",
+                  "key": "focal-d-top-center"
+                },
+                {
+                  "label": "أعلى - يمين",
+                  "value": "top-right",
+                  "key": "focal-d-top-right"
+                },
+                {
+                  "label": "وسط - يسار",
+                  "value": "center-left",
+                  "key": "focal-d-center-left"
+                },
+                {
+                  "label": "وسط (الافتراضي)",
+                  "value": "center",
+                  "key": "focal-d-center"
+                },
+                {
+                  "label": "وسط - يمين",
+                  "value": "center-right",
+                  "key": "focal-d-center-right"
+                },
+                {
+                  "label": "أسفل - يسار",
+                  "value": "bottom-left",
+                  "key": "focal-d-bottom-left"
+                },
+                {
+                  "label": "أسفل - وسط",
+                  "value": "bottom-center",
+                  "key": "focal-d-bottom-center"
+                },
+                {
+                  "label": "أسفل - يمين",
+                  "value": "bottom-right",
+                  "key": "focal-d-bottom-right"
+                }
               ]
             },
             {
@@ -1699,18 +2061,64 @@
               "description": "يحدد الجزء المرئي الأساسي من الصورة على الجوال. «يرث سطح المكتب» يستخدم نفس إعداد سطح المكتب.",
               "source": "Manual",
               "required": false,
-              "selected": [{ "label": "يرث سطح المكتب (الافتراضي)", "value": "inherit-desktop", "key": "focal-m-inherit" }],
+              "selected": [
+                {
+                  "label": "يرث سطح المكتب (الافتراضي)",
+                  "value": "inherit-desktop",
+                  "key": "focal-m-inherit"
+                }
+              ],
               "options": [
-                { "label": "يرث سطح المكتب (الافتراضي)", "value": "inherit-desktop", "key": "focal-m-inherit" },
-                { "label": "أعلى - يسار", "value": "top-left", "key": "focal-m-top-left" },
-                { "label": "أعلى - وسط", "value": "top-center", "key": "focal-m-top-center" },
-                { "label": "أعلى - يمين", "value": "top-right", "key": "focal-m-top-right" },
-                { "label": "وسط - يسار", "value": "center-left", "key": "focal-m-center-left" },
-                { "label": "وسط", "value": "center", "key": "focal-m-center" },
-                { "label": "وسط - يمين", "value": "center-right", "key": "focal-m-center-right" },
-                { "label": "أسفل - يسار", "value": "bottom-left", "key": "focal-m-bottom-left" },
-                { "label": "أسفل - وسط", "value": "bottom-center", "key": "focal-m-bottom-center" },
-                { "label": "أسفل - يمين", "value": "bottom-right", "key": "focal-m-bottom-right" }
+                {
+                  "label": "يرث سطح المكتب (الافتراضي)",
+                  "value": "inherit-desktop",
+                  "key": "focal-m-inherit"
+                },
+                {
+                  "label": "أعلى - يسار",
+                  "value": "top-left",
+                  "key": "focal-m-top-left"
+                },
+                {
+                  "label": "أعلى - وسط",
+                  "value": "top-center",
+                  "key": "focal-m-top-center"
+                },
+                {
+                  "label": "أعلى - يمين",
+                  "value": "top-right",
+                  "key": "focal-m-top-right"
+                },
+                {
+                  "label": "وسط - يسار",
+                  "value": "center-left",
+                  "key": "focal-m-center-left"
+                },
+                {
+                  "label": "وسط",
+                  "value": "center",
+                  "key": "focal-m-center"
+                },
+                {
+                  "label": "وسط - يمين",
+                  "value": "center-right",
+                  "key": "focal-m-center-right"
+                },
+                {
+                  "label": "أسفل - يسار",
+                  "value": "bottom-left",
+                  "key": "focal-m-bottom-left"
+                },
+                {
+                  "label": "أسفل - وسط",
+                  "value": "bottom-center",
+                  "key": "focal-m-bottom-center"
+                },
+                {
+                  "label": "أسفل - يمين",
+                  "value": "bottom-right",
+                  "key": "focal-m-bottom-right"
+                }
               ]
             },
             {
@@ -2150,12 +2558,34 @@
           "description": "يحدد ارتفاع قسم البطل على شاشات سطح المكتب. «أصلي» يحافظ على النسبة الحالية (16:9 مع حدود). «ملء الشاشة» يملأ ارتفاع النافذة بالكامل.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-d-original" }],
+          "selected": [
+            {
+              "label": "أصلي — نسبة FORME (الافتراضي)",
+              "value": "original",
+              "key": "hero-height-d-original"
+            }
+          ],
           "options": [
-            { "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-d-original" },
-            { "label": "مضغوط — 60% من الشاشة", "value": "compact", "key": "hero-height-d-compact" },
-            { "label": "متوسط — 75% من الشاشة", "value": "medium", "key": "hero-height-d-medium" },
-            { "label": "ملء الشاشة الكاملة", "value": "full", "key": "hero-height-d-full" }
+            {
+              "label": "أصلي — نسبة FORME (الافتراضي)",
+              "value": "original",
+              "key": "hero-height-d-original"
+            },
+            {
+              "label": "مضغوط — 60% من الشاشة",
+              "value": "compact",
+              "key": "hero-height-d-compact"
+            },
+            {
+              "label": "متوسط — 75% من الشاشة",
+              "value": "medium",
+              "key": "hero-height-d-medium"
+            },
+            {
+              "label": "ملء الشاشة الكاملة",
+              "value": "full",
+              "key": "hero-height-d-full"
+            }
           ]
         },
         {
@@ -2167,12 +2597,34 @@
           "description": "يحدد ارتفاع قسم البطل على الأجهزة المحمولة — مستقل عن إعداد سطح المكتب. «ملء الشاشة» يتكيف مع ظهور شريط المتصفح.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-m-original" }],
+          "selected": [
+            {
+              "label": "أصلي — نسبة FORME (الافتراضي)",
+              "value": "original",
+              "key": "hero-height-m-original"
+            }
+          ],
           "options": [
-            { "label": "أصلي — نسبة FORME (الافتراضي)", "value": "original", "key": "hero-height-m-original" },
-            { "label": "مضغوط — 55% من الشاشة", "value": "compact", "key": "hero-height-m-compact" },
-            { "label": "متوسط — 70% من الشاشة", "value": "medium", "key": "hero-height-m-medium" },
-            { "label": "ملء الشاشة الكاملة", "value": "full", "key": "hero-height-m-full" }
+            {
+              "label": "أصلي — نسبة FORME (الافتراضي)",
+              "value": "original",
+              "key": "hero-height-m-original"
+            },
+            {
+              "label": "مضغوط — 55% من الشاشة",
+              "value": "compact",
+              "key": "hero-height-m-compact"
+            },
+            {
+              "label": "متوسط — 70% من الشاشة",
+              "value": "medium",
+              "key": "hero-height-m-medium"
+            },
+            {
+              "label": "ملء الشاشة الكاملة",
+              "value": "full",
+              "key": "hero-height-m-full"
+            }
           ]
         },
         {
@@ -2184,11 +2636,29 @@
           "description": "يحدد محاذاة النصوص والأزرار أفقياً على الأجهزة المحمولة، بصرف النظر عن محاذاة سطح المكتب.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "بداية (الافتراضي)", "value": "start", "key": "hero-align-m-start" }],
+          "selected": [
+            {
+              "label": "بداية (الافتراضي)",
+              "value": "start",
+              "key": "hero-align-m-start"
+            }
+          ],
           "options": [
-            { "label": "بداية (يرث إعداد سطح المكتب)", "value": "start", "key": "hero-align-m-start" },
-            { "label": "مركز", "value": "center", "key": "hero-align-m-center" },
-            { "label": "نهاية", "value": "end", "key": "hero-align-m-end" }
+            {
+              "label": "بداية (يرث إعداد سطح المكتب)",
+              "value": "start",
+              "key": "hero-align-m-start"
+            },
+            {
+              "label": "مركز",
+              "value": "center",
+              "key": "hero-align-m-center"
+            },
+            {
+              "label": "نهاية",
+              "value": "end",
+              "key": "hero-align-m-end"
+            }
           ]
         },
         {
@@ -2200,11 +2670,29 @@
           "description": "يتحكم في مظهر زر الدعوة الثاني في جميع شرائح البطل. تبقى ألوان الشريحة الفردية (cta2_bg, cta2_color) فاعلة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "إطار فقط (الافتراضي)", "value": "outline", "key": "hero-cta2-outline" }],
+          "selected": [
+            {
+              "label": "إطار فقط (الافتراضي)",
+              "value": "outline",
+              "key": "hero-cta2-outline"
+            }
+          ],
           "options": [
-            { "label": "إطار فقط (الافتراضي)", "value": "outline", "key": "hero-cta2-outline" },
-            { "label": "مملوء", "value": "solid", "key": "hero-cta2-solid" },
-            { "label": "نص رابط", "value": "text-link", "key": "hero-cta2-text" }
+            {
+              "label": "إطار فقط (الافتراضي)",
+              "value": "outline",
+              "key": "hero-cta2-outline"
+            },
+            {
+              "label": "مملوء",
+              "value": "solid",
+              "key": "hero-cta2-solid"
+            },
+            {
+              "label": "نص رابط",
+              "value": "text-link",
+              "key": "hero-cta2-text"
+            }
           ]
         },
         {
@@ -4090,11 +4578,29 @@
           "description": "«غير متساوية» هو التخطيط الأصلي الحالي. «متساوية» يعرض الفئات في شبكة منتظمة. «شريط متحرك» يعرضها أفقياً بالتمرير.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "غير متساوية (الافتراضي)", "value": "asymmetric", "key": "sbc-layout-asym" }],
+          "selected": [
+            {
+              "label": "غير متساوية (الافتراضي)",
+              "value": "asymmetric",
+              "key": "sbc-layout-asym"
+            }
+          ],
           "options": [
-            { "label": "غير متساوية (الافتراضي)", "value": "asymmetric", "key": "sbc-layout-asym" },
-            { "label": "شبكة متساوية", "value": "uniform", "key": "sbc-layout-uniform" },
-            { "label": "شريط متحرك", "value": "carousel", "key": "sbc-layout-carousel" }
+            {
+              "label": "غير متساوية (الافتراضي)",
+              "value": "asymmetric",
+              "key": "sbc-layout-asym"
+            },
+            {
+              "label": "شبكة متساوية",
+              "value": "uniform",
+              "key": "sbc-layout-uniform"
+            },
+            {
+              "label": "شريط متحرك",
+              "value": "carousel",
+              "key": "sbc-layout-carousel"
+            }
           ]
         },
         {
@@ -4106,14 +4612,42 @@
           "description": "يحدد عدد الأعمدة في تخطيط «الشبكة المتساوية» على شاشات سطح المكتب. لا يؤثر على التخطيطات الأخرى.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "3 أعمدة (الافتراضي)", "value": "3", "key": "sbc-cols-3" }],
-          "options": [
-            { "label": "2 أعمدة", "value": "2", "key": "sbc-cols-2" },
-            { "label": "3 أعمدة (الافتراضي)", "value": "3", "key": "sbc-cols-3" },
-            { "label": "4 أعمدة", "value": "4", "key": "sbc-cols-4" },
-            { "label": "5 أعمدة", "value": "5", "key": "sbc-cols-5" }
+          "selected": [
+            {
+              "label": "3 أعمدة (الافتراضي)",
+              "value": "3",
+              "key": "sbc-cols-3"
+            }
           ],
-          "conditions": [{ "id": "sbc_layout", "operation": "=", "value": "uniform" }]
+          "options": [
+            {
+              "label": "2 أعمدة",
+              "value": "2",
+              "key": "sbc-cols-2"
+            },
+            {
+              "label": "3 أعمدة (الافتراضي)",
+              "value": "3",
+              "key": "sbc-cols-3"
+            },
+            {
+              "label": "4 أعمدة",
+              "value": "4",
+              "key": "sbc-cols-4"
+            },
+            {
+              "label": "5 أعمدة",
+              "value": "5",
+              "key": "sbc-cols-5"
+            }
+          ],
+          "conditions": [
+            {
+              "id": "sbc_layout",
+              "operation": "=",
+              "value": "uniform"
+            }
+          ]
         },
         {
           "id": "sbc_mobile_layout",
@@ -4124,10 +4658,24 @@
           "description": "كيفية عرض بطاقات الفئات على الأجهزة المحمولة — شريط متحرك أفقي أو شبكة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "sbc-m-carousel" }],
+          "selected": [
+            {
+              "label": "شريط متحرك (الافتراضي)",
+              "value": "carousel",
+              "key": "sbc-m-carousel"
+            }
+          ],
           "options": [
-            { "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "sbc-m-carousel" },
-            { "label": "شبكة", "value": "grid", "key": "sbc-m-grid" }
+            {
+              "label": "شريط متحرك (الافتراضي)",
+              "value": "carousel",
+              "key": "sbc-m-carousel"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "sbc-m-grid"
+            }
           ]
         },
         {
@@ -4139,10 +4687,24 @@
           "description": "«ملء الإطار» يقص الصورة لتملأ البطاقة. «إظهار الصورة كاملة» يعرض الصورة كاملة بدون قص.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "sbc-fit-cover" }],
+          "selected": [
+            {
+              "label": "ملء الإطار (الافتراضي)",
+              "value": "cover",
+              "key": "sbc-fit-cover"
+            }
+          ],
           "options": [
-            { "label": "ملء الإطار (الافتراضي)", "value": "cover", "key": "sbc-fit-cover" },
-            { "label": "إظهار الصورة كاملة", "value": "contain", "key": "sbc-fit-contain" }
+            {
+              "label": "ملء الإطار (الافتراضي)",
+              "value": "cover",
+              "key": "sbc-fit-cover"
+            },
+            {
+              "label": "إظهار الصورة كاملة",
+              "value": "contain",
+              "key": "sbc-fit-contain"
+            }
           ]
         },
         {
@@ -4171,11 +4733,29 @@
           "description": "يتيح ضبط نظام الألوان لهذا القسم بشكل مستقل عن النمط العام للصفحة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "sbc-scheme-inherit" }],
+          "selected": [
+            {
+              "label": "يرث النمط العام",
+              "value": "inherit",
+              "key": "sbc-scheme-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث النمط العام", "value": "inherit", "key": "sbc-scheme-inherit" },
-            { "label": "فاتح دائماً", "value": "light", "key": "sbc-scheme-light" },
-            { "label": "داكن دائماً", "value": "dark", "key": "sbc-scheme-dark" }
+            {
+              "label": "يرث النمط العام",
+              "value": "inherit",
+              "key": "sbc-scheme-inherit"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "sbc-scheme-light"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "sbc-scheme-dark"
+            }
           ]
         },
         {
@@ -4223,12 +4803,34 @@
           "description": "يتجاوز الإعداد العالمي للمسافات لهذا القسم فقط.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-spacing-inherit" }],
+          "selected": [
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "sbc-spacing-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-spacing-inherit" },
-            { "label": "متقاربة", "value": "compact", "key": "sbc-spacing-compact" },
-            { "label": "متوازنة", "value": "default", "key": "sbc-spacing-default" },
-            { "label": "واسعة", "value": "spacious", "key": "sbc-spacing-spacious" }
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "sbc-spacing-inherit"
+            },
+            {
+              "label": "متقاربة",
+              "value": "compact",
+              "key": "sbc-spacing-compact"
+            },
+            {
+              "label": "متوازنة",
+              "value": "default",
+              "key": "sbc-spacing-default"
+            },
+            {
+              "label": "واسعة",
+              "value": "spacious",
+              "key": "sbc-spacing-spacious"
+            }
           ]
         },
         {
@@ -4240,14 +4842,44 @@
           "description": "يتجاوز الإعداد العالمي لزوايا العناصر لبطاقات الفئات فقط.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-radius-inherit" }],
+          "selected": [
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "sbc-radius-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "sbc-radius-inherit" },
-            { "label": "حادة", "value": "sharp", "key": "sbc-radius-sharp" },
-            { "label": "خفيفة", "value": "subtle", "key": "sbc-radius-subtle" },
-            { "label": "ناعمة", "value": "soft", "key": "sbc-radius-soft" },
-            { "label": "مستديرة", "value": "rounded", "key": "sbc-radius-rounded" },
-            { "label": "مستديرة جداً", "value": "extra-rounded", "key": "sbc-radius-extra" }
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "sbc-radius-inherit"
+            },
+            {
+              "label": "حادة",
+              "value": "sharp",
+              "key": "sbc-radius-sharp"
+            },
+            {
+              "label": "خفيفة",
+              "value": "subtle",
+              "key": "sbc-radius-subtle"
+            },
+            {
+              "label": "ناعمة",
+              "value": "soft",
+              "key": "sbc-radius-soft"
+            },
+            {
+              "label": "مستديرة",
+              "value": "rounded",
+              "key": "sbc-radius-rounded"
+            },
+            {
+              "label": "مستديرة جداً",
+              "value": "extra-rounded",
+              "key": "sbc-radius-extra"
+            }
           ]
         }
       ]
@@ -4344,10 +4976,24 @@
           "description": "«شريط متحرك» يتيح التمرير الأفقي. «شبكة» تعرض المنتجات في شبكة ثابتة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "na-layout-carousel" }],
+          "selected": [
+            {
+              "label": "شريط متحرك (الافتراضي)",
+              "value": "carousel",
+              "key": "na-layout-carousel"
+            }
+          ],
           "options": [
-            { "label": "شريط متحرك (الافتراضي)", "value": "carousel", "key": "na-layout-carousel" },
-            { "label": "شبكة", "value": "grid", "key": "na-layout-grid" }
+            {
+              "label": "شريط متحرك (الافتراضي)",
+              "value": "carousel",
+              "key": "na-layout-carousel"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "na-layout-grid"
+            }
           ]
         },
         {
@@ -4359,12 +5005,34 @@
           "description": "عدد المنتجات المرئية في آن واحد على شاشات سطح المكتب.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "3 منتجات (الافتراضي)", "value": "3", "key": "na-cols-d-3" }],
+          "selected": [
+            {
+              "label": "3 منتجات (الافتراضي)",
+              "value": "3",
+              "key": "na-cols-d-3"
+            }
+          ],
           "options": [
-            { "label": "2 منتجات", "value": "2", "key": "na-cols-d-2" },
-            { "label": "3 منتجات (الافتراضي)", "value": "3", "key": "na-cols-d-3" },
-            { "label": "4 منتجات", "value": "4", "key": "na-cols-d-4" },
-            { "label": "5 منتجات", "value": "5", "key": "na-cols-d-5" }
+            {
+              "label": "2 منتجات",
+              "value": "2",
+              "key": "na-cols-d-2"
+            },
+            {
+              "label": "3 منتجات (الافتراضي)",
+              "value": "3",
+              "key": "na-cols-d-3"
+            },
+            {
+              "label": "4 منتجات",
+              "value": "4",
+              "key": "na-cols-d-4"
+            },
+            {
+              "label": "5 منتجات",
+              "value": "5",
+              "key": "na-cols-d-5"
+            }
           ]
         },
         {
@@ -4376,10 +5044,24 @@
           "description": "عدد المنتجات في الأجهزة اللوحية — مستقل عن سطح المكتب والجوال.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "2 منتجات (الافتراضي)", "value": "2", "key": "na-cols-t-2" }],
+          "selected": [
+            {
+              "label": "2 منتجات (الافتراضي)",
+              "value": "2",
+              "key": "na-cols-t-2"
+            }
+          ],
           "options": [
-            { "label": "2 منتجات (الافتراضي)", "value": "2", "key": "na-cols-t-2" },
-            { "label": "3 منتجات", "value": "3", "key": "na-cols-t-3" }
+            {
+              "label": "2 منتجات (الافتراضي)",
+              "value": "2",
+              "key": "na-cols-t-2"
+            },
+            {
+              "label": "3 منتجات",
+              "value": "3",
+              "key": "na-cols-t-3"
+            }
           ]
         },
         {
@@ -4391,10 +5073,24 @@
           "description": "عدد المنتجات على الأجهزة المحمولة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "منتج واحد (الافتراضي)", "value": "1", "key": "na-cols-m-1" }],
+          "selected": [
+            {
+              "label": "منتج واحد (الافتراضي)",
+              "value": "1",
+              "key": "na-cols-m-1"
+            }
+          ],
           "options": [
-            { "label": "منتج واحد (الافتراضي)", "value": "1", "key": "na-cols-m-1" },
-            { "label": "منتجان", "value": "2", "key": "na-cols-m-2" }
+            {
+              "label": "منتج واحد (الافتراضي)",
+              "value": "1",
+              "key": "na-cols-m-1"
+            },
+            {
+              "label": "منتجان",
+              "value": "2",
+              "key": "na-cols-m-2"
+            }
           ]
         },
         {
@@ -4407,7 +5103,13 @@
           "required": false,
           "value": false,
           "selected": false,
-          "conditions": [{ "id": "na_layout", "operation": "=", "value": "carousel" }]
+          "conditions": [
+            {
+              "id": "na_layout",
+              "operation": "=",
+              "value": "carousel"
+            }
+          ]
         },
         {
           "id": "na_show_arrows",
@@ -4435,11 +5137,29 @@
           "description": "يتيح ضبط نظام الألوان لهذا القسم بشكل مستقل عن النمط العام للصفحة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث النمط العام", "value": "inherit", "key": "na-scheme-inherit" }],
+          "selected": [
+            {
+              "label": "يرث النمط العام",
+              "value": "inherit",
+              "key": "na-scheme-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث النمط العام", "value": "inherit", "key": "na-scheme-inherit" },
-            { "label": "فاتح دائماً", "value": "light", "key": "na-scheme-light" },
-            { "label": "داكن دائماً", "value": "dark", "key": "na-scheme-dark" }
+            {
+              "label": "يرث النمط العام",
+              "value": "inherit",
+              "key": "na-scheme-inherit"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "na-scheme-light"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "na-scheme-dark"
+            }
           ]
         },
         {
@@ -4451,13 +5171,39 @@
           "description": "يتجاوز الإعداد العالمي لنسبة صورة البطاقة لهذا القسم فقط. «يرث الإعداد العالمي» يستخدم إعداد «بطاقات المنتجات» في الإعدادات العامة.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث الإعداد العالمي (الافتراضي)", "value": "inherit-global", "key": "na-ratio-inherit" }],
+          "selected": [
+            {
+              "label": "يرث الإعداد العالمي (الافتراضي)",
+              "value": "inherit-global",
+              "key": "na-ratio-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث الإعداد العالمي (الافتراضي)", "value": "inherit-global", "key": "na-ratio-inherit" },
-            { "label": "حسب شكل الصورة", "value": "auto", "key": "na-ratio-auto" },
-            { "label": "مربعة (1:1)", "value": "square", "key": "na-ratio-square" },
-            { "label": "طولية (3:4)", "value": "portrait", "key": "na-ratio-portrait" },
-            { "label": "أفقية (4:3)", "value": "landscape", "key": "na-ratio-landscape" }
+            {
+              "label": "يرث الإعداد العالمي (الافتراضي)",
+              "value": "inherit-global",
+              "key": "na-ratio-inherit"
+            },
+            {
+              "label": "حسب شكل الصورة",
+              "value": "auto",
+              "key": "na-ratio-auto"
+            },
+            {
+              "label": "مربعة (1:1)",
+              "value": "square",
+              "key": "na-ratio-square"
+            },
+            {
+              "label": "طولية (3:4)",
+              "value": "portrait",
+              "key": "na-ratio-portrait"
+            },
+            {
+              "label": "أفقية (4:3)",
+              "value": "landscape",
+              "key": "na-ratio-landscape"
+            }
           ]
         },
         {
@@ -4505,12 +5251,34 @@
           "description": "يتجاوز الإعداد العالمي للمسافات لهذا القسم فقط.",
           "source": "Manual",
           "required": true,
-          "selected": [{ "label": "يرث الإعداد العالمي", "value": "inherit", "key": "na-spacing-inherit" }],
+          "selected": [
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "na-spacing-inherit"
+            }
+          ],
           "options": [
-            { "label": "يرث الإعداد العالمي", "value": "inherit", "key": "na-spacing-inherit" },
-            { "label": "متقاربة", "value": "compact", "key": "na-spacing-compact" },
-            { "label": "متوازنة", "value": "default", "key": "na-spacing-default" },
-            { "label": "واسعة", "value": "spacious", "key": "na-spacing-spacious" }
+            {
+              "label": "يرث الإعداد العالمي",
+              "value": "inherit",
+              "key": "na-spacing-inherit"
+            },
+            {
+              "label": "متقاربة",
+              "value": "compact",
+              "key": "na-spacing-compact"
+            },
+            {
+              "label": "متوازنة",
+              "value": "default",
+              "key": "na-spacing-default"
+            },
+            {
+              "label": "واسعة",
+              "value": "spacious",
+              "key": "na-spacing-spacious"
+            }
           ]
         }
       ]

@@ -1,10 +1,75 @@
 # FORME — Master Execution Plan
 
-**Status:** Active development — Phase 6 (Homepage Blocks) in progress.
+**Status:** Active development — Spec 012 (PLP Category Pages) in progress.
 **Prepared:** 2026-12-05
-**Revised:** 2026-12-06 (Revision 2 — session 4 progress update)
-**Branch:** `001-storefront-foundation` (latest commit `b1e3bf6`)
-**Audit method:** Six parallel subagents (A–F) + parent reconciliation + Revision 1 focused verification
+**Revised:** 2026-12-08 (Revision 3 — session 15+ full reconciliation)
+**Branch:** `001-storefront-foundation` (latest commit `8165388`)
+
+> See `docs/FORME-PROJECT-STATUS.md` for a concise current-state snapshot.
+> See `docs/FORME-DECISIONS.md` for the authoritative decision register.
+> See `docs/FORME-DAILY-PLAN.md` for today's development plan.
+
+---
+
+## Revision 3 — Full Reconciliation (2026-12-08)
+
+This revision reconciles all work completed between sessions 4 and 15. The original Revision 2 roadmap described a Phase 6 (Homepage Blocks) covering 7 unbuilt reference blocks. Actual development diverged from that sequence, covering more ground in some areas and less in others.
+
+### What actually happened (sessions 5–15)
+
+| Session range | Work done | Specs completed |
+|---|---|---|
+| Sessions 5–6 | FAQ Accordion, Perks Block | 005, 006 |
+| Sessions 7–8 | Story Section, Customer Reviews | 007, 008 |
+| Session 9 | Lookbook Block | 009 |
+| Sessions 10–12 | Theme Settings infrastructure (23 settings) | 010 |
+| Sessions 13–14 | Component settings: Hero (6), SBC (11), NewArrivals (12) | 011 |
+| Session 15 | PLP Category Pages: planning + CategoryHeader Phase 1–2 | 012 (partial) |
+
+### Current automated baseline
+
+| Metric | Value |
+|---|---|
+| Automated tests | **1292 / 1292** (84 files) |
+| Latest commit | `8165388` |
+| twilight.json settings | 67 real settings |
+| twilight.json components | 19 blocks |
+| Specs with all tasks closed | 005, 006, 007, 008 |
+| Specs with browser QA open | 001, 002, 003, 004, 009, 010, 011 |
+| Spec in progress | 012 (Phase 3–7 not started) |
+
+### Roadmap corrections (Revision 3)
+
+The Revision 2 roadmap phases (0–8) described below remain structurally valid but require re-classification:
+
+| Phase | Original description | Actual status |
+|---|---|---|
+| Phase 0 | Project reconciliation (docs) | **Completed** (ongoing maintenance) |
+| Phase 1 | Demo store preparation and baseline QA | **Partially complete** — metadata and imagery still needed (M1, M2) |
+| Phase 2 | Global merchant customization infrastructure | **Completed** in spec 010 |
+| Phase 3 | Existing component customization | **Completed** in spec 011 |
+| Phase 4 | Foundation and existing block acceptance | **In progress** — browser QA for specs 001–009, 011 open |
+| Phase 5 | Core commerce pages | **In progress** — spec 012 covers PLP; Phases 3–7 not yet done |
+| Phase 6 | Remaining homepage blocks | **Partially complete** — FAQ, Perks, Story, Reviews, Lookbook built; Promo Tiles, Newsletter, Social Gallery not started |
+| Phase 7 | Supplementary pages | Not started |
+| Phase 8 | Marketplace submission preparation | Not started |
+
+### Actual remaining work (prioritized)
+
+| Priority | Work | Spec | Estimated effort |
+|---|---|---|---|
+| **P1** | PLP Category Pages: Phases 3–6 (Grid, SubcatNav, FilterChips, Integration) | 012 | ~2 sessions |
+| **P1** | PLP Browser QA + carry-forward 010/011 QA | 012 Phase 7 | Requires `pnpm dev` |
+| **P2** | Foundation browser QA (T044, T050, T055, T060, T064, T069) | 001 | Requires `pnpm dev` |
+| **P2** | Hero/SBC/NewArrivals browser QA | 002, 003, 004 | Requires `pnpm dev` |
+| **P2** | Lookbook, Theme Settings browser QA | 009, 010 | Requires `pnpm dev` |
+| **P3** | Promotional Tiles block | 013 (new) | ~1 session |
+| **P3** | Newsletter Signup block | 014 (new) | ~1 session |
+| **P4** | Cart FORME fidelity verification | — | ~0.5 session |
+| **P4** | Product page reference comparison | — | ~0.5 session |
+| **P4** | Supplementary pages (search, brands, account tokens) | — | ~1 session |
+| **P5** | Social Gallery block (M7: static images) | 015 (new) | ~1 session |
+| **P5** | Marketplace preparation (metadata, screenshots, CI) | — | ~1 session |
 
 ---
 

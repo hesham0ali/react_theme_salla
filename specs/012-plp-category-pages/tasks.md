@@ -6,12 +6,12 @@
 
 ## Phase 1: Setup (Read-only prereqs)
 
-- [ ] T001 Read `app/components/product/ProductListPage.tsx` كاملاً — تأكيد بنية CatalogToolbar وCatalogGrid قبل أي تعديل
-- [ ] T002 [P] Read `app/styles/04-components/product-list.scss` — تحديد نقاط إضافة CSS Rules
-- [ ] T003 [P] Read `.s-products-list-wrapper` rules في `product.scss` — تأكيد grid rules الحالية
-- [ ] T004 [P] Read قسم المنتجات في `twilight.json` — تأكيد موضع الإضافة
+- [x] T001 Read `app/components/product/ProductListPage.tsx` كاملاً — تأكيد بنية CatalogToolbar وCatalogGrid قبل أي تعديل
+- [x] T002 [P] Read `app/styles/04-components/product-list.scss` — تحديد نقاط إضافة CSS Rules
+- [x] T003 [P] Read `.s-products-list-wrapper` rules في `product.scss` — تأكيد grid rules الحالية
+- [x] T004 [P] Read قسم المنتجات في `twilight.json` — تأكيد موضع الإضافة
 
-**Checkpoint**: جميع نقاط التوسيع مؤكَّدة.
+**Checkpoint**: ✅ جميع نقاط التوسيع مؤكَّدة (commit 8165388).
 
 ---
 
@@ -19,21 +19,21 @@
 
 ### 2A. twilight.json
 
-- [ ] T005 Add قسم static title "صفحة الفئات / القوائم" إلى twilight.json
-- [ ] T006 [P] Add `plp_category_header_layout` dropdown — contracts §plp_category_header_layout
-- [ ] T007 [P] Add `plp_banner_height_desktop` dropdown — مشروط: plp_category_header_layout=banner
-- [ ] T008 [P] Add `plp_banner_height_mobile` dropdown — مشروط: plp_category_header_layout=banner
-- [ ] T009 [P] Add `plp_banner_image_fit` dropdown — مشروط: banner
-- [ ] T010 [P] Add `plp_banner_focal_x` + `plp_banner_focal_y` — مشروط: banner
-- [ ] T011 [P] Add `plp_show_category_description` boolean
-- [ ] T012 [P] Add `plp_banner_overlay` boolean — مشروط: banner
-- [ ] T013 [P] Add `plp_banner_overlay_opacity` number — مشروط: banner + overlay
-- [ ] T014 [P] Add `plp_category_header_scheme` dropdown
-- [ ] T015 Run `pnpm check:manifest` — 0 errors
+- [x] T005 Add قسم static title "صفحة الفئات / القوائم" إلى twilight.json
+- [x] T006 [P] Add `plp_category_header_layout` dropdown — contracts §plp_category_header_layout
+- [x] T007 [P] Add `plp_banner_height_desktop` dropdown — مشروط: plp_category_header_layout=banner
+- [x] T008 [P] Add `plp_banner_height_mobile` dropdown — مشروط: plp_category_header_layout=banner
+- [x] T009 [P] Add `plp_banner_image_fit` dropdown — مشروط: banner
+- [x] T010 [P] Add `plp_banner_focal_x` + `plp_banner_focal_y` — مشروط: banner
+- [x] T011 [P] Add `plp_show_category_description` boolean
+- [x] T012 [P] Add `plp_banner_overlay` boolean — مشروط: banner
+- [x] T013 [P] Add `plp_banner_overlay_opacity` number — مشروط: banner + overlay
+- [x] T014 [P] Add `plp_category_header_scheme` dropdown
+- [x] T015 Run `pnpm check:manifest` — 0 errors
 
 ### 2B. CategoryHeader.tsx (جديد)
 
-- [ ] T016 Create `app/components/product/CategoryHeader.tsx` — 3 modes (banner/compact/text) + fallback
+- [x] T016 Create `app/components/product/CategoryHeader.tsx` — 3 modes (banner/compact/text) + fallback
   - Props: `source`, `layout`, `showDescription`, `overlay`, `overlayOpacity`, `scheme`, `imageFit`, `focalX`, `focalY`, `bannerHeightDesktop`, `bannerHeightMobile`
   - Mode banner + !image → mode text (fallback)
   - overlay → `<div class="plp-overlay">` بـ `--plp-overlay-opacity`
@@ -42,21 +42,21 @@
 
 ### 2C. product-list.scss — Category Header Rules
 
-- [ ] T017 Add `.plp-banner` styles: position relative, height var(--plp-banner-h, 320px), img absolute cover
-- [ ] T018 [P] Add `.plp-head` styles: FORME typography tokens للعنوان والوصف
-- [ ] T019 [P] Add `.plp-overlay`: absolute inset-0, background var(--forme-text), opacity var(--plp-overlay-opacity)/100
-- [ ] T020 [P] Add `@media (max-width: 1023px)` override لـ `--plp-banner-h`
-- [ ] T021 [P] Add `@supports not (height: 1dvh)` fallback لـ `full` height
-- [ ] T022 [P] Add `.plp-head--compact` styles: flex row مع صورة
+- [x] T017 Add `.plp-banner` styles: position relative, height var(--plp-banner-h, 320px), img absolute cover
+- [x] T018 [P] Add `.plp-head` styles: FORME typography tokens للعنوان والوصف
+- [x] T019 [P] Add `.plp-overlay`: absolute inset-0, background var(--forme-text), opacity var(--plp-overlay-opacity)/100
+- [x] T020 [P] Add `@media (max-width: 1023px)` override لـ `--plp-banner-h`
+- [x] T021 [P] Add `@supports not (height: 1dvh)` fallback لـ `full` height
+- [x] T022 [P] Add `.plp-head--compact` styles: flex row مع صورة
 
 ### 2D. ProductListPage.tsx — ربط CategoryHeader
 
-- [ ] T023 Import `CategoryHeader` وإضافتها للـ JSX (للفئات فقط: `source.type === 'categories'`)
-- [ ] T024 Read theme settings ذات الصلة وتمريرها كـ props
+- [x] T023 Import `CategoryHeader` وإضافتها للـ JSX (للفئات فقط: `source.type === 'categories'`)
+- [x] T024 Read theme settings ذات الصلة وتمريرها كـ props
 
 ### 2E. Tests
 
-- [ ] T025 [P] Create `tests/components/product/CategoryHeader.test.tsx` — +10 tests:
+- [x] T025 [P] Create `tests/components/product/CategoryHeader.test.tsx` — +18 tests (exceeds +10 target):
   - banner + image → .plp-banner ظاهر
   - banner + !image → fallback text mode
   - compact → .plp-head--compact
@@ -66,7 +66,7 @@
   - scheme dark → forme-scheme-dark
   - focal → --plp-focal-x/y inline style
 
-**Phase 2 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 2 Checkpoint**: ✅ commit `8165388` — 1292/1292 tests, typecheck ✓, manifest ✓
 
 ---
 
@@ -74,35 +74,40 @@
 
 ### 3A. twilight.json
 
-- [ ] T026 Add `plp_desktop_columns`, `plp_tablet_columns`, `plp_mobile_columns` dropdowns
-- [ ] T027 [P] Add `plp_show_density_controls`, `plp_enable_list_view` booleans
-- [ ] T028 Run `pnpm check:manifest`
+- [x] T026 Add `plp_desktop_columns`, `plp_tablet_columns`, `plp_mobile_columns` dropdowns
+- [x] T027 [P] Add `plp_show_density_controls`, `plp_enable_list_view` booleans
+- [x] T028 Run `pnpm check:manifest` — ✓ 0 errors
 
 ### 3B. product-list.scss — Grid CSS Vars
 
-- [ ] T029 Replace fixed `grid-template-columns` rules بـ CSS var approach:
-  - `repeat(var(--plp-cols-desktop, 4), minmax(0, 1fr))`
-  - `@media (max-width: 1023px): repeat(var(--plp-cols-tablet, 2), ...)`
-  - `@media (max-width: 767px): repeat(var(--plp-cols-mobile, 2), ...)`
-  - يحافظ على `s-products-list-cols-5` rule الموجودة كـ override
+- [x] T029 Add CSS var approach for grid columns (preserve `s-products-list-cols-5` rule):
+  - `repeat(var(--plp-cols-desktop, 4), minmax(0, 1fr))` at ≥ 1024px
+  - `repeat(var(--plp-cols-tablet, 2), ...)` at 768–1023px
+  - `repeat(var(--plp-cols-mobile, 2), ...)` at < 768px
+  - `s-products-list-cols-5` preserved; only applies when `merchantHasColsSet` is false
 
 ### 3C. ProductListPage.tsx — inline style + density controls
 
-- [ ] T030 Derive `plpColsDesktop`, `plpColsTablet`, `plpColsMobile` من theme settings
-- [ ] T031 [P] Apply inline style `{ '--plp-cols-desktop': X, '--plp-cols-tablet': Y, '--plp-cols-mobile': Z }` على `.s-products-list-wrapper`
-- [ ] T032 [P] Add density controls إلى CatalogToolbar (comfortable/compact buttons + localStorage)
-- [ ] T033 [P] Add list view button بشرط `plp_enable_list_view: true`
+- [x] T030 Derive `effectiveDesktopCols`, `merchantTabletCols`, `merchantMobileCols` from themeSettings
+- [x] T031 [P] Apply `colsStyle` as inline style on `data-testid="plp-container"` outer div
+- [x] T032 [P] Add density controls to CatalogToolbar (comfortable/compact + localStorage via `usePref`)
+- [x] T033 [P] List view button conditional on `plp_enable_list_view: true` (data-testid="list-view-btn")
 
 ### 3D. Tests
 
-- [ ] T034 [P] Update `tests/components/product/ProductListPage.test.tsx` — +10 tests:
-  - `plp_desktop_columns: '5'` → `--plp-cols-desktop: 5` on grid wrapper
-  - `plp_tablet_columns: '3'` → `--plp-cols-tablet: 3`
-  - unset → `--plp-cols-desktop: 4` (backward compat)
-  - density controls ظاهرة عند `plp_show_density_controls: true`
-  - list view button ظاهر عند `plp_enable_list_view: true`
+- [x] T034 [P] Create `tests/components/product/ProductListPage.test.tsx` — +13 tests (exceeds +10 target):
+  - `plp_desktop_columns: '5'` → `--plp-cols-desktop: 5` ✓
+  - `plp_tablet_columns: '3'` → `--plp-cols-tablet: 3` ✓
+  - `plp_mobile_columns: '1'` → `--plp-cols-mobile: 1` ✓
+  - unset → `--plp-cols-desktop: 4`, tablet: 2, mobile: 2 (backward compat) ✓
+  - density controls hidden by default ✓
+  - density controls visible when `plp_show_density_controls: true` ✓
+  - compact density adds 1 column (3→4) ✓
+  - compact density caps at 5 ✓
+  - list view button hidden by default ✓
+  - list view button visible when `plp_enable_list_view: true` ✓
 
-**Phase 3 Checkpoint**: `pnpm test && pnpm typecheck && pnpm check:manifest`
+**Phase 3 Checkpoint**: ✅ commit `[pending]` — 1305/1305 tests, typecheck ✓, build ✓, manifest ✓
 
 ---
 

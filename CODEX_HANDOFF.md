@@ -1,21 +1,45 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-07 (session 15 — 012 Planning + CategoryHeader Phase 1–2)
+**Updated:** 2026-12-08 (session 16 — 012 Phase 3: Product Grid & Density + project reconciliation)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** see git log
 **Push status:** pending
 
 ---
 
-## Automated check results (session 15 — 012 CategoryHeader, 2026-12-07)
+## Automated check results (session 16 — 012 Phase 3, 2026-12-08)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ 1292/1292 across 84 files (+18 new: CategoryHeader tests) |
+| `pnpm test` | ✓ **1305/1305** across 85 files (+13 new: ProductListPage Phase 3 tests) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
+
+---
+
+## 012 PLP Category Pages — Phase 3 Complete (Phase 4+ pending)
+
+### Phase 3: Product Grid & Density (T026–T034)
+- **twilight.json**: +6 entries (1 section title + 5 settings): `plp_desktop_columns`, `plp_tablet_columns`, `plp_mobile_columns`, `plp_show_density_controls`, `plp_enable_list_view`
+- **product-list.scss**: CSS var-based grid rules added for `.s-products-list-vertical-cards` (3 breakpoints); `s-products-list-cols-5` preserved for backward compat
+- **ProductListPage.tsx**: `Density` type, `usePref<Density>('catalog-density')`, `effectiveDesktopCols` (compact adds +1 capped at 5), `colsStyle` on container div, density buttons in CatalogToolbar, list view button conditional on `plp_enable_list_view`
+- **locales**: +3 keys each in ar.json + en.json (`blocks.catalog.density`, `.density_comfortable`, `.density_compact`)
+- **Tests**: `tests/components/product/ProductListPage.test.tsx` created — 13 tests
+
+### Implementation notes:
+- CSS vars `--plp-cols-desktop/tablet/mobile` applied as inline style on `data-testid="plp-container"` outer div; they cascade into `.s-products-list-wrapper`
+- `merchantHasColsSet` flag: when merchant explicitly sets columns, `s-products-list-cols-5` class is NOT added → CSS var takes precedence
+- Density: comfortable = merchant setting; compact = +1 col on desktop (capped at 5); tablet and mobile unchanged
+- List view button: hidden by default (`plp_enable_list_view: false`); `data-testid="list-view-btn"` for testability
+- SSR-safe: `usePref` reads localStorage only in `useEffect` after mount (same pattern as existing `view` and `filtersHidden`)
+
+### Outstanding (Phase 4–7 not started):
+- Phase 4: SubcatNav (7 settings, T035–T042+T035b+T035c) — ~12 new tests
+- Phase 5: FilterChips (3 settings, T043–T048) — ~10 new tests
+- Phase 6: Integration + Token Migration (T049–T052)
+- Phase 7: Browser QA (T053–T062)
 
 ---
 
