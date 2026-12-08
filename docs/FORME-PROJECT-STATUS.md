@@ -14,7 +14,7 @@
 
 | Check | Result |
 |---|---|
-| `pnpm test` | ✓ **1344 / 1344** (88 files) — 013 Phases 3–5 |
+| `pnpm test` | ✓ **1459 / 1459** (89 files) — 013 Phase 6 |
 | `pnpm typecheck` | ✓ 0 errors |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |

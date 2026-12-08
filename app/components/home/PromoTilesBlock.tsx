@@ -1,6 +1,7 @@
 import { getCdnImageUrl, getCdnImageSrcSet } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { readChoice, RADIUS_MAP, SPACING_MAP } from '../../lib/formePalette';
 import { ScrollCarousel } from '../common';
 
@@ -102,9 +103,11 @@ interface PromoTileProps {
   tile: TileData;
   index: number;
   imageHover: boolean;
+  /** When true: all images use loading="lazy" (used for the hidden desktop clone in carousel mode). */
+  forceLazy?: boolean;
 }
 
-function PromoTile({ tile, index, imageHover }: PromoTileProps) {
+function PromoTile({ tile, index, imageHover, forceLazy = false }: PromoTileProps) {
   const src = tile['tiles.image'];
   const mobileSrc = tile['tiles.mobile_image'];
   const imageFit = readChoice(tile['tiles.image_fit']) ?? 'cover';
@@ -147,7 +150,7 @@ function PromoTile({ tile, index, imageHover }: PromoTileProps) {
     `promo-tile--fit-${imageFit}`,
   ].filter(Boolean).join(' ');
 
-  const isEager = index === 0;
+  const isEager = index === 0 && !forceLazy;
 
   const imgEl = src ? (
     mobileSrc ? (
@@ -269,6 +272,7 @@ function PromoTile({ tile, index, imageHover }: PromoTileProps) {
 
 export function PromoTilesBlock({ data }: PromoTilesBlockProps) {
   const { t } = useTranslation();
+  const { theme } = useTwilight();
 
   const tiles = data.tiles ?? [];
   if (tiles.length === 0) return null;
@@ -286,11 +290,16 @@ export function PromoTilesBlock({ data }: PromoTilesBlockProps) {
   const imageHover = data.promo_image_hover !== false;
   const showArrows = data.promo_carousel_show_arrows !== false;
   const showPagination = data.promo_carousel_show_pagination !== false;
-  const autoplay = data.promo_carousel_autoplay === true;
   const headingAlign = readChoice(data.promo_section_heading_align) ?? 'start';
 
-  const ratioDesktopVar = RATIO_MAP[ratioDesktop];
-  const ratioMobileVar = RATIO_MAP[ratioMobile];
+  // Autoplay respects the global forme_animations kill-switch (same pattern as NewArrivals).
+  const themeSettings = theme?.settings as Record<string, unknown> | undefined;
+  const globalAnimationsOn = themeSettings?.forme_animations !== false;
+  const autoplay = globalAnimationsOn && data.promo_carousel_autoplay === true;
+
+  // 'original' maps to CSS auto (no forced ratio); other values come from RATIO_MAP.
+  const ratioDesktopVar = ratioDesktop === 'original' ? 'auto' : RATIO_MAP[ratioDesktop];
+  const ratioMobileVar = ratioMobile === 'original' ? 'auto' : RATIO_MAP[ratioMobile];
   const gapVar = GAP_MAP[gapKey];
   const radiusVar = radiusKey !== 'inherit' ? RADIUS_MAP[radiusKey] : undefined;
   const spacingVar = spacingKey !== 'inherit' ? SPACING_MAP[spacingKey] : undefined;
@@ -326,6 +335,10 @@ export function PromoTilesBlock({ data }: PromoTilesBlockProps) {
   const sectionClasses = [
     'promo-section',
     sectionWidth === 'full-width' && 'promo-section--full-width',
+    // Modifier classes remove forced aspect-ratio so images show at natural dimensions.
+    // CLS may occur until the image loads — documented limitation LM-02.
+    ratioDesktop === 'original' && 'promo-section--ratio-original-d',
+    ratioMobile === 'original' && 'promo-section--ratio-original-m',
     scheme === 'dark' && 'forme-scheme-dark',
     scheme === 'light' && 'forme-scheme-light',
   ].filter(Boolean).join(' ');
@@ -377,7 +390,7 @@ export function PromoTilesBlock({ data }: PromoTilesBlockProps) {
           </div>
           <div className={`promo-grid promo-grid--desktop-only ${desktopGridClass}`}>
             {tiles.map((tile, i) => (
-              <PromoTile key={i} tile={tile} index={i} imageHover={imageHover} />
+              <PromoTile key={i} tile={tile} index={i} imageHover={imageHover} forceLazy />
             ))}
           </div>
         </>

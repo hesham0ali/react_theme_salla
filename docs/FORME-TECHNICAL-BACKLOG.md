@@ -84,7 +84,22 @@ RV-QA01–RV-QA12.
 
 LK-QA01–LK-QA16.
 
-**Browser QA total:** ≥ 154 scenarios NOT RUN.
+### B11 — Promotional Tiles (Spec 013) — 10 items
+
+T031–T040. Requires `pnpm dev`.
+
+**Browser QA total:** ≥ 164 scenarios NOT RUN.
+
+### B11 technical risks — resolved in Phase 6
+
+| Risk | Finding | Resolution |
+|------|---------|-----------|
+| LM-02: original aspect ratio | Was falling back silently to `3/4`. | Fixed: `--promo-ratio-desktop/mobile: auto` + `promo-section--ratio-original-d/m` class removes forced aspect-ratio. CLS on slow networks remains browser-dependent. |
+| forme_animations kill-switch | `promo_carousel_autoplay` ignored global `forme_animations: false`. | Fixed: component now reads `useTwilight()` and gates autoplay the same way as NewArrivals. |
+| Dual-render eager loading | Desktop-only grid clone had `loading="eager"` on hidden tile[0]. | Fixed: `forceLazy` prop passed to desktop clone — all images in that tree use `loading="lazy"`. |
+| Dual-render autoplay timer | ScrollCarousel autoplay timer runs in `display:none` on desktop. | Harmless — `scrollBy` on hidden element is a no-op. Documented, not fixed. |
+| Carousel controls independence | `.scroll-carousel__foot` (arrows) and `.carousel-dots` (pagination) are separate DOM nodes. Hiding one does not affect the other. | Confirmed correct — no defect. |
+| Tablet responsiveness | Tablet inherits desktop grid per spec; no usability defect for 2–4 columns at 640–1023px. | Confirmed acceptable — approved behavior. |
 
 ---
 
@@ -138,7 +153,7 @@ These are open items in `docs/FORME-DECISIONS.md`. Listed here for daily visibil
 
 | ID  | Block | Spec | Priority | Notes |
 |-----|-------|------|----------|-------|
-| **HB-01** | Promotional Tiles | 013 (new — discovery this session) | P3 | Promo banners / tiles; unique to FORME reference design |
+| **HB-01** | Promotional Tiles | 013 — Phases 1–6 ✅ COMPLETE (commit to follow) | P3 | Phases 7–9 pending (translations + browser QA) |
 | **HB-02** | Newsletter Signup | 014 (new) | P3-P4 | Salla email integration; fashion-critical |
 | **HB-03** | Social Gallery | 015 (new — M7 decision: static images, no Instagram API) | P5 | Merchant-managed static image gallery |
 

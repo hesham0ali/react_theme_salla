@@ -208,7 +208,7 @@
 
 ## Phase 6: Automated Tests (T027–T032)
 
-- [ ] T027 Create `tests/components/home/PromoTilesBlock.test.tsx` — +22 اختباراً:
+- [x] T027 Create `tests/components/home/PromoTilesBlock.test.tsx` — +115 اختباراً:
 
   **US1: تخطيطات سطح المكتب** (5 اختبارات)
   - `two-equal` → `.promo-grid--two-equal`
@@ -249,7 +249,7 @@
   - البلاطة الأولى → `loading="eager"`
   - البلاطة الثانية → `loading="lazy"`
 
-- [ ] T028 [P] Run `pnpm test` — 0 failures, +22 اختباراً جديداً → ≥ 1366
+- [x] T028 [P] Run `pnpm test` — 0 failures, +115 اختباراً جديداً → 1459/1459
 
 ---
 

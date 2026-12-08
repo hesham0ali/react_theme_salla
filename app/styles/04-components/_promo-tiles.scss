@@ -122,6 +122,28 @@
 
 .promo-tile--fit-contain .promo-tile__img { object-fit: contain; }
 
+// Original aspect ratio — no forced dimensions; height follows image natural size.
+// Potential CLS until image loads — documented limitation LM-02.
+.promo-section--ratio-original-d .promo-tile__img-wrap {
+  aspect-ratio: unset;
+}
+
+.promo-section--ratio-original-d .promo-tile__img {
+  height: auto;
+  object-fit: initial;
+}
+
+@media (max-width: 639px) {
+  .promo-section--ratio-original-m .promo-tile__img-wrap {
+    aspect-ratio: unset;
+  }
+
+  .promo-section--ratio-original-m .promo-tile__img {
+    height: auto;
+    object-fit: initial;
+  }
+}
+
 // Hover zoom — respects prefers-reduced-motion via @include forme-motion
 .promo-tile--hover-zoom {
   .promo-tile__img {
