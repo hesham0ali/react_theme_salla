@@ -1,9 +1,11 @@
 # FORME — Master Execution Plan
 
-**Status:** Active development — Spec 012 (PLP Category Pages) in progress.
+**Status:** Active development — Spec 012 automation-complete; Spec 013 discovery in progress.
 **Prepared:** 2026-12-05
-**Revised:** 2026-12-08 (Revision 3 — session 15+ full reconciliation)
-**Branch:** `001-storefront-foundation` (latest commit `8165388`)
+**Revised:** 2026-12-08 (Revision 4 — session 20: spec 012 complete, backlog registered, spec 013 discovery)
+**Branch:** `001-storefront-foundation` (latest commit `482f89b`)
+
+> **Technical Backlog:** `docs/FORME-TECHNICAL-BACKLOG.md` — review at every session start and end.
 
 > See `docs/FORME-PROJECT-STATUS.md` for a concise current-state snapshot.
 > See `docs/FORME-DECISIONS.md` for the authoritative decision register.
@@ -30,14 +32,14 @@ This revision reconciles all work completed between sessions 4 and 15. The origi
 
 | Metric | Value |
 |---|---|
-| Automated tests | **1292 / 1292** (84 files) |
-| Latest commit | `8165388` |
-| twilight.json settings | 70 real settings (+3 from 012 Phase 5) |
+| Automated tests | **1344 / 1344** (88 files) |
+| Latest commit | `482f89b` |
+| twilight.json settings | ~70 real settings |
 | twilight.json components | 19 blocks |
-| Automated tests | 1344 / 1344 (88 files) |
 | Specs with all tasks closed | 005, 006, 007, 008 |
 | Specs with browser QA open | 001, 002, 003, 004, 009, 010, 011 |
-| Spec in progress | 012 (Phases 1–6 automation-complete; Phase 7 Browser QA open) |
+| Spec 012 | Phases 1–6 automation-complete; Phase 7 (Browser QA) open |
+| Spec 013 | Discovery phase (session 20) |
 
 ### Roadmap corrections (Revision 3)
 

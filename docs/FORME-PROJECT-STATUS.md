@@ -2,9 +2,11 @@
 
 **Date:** 2026-12-08
 **Branch:** `001-storefront-foundation`
-**Latest commit:** pending Phase 6 commit — prev: `fe6140b`
-**Remote sync:** Pushed (pending Phase 6 commit)
-**Working tree:** Phase 6 staged
+**Latest commit:** `482f89b` (012 Phase 6 — Integration, Token Migration & FilterChips Architecture Fix)
+**Remote sync:** Pushed
+**Working tree:** Clean
+
+> **Technical Backlog:** `docs/FORME-TECHNICAL-BACKLOG.md` — review at every session start and end.
 
 ---
 
@@ -12,7 +14,7 @@
 
 | Check | Result |
 |---|---|
-| `pnpm test` | ✓ **1344 / 1344** (88 files) |
+| `pnpm test` | ✓ **1344 / 1344** (88 files) — baseline commit `482f89b` |
 | `pnpm typecheck` | ✓ 0 errors |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
@@ -144,8 +146,9 @@
 | NewArrivals component | 12 | ✓ Implemented (spec 011) |
 | **Total real settings** | **67** | — |
 | PLP Grid/Density (012 Phase 3) | 5 | ✅ Implemented |
-| PLP SubcatNav (planned 012 Phase 4) | 7 | ⬜ Not yet |
-| PLP FilterChips (planned 012 Phase 5) | 3 | ⬜ Not yet |
+| PLP SubcatNav (012 Phase 4) | 7 | ✅ Implemented |
+| PLP FilterChips (012 Phase 5) | 3 | ✅ Implemented |
+| **Total (all phases including 012)** | **~70** | — |
 
 ---
 
@@ -198,8 +201,9 @@ Total unique outstanding browser QA items: **144**
 
 ## Next Recommended Task
 
-**012 Phase 3 COMPLETE — Start Phase 4: SubcatNav (T035–T042)**
+**Spec 013 — Promotional Tiles:** Discovery approved (session 20). Owner decisions pending before writing the specification.
 
-Tasks: create `SubcatNav.tsx`, add 7 settings to twilight.json, add subcats CSS rules to product-list.scss, integrate into ProductListPage.tsx, write +12 tests.
-
-Expected test count after Phase 4: **~1317+**
+**After spec 013 decisions confirmed:**
+1. Write spec 013 and implement Promotional Tiles block.
+2. Continue with Newsletter Signup (spec 014).
+3. Begin browser QA cycle (requires `pnpm dev` and demo store fixtures — see `docs/FORME-TECHNICAL-BACKLOG.md` Group C).

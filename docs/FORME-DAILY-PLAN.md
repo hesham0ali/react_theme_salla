@@ -1,7 +1,9 @@
 # FORME — Daily Development Plan
 
-**Date:** 2026-12-08 (updated session 19 — 012 Phases 5–6 complete)
-**Starting checkpoint:** `8165388` — 1292 tests → now `[pending Phase 6 commit]` — 1344 tests
+**Date:** 2026-12-08 (updated session 20 — Spec 013 Discovery + Technical Backlog registration)
+**Starting checkpoint:** `482f89b` — 1344 tests (88 files)
+
+> **Technical Backlog:** `docs/FORME-TECHNICAL-BACKLOG.md` — review at session start and end.
 
 ---
 
