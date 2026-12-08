@@ -1,25 +1,58 @@
 # FORME Storefront Foundation + Homepage Blocks — current handoff
 
-**Updated:** 2026-12-08 (session 17 — 012 Phase 4: Subcategory Navigation)
+**Updated:** 2026-12-08 (session 19 — 012 Phase 5–6: FilterChips + Integration)
 **Branch:** `001-storefront-foundation`
 **Latest commit:** see git log
-**Push status:** pending
+**Push status:** pushed
 
 ---
 
-## Automated check results (session 17 — 012 Phase 4, 2026-12-08)
+## Automated check results (session 19 — 012 Phase 6, 2026-12-08)
 
 | Check | Result |
 |---|---|
 | `pnpm typecheck` | ✓ 0 errors |
-| `pnpm test` | ✓ **1323/1323** across 86 files (+18 new: SubcatNav tests) |
+| `pnpm test` | ✓ **1344/1344** across 88 files (+12 FilterChips +9 integration) |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
 | `git diff --check` | ✓ no whitespace errors |
 
 ---
 
-## 012 PLP Category Pages — Phase 4 Complete (Phase 5+ pending)
+## 012 PLP Category Pages — Phases 1–6 Automation-Complete (Phase 7 Browser QA pending)
+
+### Phase 6: Integration + Token Migration (T049–T052)
+
+**FilterChips architecture fix (pre-Phase-6 audit):**
+- Defect 1 (display): `location.searchStr` doesn't update on `<salla-filters>` pushState → chips wouldn't show after filter selection. Fix: `FilterChips` now receives `appliedFilters` from `useAppliedFilters` as a prop — this IS kept in sync via `salla-filters::changed`.
+- Defect 2 (removal): after navigate to remove a chip, `useAppliedFilters` retained stale state → products didn't update. Fix: `FilterChips` emits `getSallaSDK()?.event.dispatch('salla-filters::changed', newFilters)` before navigate — same mechanism `<salla-filters>` uses.
+- Defect 3 (badge count): `activeFilterCount` used `parseFiltersFromSearch(location.searchStr)` → stale on pushState. Fix: now uses `appliedFilters` object directly.
+
+**Token migration (T049):**
+- `bg-white` → `var(--forme-bg)` in toolbar + sticky wrapper
+- `border-gray-100/200` → `var(--forme-border)` in toolbar dividers, filter menu, list card
+- `text-gray-400/700` → `var(--forme-muted)` / `var(--forme-text)` in all toolbar elements
+- Badge: `--forme-primary/fg` (invalid) → `--forme-accent` / `--forme-on-accent`
+- `.fchip` borders/bg: removed hardcoded hex fallbacks → pure FORME tokens (dark mode safe)
+
+**Integration tests (T050):** `tests/integration/012-plp-integration.test.tsx` — 9 tests covering backward compat, category isolation, safe defaults, FilterChips from appliedFilters, RTL.
+
+### Phase 5: Filter Chips (T043–T048) ✅
+
+- `FilterChips.tsx`: reads `appliedFilters` (from `useAppliedFilters`), resolves labels from `Filter[]`, × and clear-all via `navigate` + `salla-filters::changed` emit
+- 3 settings: `plp_show_filter_chips`, `plp_show_clear_all`, `plp_show_filter_count_badge`
+- Badge on CatalogToolbar desktop+mobile filter buttons
+- 12 unit tests in `FilterChips.test.tsx`
+
+### Phase 4 Complete (unchanged)
+
+### Outstanding (Phase 7 only):
+- **T053–T057**: 012 Browser QA (CategoryHeader, SubcatNav, Grid, FilterChips, Tokens) — requires `pnpm dev`
+- **T058–T062**: Carry-forward Browser QA from 011/010
+
+---
+
+## 012 PLP Category Pages — Phase 4 Complete (superseded by Phase 6 above)
 
 ### Phase 4: Subcategory Navigation (T035–T042)
 - **twilight.json**: +8 entries (1 section title + 7 settings): `plp_show_subcategories`, `plp_subcats_layout`, `plp_subcats_image_fit`, `plp_subcats_desktop_cols`, `plp_subcats_show_products`, `plp_subcats_heading`, `plp_subcats_bg_color`

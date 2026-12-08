@@ -1,7 +1,7 @@
 # FORME — Daily Development Plan
 
-**Date:** 2026-12-08
-**Starting checkpoint:** `8165388` — 1292 tests, clean
+**Date:** 2026-12-08 (updated session 19 — 012 Phases 5–6 complete)
+**Starting checkpoint:** `8165388` — 1292 tests → now `[pending Phase 6 commit]` — 1344 tests
 
 ---
 
@@ -25,8 +25,8 @@
 | 012 tasks.md Phase 1–2 marks | spec tasks.md | All items still `[ ]` — documentation update needed |
 | 012 Phase 3: Product Grid & Density | spec 012 | Not started |
 | 012 Phase 4: SubcatNav | spec 012 | Not started |
-| 012 Phase 5: FilterChips | spec 012 | Not started |
-| 012 Phase 6: Integration | spec 012 | Not started |
+| 012 Phase 5: FilterChips | spec 012 | ✅ COMPLETE (session 19) — architecture audit + 2 defects fixed |
+| 012 Phase 6: Integration + Token Migration | spec 012 | ✅ COMPLETE (session 19) — T049–T052 |
 | Browser QA (all specs) | Multiple | Requires `pnpm dev` — developer must start |
 
 ---

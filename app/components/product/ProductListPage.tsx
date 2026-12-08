@@ -40,7 +40,7 @@ import {
   type SubcatItem,
 } from './SubcatNav';
 import { FilterChips } from './FilterChips';
-import { useAppliedFilters, parseFiltersFromSearch } from '@salla.sa/twilight-theme-engine/routes/product-listing';
+import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
@@ -601,12 +601,11 @@ export function ProductListPage({
       ? ''
       : `${filterStatus}${filterStatus === 'ready' ? JSON.stringify(appliedFilters) : ''}`;
 
-  // Active filter count — derived from URL so it stays in sync with salla-filters pushState
+  // Active filter count from useAppliedFilters — stays in sync with salla-filters::changed events
   const activeFilterCount = useMemo(() => {
-    const active = parseFiltersFromSearch(location.searchStr);
-    if (!active) return 0;
-    return Object.values(active).reduce<number>((acc, v) => acc + (Array.isArray(v) ? v.length : 1), 0);
-  }, [location.searchStr]);
+    if (!appliedFilters) return 0;
+    return Object.values(appliedFilters).reduce<number>((acc, v) => acc + (Array.isArray(v) ? v.length : 1), 0);
+  }, [appliedFilters]);
 
   const isBrand = source.type === 'brands';
   const isReorder = source.type === 'reorder';
@@ -740,6 +739,7 @@ export function ProductListPage({
 
       <FilterChips
         filters={filters}
+        appliedFilters={appliedFilters}
         showClearAll={showClearAll}
         showFilterChips={showFilterChips}
       />

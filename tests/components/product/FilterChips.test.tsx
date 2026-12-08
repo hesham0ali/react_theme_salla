@@ -1,29 +1,30 @@
 /**
  * Phase 5 tests — Active Filter Chips (spec 012, FR-F01–FR-F09).
- * Covers: empty search → null, active filters → chips, remove chip, clear all,
- * other params preserved, showClearAll=false, showFilterChips=false.
+ * Covers: null/empty appliedFilters, chips rendered from appliedFilters, label
+ * resolution, × removal, clear-all, preserve other params, showClearAll=false,
+ * showFilterChips=false. Navigation uses window.location.search at click time.
  */
 import React from 'react';
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { FilterChips } from '../../../app/components/product/FilterChips';
-import type { Filter } from '@salla.sa/twilight-theme-engine/api/product';
+import type { Filter, ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 
 // ─── Engine mocks ──────────────────────────────────────────────────────────
 
-let mockSearchStr = '';
 const mockNavigate = vi.fn();
+const mockDispatch = vi.fn();
 
 vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
   useNavigate: () => mockNavigate,
-  useLocation: () => ({ searchStr: mockSearchStr, pathname: '/ar/shop' }),
+  useLocation: () => ({ searchStr: '', pathname: '/ar/shop' }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
   useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
 }));
 
-// parseFiltersFromSearch is a pure URL parser — use a minimal real-ish implementation
+// parseFiltersFromSearch is used at click time for the new filter state
 vi.mock('@salla.sa/twilight-theme-engine/routes/product-listing', () => ({
   parseFiltersFromSearch: (search: string) => {
     if (!search) return null;
@@ -34,7 +35,6 @@ vi.mock('@salla.sa/twilight-theme-engine/routes/product-listing', () => ({
       if (!m) continue;
       const k = m[1];
       if (m[2]) {
-        // filters[k][] = multi-value
         (result[k] = result[k] ?? []);
         (result[k] as string[]).push(value);
       } else {
@@ -44,6 +44,24 @@ vi.mock('@salla.sa/twilight-theme-engine/routes/product-listing', () => ({
     return Object.keys(result).length ? result : null;
   },
 }));
+
+vi.mock('@salla.sa/twilight-theme-engine/utils', () => ({
+  getSallaSDK: () => ({ event: { dispatch: mockDispatch } }),
+}));
+
+// ─── window.location.search mock ──────────────────────────────────────────
+
+let mockWindowSearch = '';
+
+// Override window.location.search for click handler URL manipulation
+Object.defineProperty(window, 'location', {
+  writable: true,
+  value: {
+    ...window.location,
+    get search() { return mockWindowSearch ? `?${mockWindowSearch}` : ''; },
+    pathname: '/ar/shop',
+  },
+});
 
 // ─── Fixtures ──────────────────────────────────────────────────────────────
 
@@ -61,62 +79,82 @@ const sizeFilter: Filter = {
   key: 'size',
   label: 'المقاس',
   type: 'list',
-  values: [
-    { key: 'sm', value: 'صغير' },
-  ],
+  values: [{ key: 'sm', value: 'صغير' }],
 };
 
 const defaultFilters: Filter[] = [colorFilter, sizeFilter];
 
+function applied(qs: string): ProductListFilters | null {
+  if (!qs) return null;
+  const params = new URLSearchParams(qs);
+  const result: ProductListFilters = {};
+  for (const [key, value] of params.entries()) {
+    const m = key.match(/^filters\[([^\]]+)\]$/);
+    if (!m) continue;
+    result[m[1]] = value;
+  }
+  return Object.keys(result).length ? result : null;
+}
+
 afterEach(() => {
   cleanup();
   mockNavigate.mockReset();
-  mockSearchStr = '';
+  mockDispatch.mockReset();
+  mockWindowSearch = '';
 });
 
 // ─── Tests ─────────────────────────────────────────────────────────────────
 
 describe('FilterChips', () => {
-  it('renders null when search string is empty', () => {
-    mockSearchStr = '';
+  it('renders null when appliedFilters is null', () => {
     const { container } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips filters={defaultFilters} appliedFilters={null} showClearAll showFilterChips />
     );
     expect(container.firstChild).toBeNull();
   });
 
   it('renders null when showFilterChips is false', () => {
-    mockSearchStr = 'filters[color]=red';
     const { container } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips={false} />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red' }}
+        showClearAll
+        showFilterChips={false}
+      />
     );
     expect(container.firstChild).toBeNull();
   });
 
-  it('renders null when no filters[*] params in search', () => {
-    mockSearchStr = 'sort=price&page=2';
+  it('renders null when appliedFilters is an empty object', () => {
     const { container } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips filters={defaultFilters} appliedFilters={{}} showClearAll showFilterChips />
     );
     expect(container.firstChild).toBeNull();
   });
 
-  it('renders a chip for each active filter with label from filters array', () => {
-    mockSearchStr = 'filters[color]=red';
+  it('renders a chip for each active filter with label resolved from filters array', () => {
     const { getAllByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red' }}
+        showClearAll
+        showFilterChips
+      />
     );
     const chips = getAllByTestId('filter-chip');
     expect(chips).toHaveLength(1);
-    // label resolved from filter values
     expect(chips[0].textContent).toContain('اللون');
     expect(chips[0].textContent).toContain('أحمر');
   });
 
-  it('falls back to raw URL key/value when no matching filter group found', () => {
-    mockSearchStr = 'filters[brand]=acme';
+  it('falls back to raw key/value when no matching filter group found', () => {
     const { getAllByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ brand: 'acme' }}
+        showClearAll
+        showFilterChips
+      />
     );
     const chips = getAllByTestId('filter-chip');
     expect(chips[0].textContent).toContain('brand');
@@ -124,21 +162,29 @@ describe('FilterChips', () => {
   });
 
   it('renders chips for multiple active filters', () => {
-    mockSearchStr = 'filters[color]=red&filters[size]=sm';
     const { getAllByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red', size: 'sm' }}
+        showClearAll
+        showFilterChips
+      />
     );
     expect(getAllByTestId('filter-chip')).toHaveLength(2);
   });
 
-  it('× button navigates without that filter, preserving other params', () => {
-    mockSearchStr = 'sort=price&filters[color]=red&filters[size]=sm';
+  it('× button dispatches salla-filters::changed and navigates without that filter', () => {
+    mockWindowSearch = 'sort=price&filters[color]=red&filters[size]=sm';
     const { getAllByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red', size: 'sm' }}
+        showClearAll
+        showFilterChips
+      />
     );
-    // Click × on the first chip (color=red)
-    const removeBtn = getAllByTestId('filter-chip')[0].querySelector('button')!;
-    fireEvent.click(removeBtn);
+    fireEvent.click(getAllByTestId('filter-chip')[0].querySelector('button')!);
+    expect(mockDispatch).toHaveBeenCalledWith('salla-filters::changed', expect.anything());
     expect(mockNavigate).toHaveBeenCalledOnce();
     const navigatedTo: string = decodeURIComponent(mockNavigate.mock.calls[0][0]);
     expect(navigatedTo).toContain('sort=price');
@@ -146,12 +192,18 @@ describe('FilterChips', () => {
     expect(navigatedTo).not.toContain('filters[color]=red');
   });
 
-  it('clear all button navigates without any filters, keeping other params', () => {
-    mockSearchStr = 'sort=price&filters[color]=red&filters[size]=sm';
+  it('clear all dispatches salla-filters::changed and navigates without any filters', () => {
+    mockWindowSearch = 'sort=price&filters[color]=red&filters[size]=sm';
     const { getByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red', size: 'sm' }}
+        showClearAll
+        showFilterChips
+      />
     );
     fireEvent.click(getByTestId('filter-chips-clear-all'));
+    expect(mockDispatch).toHaveBeenCalledWith('salla-filters::changed', {});
     expect(mockNavigate).toHaveBeenCalledOnce();
     const navigatedTo: string = decodeURIComponent(mockNavigate.mock.calls[0][0]);
     expect(navigatedTo).toContain('sort=price');
@@ -159,30 +211,56 @@ describe('FilterChips', () => {
   });
 
   it('does not render clear all button when showClearAll is false', () => {
-    mockSearchStr = 'filters[color]=red';
     const { queryByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll={false} showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red' }}
+        showClearAll={false}
+        showFilterChips
+      />
     );
     expect(queryByTestId('filter-chips-clear-all')).toBeNull();
   });
 
   it('renders clear all button when showClearAll is true and filters are active', () => {
-    mockSearchStr = 'filters[color]=red';
     const { getByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red' }}
+        showClearAll
+        showFilterChips
+      />
     );
     expect(getByTestId('filter-chips-clear-all')).toBeTruthy();
   });
 
-  it('navigate call after × preserves non-filter query params', () => {
-    mockSearchStr = 'page=3&sort=price_asc&filters[color]=blue';
+  it('× navigation preserves non-filter query params', () => {
+    mockWindowSearch = 'page=3&sort=price_asc&filters[color]=blue';
     const { getAllByTestId } = render(
-      <FilterChips filters={defaultFilters} showClearAll showFilterChips />
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'blue' }}
+        showClearAll
+        showFilterChips
+      />
     );
     fireEvent.click(getAllByTestId('filter-chip')[0].querySelector('button')!);
     const navigatedTo: string = decodeURIComponent(mockNavigate.mock.calls[0][0]);
     expect(navigatedTo).toContain('page=3');
     expect(navigatedTo).toContain('sort=price_asc');
     expect(navigatedTo).not.toContain('filters[color]');
+  });
+
+  it('renders correctly from appliedFilters regardless of location.searchStr state', () => {
+    // appliedFilters is set (from salla-filters::changed) but searchStr is still empty
+    const { getAllByTestId } = render(
+      <FilterChips
+        filters={defaultFilters}
+        appliedFilters={{ color: 'red' }}
+        showClearAll
+        showFilterChips
+      />
+    );
+    expect(getAllByTestId('filter-chip')).toHaveLength(1);
   });
 });

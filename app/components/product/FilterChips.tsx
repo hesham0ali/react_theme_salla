@@ -1,10 +1,20 @@
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useNavigate, useLocation } from '@salla.sa/twilight-theme-engine/providers';
 import { parseFiltersFromSearch } from '@salla.sa/twilight-theme-engine/routes/product-listing';
-import type { Filter } from '@salla.sa/twilight-theme-engine/api/product';
+import { getSallaSDK } from '@salla.sa/twilight-theme-engine/utils';
+import type { Filter, ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 
 export interface FilterChipsProps {
+  /** Filter groups from the loader — used only for label resolution. */
   filters: Filter[] | undefined;
+  /**
+   * The active filter selection from `useAppliedFilters`. This is kept in sync
+   * by the `salla-filters::changed` event (which fires on both user interaction
+   * and on our own dispatch below), so chips appear immediately when filters
+   * are applied — even though `<salla-filters>` uses `history.pushState` and
+   * never updates the router's `location.searchStr`.
+   */
+  appliedFilters: ProductListFilters | null;
   showClearAll: boolean;
   showFilterChips: boolean;
 }
@@ -23,30 +33,25 @@ function clearAllFilters(searchStr: string): string {
 }
 
 /** Removes a single `filters[key]=value` pair, keeping others. */
-function removeFilter(searchStr: string, paramKey: string, paramValue: string): string {
+function removeOneFilter(searchStr: string, paramKey: string, paramValue: string): string {
   const params = new URLSearchParams(searchStr);
-  // URLSearchParams.getAll handles multi-value keys
   const values = params.getAll(paramKey).filter((v) => v !== paramValue);
   params.delete(paramKey);
   values.forEach((v) => params.append(paramKey, v));
   return params.toString();
 }
 
-export function FilterChips({ filters, showClearAll, showFilterChips }: FilterChipsProps) {
+export function FilterChips({ filters, appliedFilters, showClearAll, showFilterChips }: FilterChipsProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
-  if (!showFilterChips) return null;
+  if (!showFilterChips || !appliedFilters || Object.keys(appliedFilters).length === 0) return null;
 
-  const active = parseFiltersFromSearch(location.searchStr);
-  if (!active) return null;
-
-  // Build a flat list of { label, value, paramKey } entries from the active selection
+  // Build chips from appliedFilters — kept in sync by salla-filters::changed
   const chips: { label: string; value: string; paramKey: string; paramValue: string }[] = [];
 
-  for (const [rawKey, rawVal] of Object.entries(active)) {
-    // Find the matching Filter group for label resolution
+  for (const [rawKey, rawVal] of Object.entries(appliedFilters)) {
     const group = filters?.find((f) => f.key === rawKey);
     const groupLabel = group?.label ?? rawKey;
 
@@ -57,7 +62,6 @@ export function FilterChips({ filters, showClearAll, showFilterChips }: FilterCh
       chips.push({
         label: groupLabel,
         value: optionLabel ?? strVal,
-        // <salla-filters> writes: filters[key]=value
         paramKey: `filters[${rawKey}]`,
         paramValue: strVal,
       });
@@ -67,12 +71,19 @@ export function FilterChips({ filters, showClearAll, showFilterChips }: FilterCh
   if (chips.length === 0) return null;
 
   const handleRemove = (paramKey: string, paramValue: string) => {
-    const qs = removeFilter(location.searchStr, paramKey, paramValue);
+    // Use window.location.search at click time — reflects the salla-filters pushState URL.
+    const rawSearch = window.location.search.slice(1);
+    const qs = removeOneFilter(rawSearch, paramKey, paramValue);
+    const newFilters = parseFiltersFromSearch(qs);
+    // Keep useAppliedFilters in sync: emit the same event salla-filters uses.
+    getSallaSDK()?.event.dispatch('salla-filters::changed', newFilters ?? {});
     navigate(location.pathname + (qs ? `?${qs}` : ''));
   };
 
   const handleClearAll = () => {
-    const qs = clearAllFilters(location.searchStr);
+    const rawSearch = window.location.search.slice(1);
+    const qs = clearAllFilters(rawSearch);
+    getSallaSDK()?.event.dispatch('salla-filters::changed', {});
     navigate(location.pathname + (qs ? `?${qs}` : ''));
   };
 

@@ -32,11 +32,12 @@ This revision reconciles all work completed between sessions 4 and 15. The origi
 |---|---|
 | Automated tests | **1292 / 1292** (84 files) |
 | Latest commit | `8165388` |
-| twilight.json settings | 67 real settings |
+| twilight.json settings | 70 real settings (+3 from 012 Phase 5) |
 | twilight.json components | 19 blocks |
+| Automated tests | 1344 / 1344 (88 files) |
 | Specs with all tasks closed | 005, 006, 007, 008 |
 | Specs with browser QA open | 001, 002, 003, 004, 009, 010, 011 |
-| Spec in progress | 012 (Phase 3–7 not started) |
+| Spec in progress | 012 (Phases 1–6 automation-complete; Phase 7 Browser QA open) |
 
 ### Roadmap corrections (Revision 3)
 
@@ -49,7 +50,7 @@ The Revision 2 roadmap phases (0–8) described below remain structurally valid 
 | Phase 2 | Global merchant customization infrastructure | **Completed** in spec 010 |
 | Phase 3 | Existing component customization | **Completed** in spec 011 |
 | Phase 4 | Foundation and existing block acceptance | **In progress** — browser QA for specs 001–009, 011 open |
-| Phase 5 | Core commerce pages | **In progress** — spec 012 covers PLP; Phases 3–7 not yet done |
+| Phase 5 | Core commerce pages | **In progress** — spec 012 PLP Phases 1–6 automation-complete; Phase 7 (Browser QA) open |
 | Phase 6 | Remaining homepage blocks | **Partially complete** — FAQ, Perks, Story, Reviews, Lookbook built; Promo Tiles, Newsletter, Social Gallery not started |
 | Phase 7 | Supplementary pages | Not started |
 | Phase 8 | Marketplace submission preparation | Not started |
@@ -58,8 +59,7 @@ The Revision 2 roadmap phases (0–8) described below remain structurally valid 
 
 | Priority | Work | Spec | Estimated effort |
 |---|---|---|---|
-| **P1** | PLP Category Pages: Phases 3–6 (Grid, SubcatNav, FilterChips, Integration) | 012 | ~2 sessions |
-| **P1** | PLP Browser QA + carry-forward 010/011 QA | 012 Phase 7 | Requires `pnpm dev` |
+| **P1** | PLP Browser QA + carry-forward 010/011 QA | 012 Phase 7 (T053–T062) | Requires `pnpm dev` |
 | **P2** | Foundation browser QA (T044, T050, T055, T060, T064, T069) | 001 | Requires `pnpm dev` |
 | **P2** | Hero/SBC/NewArrivals browser QA | 002, 003, 004 | Requires `pnpm dev` |
 | **P2** | Lookbook, Theme Settings browser QA | 009, 010 | Requires `pnpm dev` |

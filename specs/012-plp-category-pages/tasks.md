@@ -177,12 +177,12 @@
 
 ### 5A. twilight.json
 
-- [ ] T043 Add `plp_show_filter_chips`, `plp_show_clear_all`, `plp_show_filter_count_badge`
-- [ ] T044 Run `pnpm check:manifest`
+- [x] T043 Add `plp_show_filter_chips`, `plp_show_clear_all`, `plp_show_filter_count_badge`
+- [x] T044 Run `pnpm check:manifest`
 
 ### 5B. FilterChips.tsx (جديد)
 
-- [ ] T045 Create `app/components/product/FilterChips.tsx`
+- [x] T045 Create `app/components/product/FilterChips.tsx`
   - يستورد `parseFiltersFromSearch` من المحرك
   - يقرأ `location.searchStr` بـ `useLocation`
   - يطابق keys بـ `filters` من loader للتسميات
@@ -193,16 +193,16 @@
 
 ### 5C. product-list.scss — Chips Rules
 
-- [ ] T046 Add `.plp-chips` + `.fchip` + `.fchip-clear` FORME-token-styled rules
+- [x] T046 Add `.plp-chips` + `.fchip` + `.fchip-clear` FORME-token-styled rules
 
 ### 5D. CatalogToolbar — filter count badge
 
-- [ ] T047 Add badge لعداد الفلاتر النشطة على زر الفلاتر (desktop + mobile trigger)
+- [x] T047 Add badge لعداد الفلاتر النشطة على زر الفلاتر (desktop + mobile trigger)
   - يظهر عند `showFilterCountBadge && activeCount > 0`
 
 ### 5E. Tests
 
-- [ ] T048 [P] Create `tests/components/product/FilterChips.test.tsx` — +10 tests:
+- [x] T048 [P] Create `tests/components/product/FilterChips.test.tsx` — +12 tests (Phase 6 audit added 2 extra for appliedFilters contract):
   - search '' → null
   - search ?filters[color]=red → chip "اللون: أحمر"
   - × على chip → navigate بدون ذلك الفلتر
@@ -216,13 +216,10 @@
 
 ## Phase 6: Integration, Token Migration & Final Gate
 
-- [ ] T049 Migrate Tailwind utilities في product-list.scss → FORME tokens:
-  - `bg-white` → `var(--forme-bg)`
-  - `border-gray-100/200` → `var(--forme-border)`
-  - `text-gray-700/400` → `var(--forme-text)` / `var(--forme-muted)`
-- [ ] T050 [P] Create `tests/integration/012-plp-integration.test.tsx` — +8 tests backward compat
-- [ ] T051 [P] Final gate: `pnpm test` (expect ≥ 1322+) + `pnpm typecheck` + `pnpm build` + `pnpm check:manifest` + `git diff --check`
-- [ ] T052 Update `CODEX_HANDOFF.md` و`FORME-MASTER-PLAN.md`
+- [x] T049 Migrate Tailwind utilities في product-list.scss → FORME tokens: bg-white→bg, border-gray-100/200→border, text-gray-400/700→muted/text, badge tokens fixed (--forme-accent/on-accent)
+- [x] T050 [P] Create `tests/integration/012-plp-integration.test.tsx` — 9 tests (backward compat, isolation, safe defaults, appliedFilters, RTL)
+- [x] T051 [P] Final gate: 1344/1344 tests (88 files) · 0 TS errors · clean build · 0 manifest errors · git diff --check clean
+- [x] T052 Update `CODEX_HANDOFF.md` و`FORME-MASTER-PLAN.md` (session 19, 2026-12-08)
 
 ---
 

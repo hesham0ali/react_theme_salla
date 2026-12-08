@@ -4,7 +4,9 @@
   Markup: app/components/product/ProductListPage.tsx
 */
 .s-catalog-toolbar {
-  @apply mb-6 flex min-h-[3.25rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-full border border-gray-200 bg-white px-3;
+  @apply mb-6 flex min-h-[3.25rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-full border px-3;
+  border-color: var(--forme-border);
+  background-color: var(--forme-bg);
 
   &__group {
     @apply flex items-center;
@@ -12,7 +14,13 @@
 
   /* pushes the options group to the far end when there is no filter group */
   &__options {
-    @apply ms-auto divide-x rtl:divide-x-reverse divide-gray-200;
+    @apply ms-auto divide-x rtl:divide-x-reverse;
+    --tw-divide-opacity: 1;
+    border-color: var(--forme-border);
+
+    > * + * {
+      border-inline-start-color: var(--forme-border);
+    }
   }
 
   &__filters {
@@ -23,14 +31,20 @@
     @apply flex items-center gap-1 px-3;
 
     button {
-      @apply inline-flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:text-gray-700;
+      @apply inline-flex h-8 w-8 items-center justify-center rounded transition-colors;
+      color: var(--forme-muted);
+
+      &:hover {
+        color: var(--forme-text);
+      }
 
       svg {
         @apply h-[18px] w-[18px];
       }
 
       &[aria-pressed='true'] {
-        @apply bg-gray-100 text-gray-900;
+        background-color: var(--forme-alt);
+        color: var(--forme-text);
       }
     }
   }
@@ -39,11 +53,13 @@
     /* raw `cursor: pointer` — the `.cursor-pointer` utility also sets
        `pointer-events: none` on every child (common.scss), which would stop the
        overlaid <select> from opening. */
-    @apply relative flex items-center gap-1.5 whitespace-nowrap px-4 text-sm text-gray-700;
+    @apply relative flex items-center gap-1.5 whitespace-nowrap px-4 text-sm;
+    color: var(--forme-text);
     cursor: pointer;
 
     svg {
-      @apply h-4 w-4 shrink-0 text-gray-400;
+      @apply h-4 w-4 shrink-0;
+      color: var(--forme-muted);
     }
 
     select {
@@ -54,15 +70,26 @@
   }
 
   &__filters-toggle {
-    @apply h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100;
+    @apply h-9 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors;
+    color: var(--forme-text);
+
+    &:hover {
+      background-color: var(--forme-alt);
+    }
 
     svg {
-      @apply h-[18px] w-[18px] text-gray-400;
+      @apply h-[18px] w-[18px];
+      color: var(--forme-muted);
     }
   }
 
   &__filters-trigger {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors;
+    color: var(--forme-muted);
+
+    &:hover {
+      background-color: var(--forme-alt);
+    }
 
     svg {
       @apply h-5 w-5;
@@ -163,7 +190,8 @@
 #filters-menu,
 #filters-menu-mobile {
   .s-filters-widget-container {
-    @apply border-b border-gray-100 py-3.5;
+    @apply border-b py-3.5;
+    border-color: var(--forme-border);
     margin-bottom: 0;
 
     &:last-child {
@@ -370,7 +398,8 @@
   content and make the add-to-cart solid + pill, matching the grid card.
 */
 .s-products-list-horizontal-cards .s-product-card-horizontal {
-  @apply gap-4 overflow-hidden rounded border border-gray-100 sm:gap-6;
+  @apply gap-4 overflow-hidden rounded border sm:gap-6;
+  border-color: var(--forme-border);
 
   .s-product-card-content {
     @apply py-3 rtl:pl-4 ltr:pr-4;
@@ -398,7 +427,8 @@
    margin, so in its own place the layout is unchanged. */
 @media (max-width: 767px) {
   .s-catalog-toolbar-sticky {
-    @apply sticky z-20 -mx-2.5 -mt-2 mb-4 bg-white px-2.5;
+    @apply sticky z-20 -mx-2.5 -mt-2 mb-4 px-2.5;
+    background-color: var(--forme-bg);
     top: calc(var(--app-safe-area-top, 0px) + 3rem);
     transition:
       transform 0.25s ease,
@@ -461,16 +491,16 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.625rem;
-  border-radius: var(--forme-radius, 9999px);
-  border: 1px solid var(--forme-border, #e5e7eb);
-  background: var(--forme-bg, #fff);
-  color: var(--forme-text, inherit);
+  border-radius: calc(var(--forme-radius) + 6px);
+  border: 1px solid var(--forme-border);
+  background: var(--forme-bg);
+  color: var(--forme-text);
   font-size: 0.8125rem;
   line-height: 1.4;
   white-space: nowrap;
 
   &__label {
-    color: var(--forme-text, inherit);
+    color: var(--forme-text);
   }
 
   &__remove {
@@ -481,15 +511,15 @@
     height: 1.125rem;
     border-radius: 50%;
     background: transparent;
-    color: var(--forme-muted, #6b7280);
+    color: var(--forme-muted);
     font-size: 1rem;
     line-height: 1;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
 
     &:hover {
-      background: var(--forme-border, #e5e7eb);
-      color: var(--forme-text, inherit);
+      background: var(--forme-border);
+      color: var(--forme-text);
     }
   }
 }
@@ -497,13 +527,13 @@
 /* "Clear all" button — pill shape, muted style */
 .fchip-clear {
   border-style: dashed;
-  color: var(--forme-muted, #6b7280);
+  color: var(--forme-muted);
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 
   &:hover {
-    border-color: var(--forme-text, inherit);
-    color: var(--forme-text, inherit);
+    border-color: var(--forme-text);
+    color: var(--forme-text);
   }
 }
 
@@ -516,8 +546,8 @@
   height: 1.25rem;
   padding: 0 0.3rem;
   border-radius: 9999px;
-  background: var(--forme-primary, #000);
-  color: var(--forme-primary-fg, #fff);
+  background: var(--forme-accent);
+  color: var(--forme-on-accent);
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1;
