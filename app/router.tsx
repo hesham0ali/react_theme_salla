@@ -16,6 +16,7 @@ import {
   FeaturedProducts,
   LookbookBlock,
   PerksBlock,
+  PromoTilesBlock,
   ReviewsBlock,
   StoryBlock,
   featuredProductsConfig,
@@ -99,7 +100,12 @@ registerHomeComponents({
   'forme-story': StoryBlock,
   'forme-customer-reviews': ReviewsBlock,
   'forme-lookbook': LookbookBlock,
+  'forme-promo-tiles': PromoTilesBlock,
 });
+
+// No separate registerHomeComponentConfig needed for forme-promo-tiles —
+// padding and background are handled by the component's own CSS vars.
+
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
 // the literal `styleN` values; this covers the semantic `view_style`s too.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-08
 **Branch:** `001-storefront-foundation`
-**Latest commit:** `482f89b` (012 Phase 6 — Integration, Token Migration & FilterChips Architecture Fix)
+**Latest commit:** `9b7155b` → pending: 013 Phases 3–5 (PromoTilesBlock)
 **Remote sync:** Pushed
 **Working tree:** Clean
 
@@ -14,7 +14,7 @@
 
 | Check | Result |
 |---|---|
-| `pnpm test` | ✓ **1344 / 1344** (88 files) — baseline commit `482f89b` |
+| `pnpm test` | ✓ **1344 / 1344** (88 files) — 013 Phases 3–5 |
 | `pnpm typecheck` | ✓ 0 errors |
 | `pnpm build` | ✓ clean |
 | `pnpm check:manifest` | ✓ 0 errors, 0 warnings |
@@ -73,9 +73,10 @@
 | StoryBlock | `home.forme-story` | — | 007 |
 | ReviewsBlock | `home.forme-customer-reviews` | — | 008 |
 | LookbookBlock | `home.forme-lookbook` | — | 009 |
+| PromoTilesBlock | `home.forme-promo-tiles` | 21 block + 20 per-tile (41 total) | 013 |
 
-**twilight.json block count: 19 unique component entries.**
-**Router registry keys: 27** (includes style variant aliases: `featured-products:style1/2/3`, `square-links`, and all FORME-custom keys).
+**twilight.json block count: 20 unique component entries.**
+**Router registry keys: 28** (includes style variant aliases: `featured-products:style1/2/3`, `square-links`, and all FORME-custom keys).
 
 ### Engine Forks / Inherited Blocks
 

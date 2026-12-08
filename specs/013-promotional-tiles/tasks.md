@@ -34,13 +34,13 @@
 - [x] T012 Add component entry: key `a9b8c7d6-e5f4-3210-9876-fedcba012345`، title ar/en، icon `sicon-image`، path `home.forme-promo-tiles`، collection `tiles` مع 20 حقلاً (Groups 1–5 من contracts/settings-013.md)
 - [x] T013 Run `pnpm check:manifest` — ✅ 0 errors, 0 warnings
 
-**Phase 2 Checkpoint**: ✅ commit pending — 1344/1344 tests، typecheck ✓، build ✓، manifest ✓
+**Phase 2 Checkpoint**: ✅ commit 9b7155b — 1344/1344 tests، typecheck ✓، build ✓، manifest ✓
 
 ---
 
 ## Phase 3: PromoTilesBlock.tsx (جديد) (T014–T021)
 
-- [ ] T014 Create `app/components/home/PromoTilesBlock.tsx`
+- [x] T014 Create `app/components/home/PromoTilesBlock.tsx`
 
   **الواجهة (Props)**:
   ```typescript
@@ -74,26 +74,26 @@
   }
   ```
 
-- [ ] T015 [P] Early return: بدون بلاطات أو `tiles.length === 0` → `return null`
+- [x] T015 [P] Early return: بدون بلاطات أو `tiles.length === 0` → `return null`
 
-- [ ] T016 [P] رأس القسم (`SectionHeader` محلي):
+- [x] T016 [P] رأس القسم (`SectionHeader` محلي):
   - eyebrow، title، description — يُخفى الكامل إذا الثلاثة فارغة
   - `promo_section_heading_align` → class `promo-section__header--{align}`
   - ألوان مخصصة → inline style
 
-- [ ] T017 [P] منطق التخطيط:
+- [x] T017 [P] منطق التخطيط:
   - `two-equal` → 2 أعمدة
   - `three-equal` → 3 أعمدة
   - `asymmetric` + `start|end` → grid-template-areas
   - `four-equal` → 4 أعمدة
   - بلاطة واحدة → full width بصرف النظر عن التخطيط
 
-- [ ] T018 [P] الجوال:
+- [x] T018 [P] الجوال:
   - `stacked` → عمود واحد (تلقائي)
   - `two-col` → عمودان
   - `carousel` → ScrollCarousel مع `peekNext` class والإعدادات
 
-- [ ] T019 [P] PromoTile (sub-component محلي):
+- [x] T019 [P] PromoTile (sub-component محلي):
   - `<picture>` مع `<source>` للجوال (mobile_image)، `<img>` بدونه
   - `loading="eager"` للأولى، `"lazy"` للبقية
   - `object-fit` و`object-position` من image_fit/focal
@@ -107,17 +107,17 @@
   - `clickable_area: cta-only` → البلاطة `<div>`، CTA `<a class="promo-tile__cta">`
   - لا `<a>` متداخلة
 
-- [ ] T020 [P] CSS vars inline على `.promo-section`:
+- [x] T020 [P] CSS vars inline على `.promo-section`:
   - `--promo-ratio-desktop`، `--promo-ratio-mobile`، `--promo-gap`، `--promo-radius`، `--promo-spacing`
   - `--promo-section-bg` إذا غير null
 
-- [ ] T021 [P] scheme class: `forme-scheme-dark` / `forme-scheme-light` / لا شيء (inherit)
+- [x] T021 [P] scheme class: `forme-scheme-dark` / `forme-scheme-light` / لا شيء (inherit)
 
 ---
 
 ## Phase 4: _promo-tiles.scss (جديد) (T022–T024)
 
-- [ ] T022 Create `app/styles/04-components/_promo-tiles.scss`
+- [x] T022 Create `app/styles/04-components/_promo-tiles.scss`
 
   **المحتوى:**
   ```scss
@@ -184,22 +184,22 @@
   }
   ```
 
-- [ ] T023 [P] Import `_promo-tiles.scss` في `app/styles/app.scss`
+- [x] T023 [P] Import `_promo-tiles.scss` في `app/styles/app.scss`
 
-- [ ] T024 [P] التحقق بصرياً من عدم تداخل الأنماط مع مكوّنات أخرى (scope isolation)
+- [x] T024 [P] التحقق بصرياً من عدم تداخل الأنماط مع مكوّنات أخرى (scope isolation)
 
 ---
 
 ## Phase 5: router.tsx + index.ts (T025–T026)
 
-- [ ] T025 Add `PromoTilesBlock` import وتسجيل في `registerHomeComponents`:
+- [x] T025 Add `PromoTilesBlock` import وتسجيل في `registerHomeComponents`:
   ```typescript
   import { PromoTilesBlock } from './components/home';
   // في registerHomeComponents:
   'forme-promo-tiles': PromoTilesBlock,
   ```
 
-- [ ] T026 [P] Add export في `app/components/home/index.ts`:
+- [x] T026 [P] Add export في `app/components/home/index.ts`:
   ```typescript
   export { PromoTilesBlock } from './PromoTilesBlock';
   ```

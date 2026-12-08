@@ -1,0 +1,342 @@
+// ─── Promotional Tiles Block ──────────────────────────────────────────────────
+// Block key: forme-promo-tiles  |  home.forme-promo-tiles
+// Spec: specs/013-promotional-tiles/
+
+// --- Section -----------------------------------------------------------------
+
+.promo-section {
+  padding-block: var(--promo-spacing, var(--forme-section));
+  background-color: var(--promo-section-bg, transparent);
+}
+
+.promo-section--full-width {
+  .promo-grid,
+  .promo-carousel-wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+}
+
+// --- Section header ----------------------------------------------------------
+
+.promo-section__header {
+  margin-block-end: clamp(20px, 2vw, 32px);
+
+  &--center { text-align: center; }
+  &--end    { text-align: end; }
+  &--start  { text-align: start; }
+}
+
+.promo-section__eyebrow {
+  font-size: var(--forme-label-size, 12px);
+  font-weight: var(--forme-label-weight, 600);
+  letter-spacing: var(--forme-label-tracking, 0.14em);
+  text-transform: uppercase;
+  color: var(--forme-accent-text, var(--forme-muted));
+  margin-block-end: 8px;
+}
+
+.promo-section__title {
+  font-family: var(--salla-font-heading, inherit);
+  font-size: clamp(22px, 2.4cqw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--promo-section-title-color, var(--forme-text));
+  margin-block-end: 10px;
+}
+
+.promo-section__description {
+  font-size: clamp(14px, 1.1cqw, 16px);
+  color: var(--promo-section-desc-color, var(--forme-muted));
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.promo-section__header--center .promo-section__description,
+.promo-section__header--end   .promo-section__description {
+  margin-inline: auto;
+}
+
+// --- Desktop grid layouts ----------------------------------------------------
+
+.promo-grid {
+  display: grid;
+  gap: var(--promo-gap, 12px);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.promo-grid--two-equal    { grid-template-columns: repeat(2, 1fr); }
+.promo-grid--three-equal  { grid-template-columns: repeat(3, 1fr); }
+.promo-grid--four-equal   { grid-template-columns: repeat(4, 1fr); }
+
+// Asymmetric: large (2fr) on the logical-start side, two small (1fr) stacked
+.promo-grid--asymmetric-start {
+  grid-template-columns: 2fr 1fr;
+
+  .promo-tile:first-child { grid-row: 1 / span 2; }
+}
+
+// Asymmetric: large (2fr) on the logical-end side, two small (1fr) stacked
+.promo-grid--asymmetric-end {
+  grid-template-columns: 1fr 2fr;
+
+  .promo-tile:first-child {
+    grid-column: 2 / 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+// Single tile always fills the full row
+.promo-grid--single-tile .promo-tile { grid-column: 1 / -1; }
+
+// --- Tile --------------------------------------------------------------------
+
+.promo-tile {
+  position: relative;
+  border-radius: var(--promo-radius, var(--forme-radius, 2px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+// --- Tile image wrap (aspect-ratio container) --------------------------------
+
+.promo-tile__img-wrap {
+  position: relative;
+  aspect-ratio: var(--promo-ratio-desktop, 3/4);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.promo-tile__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position:
+    var(--promo-tile-focal-x, center)
+    var(--promo-tile-focal-y, center);
+}
+
+.promo-tile--fit-contain .promo-tile__img { object-fit: contain; }
+
+// Hover zoom — respects prefers-reduced-motion via @include forme-motion
+.promo-tile--hover-zoom {
+  .promo-tile__img {
+    @include forme-motion(transform);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .promo-tile__img { transform: scale(1.04); }
+  }
+}
+
+// --- Overlay -----------------------------------------------------------------
+
+.promo-tile__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.promo-tile__overlay--gradient {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, var(--promo-overlay-opacity, 0.45)) 0%,
+    rgba(0, 0, 0, 0) 60%
+  );
+}
+
+.promo-tile__overlay--solid {
+  background: rgba(0, 0, 0, var(--promo-overlay-opacity, 0.45));
+}
+
+// --- Overlay text content ----------------------------------------------------
+
+.promo-tile__content--overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2cqw, 24px);
+  color: var(--promo-tile-text-color, #fff);
+
+  &.promo-tile__content--h-center { align-items: center; text-align: center; }
+  &.promo-tile__content--h-end    { align-items: flex-end; text-align: end; }
+  &.promo-tile__content--h-start  { align-items: flex-start; text-align: start; }
+
+  &.promo-tile__content--v-top    { justify-content: flex-start; }
+  &.promo-tile__content--v-center { justify-content: center; }
+  &.promo-tile__content--v-bottom { justify-content: flex-end; }
+}
+
+// --- Below text caption ------------------------------------------------------
+
+.promo-tile__caption {
+  padding: clamp(12px, 1.5cqw, 20px);
+  background-color: var(--promo-tile-content-bg, var(--forme-surface, var(--forme-bg)));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+// --- Tile typography ---------------------------------------------------------
+
+.promo-tile__eyebrow {
+  font-size: var(--forme-label-size, 12px);
+  font-weight: var(--forme-label-weight, 600);
+  letter-spacing: var(--forme-label-tracking, 0.14em);
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-block-end: 4px;
+}
+
+.promo-tile__title {
+  font-family: var(--salla-font-heading, inherit);
+  font-size: clamp(16px, 1.6cqw, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-block-end: 6px;
+}
+
+.promo-tile__description {
+  font-size: clamp(13px, 0.9cqw, 15px);
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-block-end: 10px;
+}
+
+// --- CTA button styles -------------------------------------------------------
+
+.promo-tile__cta {
+  display: inline-flex;
+  align-items: center;
+  margin-block-start: 8px;
+  padding: 8px 18px;
+  border-radius: var(--forme-radius, 2px);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--promo-tile-cta-color, currentcolor);
+
+  @include forme-motion(opacity, background-color);
+
+  &:focus-visible {
+    outline: 2px solid var(--forme-accent);
+    outline-offset: var(--forme-focus-offset, 2px);
+  }
+}
+
+.promo-tile__cta--outline {
+  border: 1.5px solid currentcolor;
+  background: transparent;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { background: rgba(255, 255, 255, 0.15); }
+  }
+}
+
+.promo-tile__cta--solid {
+  background: var(--promo-tile-cta-color, var(--forme-accent));
+  color: var(--forme-on-accent, #fff);
+  border: none;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { opacity: 0.88; }
+  }
+}
+
+.promo-tile__cta--text-link {
+  padding-inline: 0;
+  padding-block: 0;
+  border: none;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { opacity: 0.75; }
+  }
+}
+
+// --- Dual-render: carousel vs grid for mobile carousel layout ----------------
+// CSS controls which is visible. display:none removes from the accessibility tree.
+
+.promo-carousel-wrap {
+  display: none; // hidden on desktop; shown on mobile via media query
+}
+
+.promo-grid--desktop-only {
+  display: grid; // visible on desktop and tablet
+}
+
+// --- Mobile (< 640px) --------------------------------------------------------
+
+@media (max-width: 639px) {
+  .promo-tile__img-wrap {
+    aspect-ratio: var(--promo-ratio-mobile, 3/4);
+
+    .promo-tile__img {
+      object-position:
+        var(--promo-tile-focal-x-mobile, var(--promo-tile-focal-x, center))
+        var(--promo-tile-focal-y-mobile, var(--promo-tile-focal-y, center));
+    }
+  }
+
+  // Mobile grid layouts (non-carousel)
+  .promo-grid--mobile-stacked { grid-template-columns: 1fr; }
+  .promo-grid--mobile-two-col { grid-template-columns: repeat(2, 1fr); }
+
+  // Desktop-only grid layouts: collapse to stacked on mobile
+  .promo-grid--two-equal,
+  .promo-grid--three-equal,
+  .promo-grid--four-equal,
+  .promo-grid--asymmetric-start,
+  .promo-grid--asymmetric-end {
+    grid-template-columns: 1fr;
+
+    // Reset asymmetric explicit placement
+    .promo-tile:first-child {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  // Carousel mode: show scroll carousel, hide the desktop grid clone
+  .promo-carousel-wrap      { display: block; }
+  .promo-grid--desktop-only { display: none; }
+
+  // Arrow visibility: display:none removes from AT and layout
+  .promo-carousel--no-arrows {
+    .scroll-carousel__foot,
+    .scroll-carousel__nav {
+      display: none;
+    }
+  }
+
+  // Dot visibility
+  .promo-carousel--no-dots .carousel-dots { display: none; }
+
+  // Carousel tile width: show partial next tile for affordance
+  .promo-carousel__track .promo-tile {
+    width: clamp(220px, 72vw, 320px);
+    flex-shrink: 0;
+  }
+
+  // Single tile full width
+  .promo-grid--single-tile .promo-tile { grid-column: 1 / -1; }
+}
+
+// --- Tablet (640px–1023px): inherit desktop layout ---------------------------
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .promo-tile__img-wrap { aspect-ratio: var(--promo-ratio-desktop, 3/4); }
+
+  .promo-carousel-wrap      { display: none; }
+  .promo-grid--desktop-only { display: grid; }
+}
