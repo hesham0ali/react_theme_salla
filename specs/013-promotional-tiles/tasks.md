@@ -6,13 +6,15 @@
 
 ## Phase 1: Setup (قراءة وتحقق)
 
-- [ ] T001 Read `app/router.tsx` — تأكيد نمط `registerHomeComponents` وموضع الإضافة
-- [ ] T002 [P] Read `app/components/home/index.ts` — تأكيد نمط exports
-- [ ] T003 [P] Read `app/components/common/index.ts` — تأكيد export ScrollCarousel
-- [ ] T004 [P] Read `app/components/home/HeroBlock.tsx` — نمط مرجعي للمكوّن
-- [ ] T005 [P] Read `twilight.json` → آخر component قبل موضع الإضافة
+- [x] T001 Read `app/router.tsx` — نمط `registerHomeComponents` مؤكَّد. موضع الإضافة: بعد `'forme-lookbook': LookbookBlock`
+- [x] T002 [P] Read `app/components/home/index.ts` — نمط exports مؤكَّد
+- [x] T003 [P] Read `app/components/common/index.ts` — ScrollCarousel مُصدَّر ✅
+- [x] T004 [P] Read `app/components/home/HeroBlock.tsx` — نمط مرجعي: readChoice(), FOCAL_MAP, eager/lazy, picture element
+- [x] T005 [P] Read `twilight.json` → الإدراج قبل سطر 6410 (`  ],`)
 
-**Checkpoint**: تأكيد كل نقاط التوسيع قبل الكتابة.
+**Checkpoint**: ✅ جميع نقاط التوسيع مؤكَّدة.
+
+**ملاحظة ScrollCarousel (تحديث LM-04):** لا يدعم showArrows/showPagination كـ props مباشرة. الأسهم/النقاط ستُخفى بـ CSS modifier class (`promo-carousel--no-arrows`, `promo-carousel--no-dots`).
 
 ---
 
@@ -20,19 +22,19 @@
 
 ### 2A. إعدادات الكتلة
 
-- [ ] T006 Add static title "البلاطات الترويجية" في قسم الإعدادات
-- [ ] T007 [P] Add Group 1 (محتوى القسم): `promo_section_eyebrow`, `promo_section_title`, `promo_section_description`, `promo_section_heading_align`
-- [ ] T008 [P] Add Group 2 (تخطيط وأبعاد): `promo_desktop_layout`, `promo_asymmetric_position` (مشروط), `promo_mobile_layout`, `promo_section_width`, `promo_aspect_ratio_desktop`, `promo_aspect_ratio_mobile`
-- [ ] T009 [P] Add Group 3 (مسافات وزوايا): `promo_section_spacing`, `promo_section_radius`, `promo_tile_gap`
-- [ ] T010 [P] Add Group 4 (ألوان ومظهر): `promo_section_scheme`, `promo_section_bg_color`, `promo_section_title_color`, `promo_section_description_color`, `promo_image_hover`
-- [ ] T011 [P] Add Group 5 (كاروسيل وحركة): `promo_carousel_show_arrows`, `promo_carousel_show_pagination`, `promo_carousel_autoplay` — جميعها مشروطة على `promo_mobile_layout=carousel`
+- [x] T006 Add static title "البلاطات الترويجية" (promo-tiles-title) كـ section header داخل component fields
+- [x] T007 [P] Add Group 1 (محتوى القسم): `promo_section_eyebrow`, `promo_section_title`, `promo_section_description`, `promo_section_heading_align`
+- [x] T008 [P] Add Group 2 (تخطيط وأبعاد): `promo_desktop_layout`, `promo_asymmetric_position` (مشروط), `promo_mobile_layout`, `promo_section_width`, `promo_aspect_ratio_desktop`, `promo_aspect_ratio_mobile`
+- [x] T009 [P] Add Group 3 (مسافات وزوايا): `promo_section_spacing`, `promo_section_radius`, `promo_tile_gap`
+- [x] T010 [P] Add Group 4 (ألوان ومظهر): `promo_section_scheme`, `promo_section_bg_color`, `promo_section_title_color`, `promo_section_description_color`, `promo_image_hover`
+- [x] T011 [P] Add Group 5 (كاروسيل وحركة): `promo_carousel_show_arrows`, `promo_carousel_show_pagination`, `promo_carousel_autoplay` — جميعها مشروطة على `promo_mobile_layout=carousel`
 
 ### 2B. Component Registration في twilight.json
 
-- [ ] T012 Add component entry: key UUID جديد، title ar/en، icon، path `home.forme-promo-tiles`، collection `tiles` مع 20 حقلاً (Groups 1–5 من contracts/settings-013.md)
-- [ ] T013 Run `pnpm check:manifest` — 0 errors, 0 warnings
+- [x] T012 Add component entry: key `a9b8c7d6-e5f4-3210-9876-fedcba012345`، title ar/en، icon `sicon-image`، path `home.forme-promo-tiles`، collection `tiles` مع 20 حقلاً (Groups 1–5 من contracts/settings-013.md)
+- [x] T013 Run `pnpm check:manifest` — ✅ 0 errors, 0 warnings
 
-**Phase 2 Checkpoint**: `pnpm check:manifest` نظيف.
+**Phase 2 Checkpoint**: ✅ commit pending — 1344/1344 tests، typecheck ✓، build ✓، manifest ✓
 
 ---
 

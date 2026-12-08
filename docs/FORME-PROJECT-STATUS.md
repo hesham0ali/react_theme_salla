@@ -201,7 +201,7 @@ Total unique outstanding browser QA items: **144**
 
 ## Next Recommended Task
 
-**Spec 013 — Promotional Tiles:** Discovery approved (session 20). Owner decisions pending before writing the specification.
+**Spec 013 — Promotional Tiles Phase 3:** PromoTilesBlock.tsx (T014–T021) — awaiting Phase 2 approval.
 
 **After spec 013 decisions confirmed:**
 1. Write spec 013 and implement Promotional Tiles block.
