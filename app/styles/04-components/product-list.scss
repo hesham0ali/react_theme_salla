@@ -444,3 +444,82 @@
     }
   }
 }
+
+/* ─── Filter Chips ───────────────────────────────────────────────────────────
+   FilterChips.tsx — .plp-chips > .fchip | .fchip-clear
+   ─────────────────────────────────────────────────────────────────────────── */
+.plp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--forme-radius, 9999px);
+  border: 1px solid var(--forme-border, #e5e7eb);
+  background: var(--forme-bg, #fff);
+  color: var(--forme-text, inherit);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &__label {
+    color: var(--forme-text, inherit);
+  }
+
+  &__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--forme-muted, #6b7280);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: var(--forme-border, #e5e7eb);
+      color: var(--forme-text, inherit);
+    }
+  }
+}
+
+/* "Clear all" button — pill shape, muted style */
+.fchip-clear {
+  border-style: dashed;
+  color: var(--forme-muted, #6b7280);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: var(--forme-text, inherit);
+    color: var(--forme-text, inherit);
+  }
+}
+
+/* Filter count badge on toolbar filter buttons */
+.s-catalog-toolbar__filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  background: var(--forme-primary, #000);
+  color: var(--forme-primary-fg, #fff);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-inline-start: 0.25rem;
+}

@@ -2195,6 +2195,55 @@
           "value": true
         }
       ]
+    },
+    {
+      "id": "plp_show_filter_chips",
+      "type": "boolean",
+      "icon": "sicon-tag-01",
+      "value": true,
+      "label": {
+        "ar": "إظهار شرائح الفلاتر النشطة",
+        "en": "Show Active Filter Chips"
+      },
+      "description": {
+        "ar": "يُظهر الفلاتر المُطبَّقة على شكل شرائح قابلة للحذف أسفل شريط الأدوات.",
+        "en": "Show applied filters as removable chips below the toolbar."
+      }
+    },
+    {
+      "id": "plp_show_clear_all",
+      "type": "boolean",
+      "icon": "sicon-delete",
+      "value": true,
+      "label": {
+        "ar": "إظهار زر «مسح الكل»",
+        "en": "Show Clear All Button"
+      },
+      "description": {
+        "ar": "يُظهر زر «مسح الكل» في شريط الشرائح عند وجود فلاتر نشطة.",
+        "en": "Show a Clear All button in the chips bar when filters are active."
+      },
+      "conditions": [
+        {
+          "id": "plp_show_filter_chips",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "plp_show_filter_count_badge",
+      "type": "boolean",
+      "icon": "sicon-notification-badge",
+      "value": true,
+      "label": {
+        "ar": "إظهار عداد الفلاتر النشطة",
+        "en": "Show Filter Count Badge"
+      },
+      "description": {
+        "ar": "يُظهر عدد الفلاتر النشطة على زر الفلاتر في شريط الأدوات.",
+        "en": "Show the number of active filters on the filters button in the toolbar."
+      }
     }
   ],
   "components": [

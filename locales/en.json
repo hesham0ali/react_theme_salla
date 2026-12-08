@@ -97,6 +97,8 @@
   "blocks.catalog.subcats_label": "Subcategories",
   "blocks.catalog.view_grid": "Grid view",
   "blocks.catalog.view_list": "List view",
+  "blocks.catalog.clear_filters": "Clear all",
+  "blocks.catalog.remove_filter": "Remove filter",
   "pages.wishlist.share": "Share",
   "pages.wishlist.share_all": "Share the list",
   "pages.wishlist.share_specific": "Share specific items",

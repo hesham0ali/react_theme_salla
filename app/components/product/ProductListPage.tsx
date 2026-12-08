@@ -39,7 +39,8 @@ import {
   type SubcatDesktopCols,
   type SubcatItem,
 } from './SubcatNav';
-import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
+import { FilterChips } from './FilterChips';
+import { useAppliedFilters, parseFiltersFromSearch } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
@@ -225,6 +226,8 @@ function CatalogToolbar({
   sortOptionsWithTrans,
   currentSortLabel,
   onSortChange,
+  activeFilterCount,
+  showFilterCountBadge,
 }: {
   showFilters: boolean;
   filtersHidden: '0' | '1';
@@ -240,6 +243,8 @@ function CatalogToolbar({
   sortOptionsWithTrans: ReturnType<typeof sortOptions>;
   currentSortLabel: string | undefined;
   onSortChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  activeFilterCount: number;
+  showFilterCountBadge: boolean;
 }) {
   const { t } = useTranslation();
 
@@ -257,6 +262,11 @@ function CatalogToolbar({
             {filtersHidden === '1'
               ? t('blocks.catalog.show_filters', 'Show filters')
               : t('blocks.catalog.hide_filters', 'Hide filters')}
+            {showFilterCountBadge && activeFilterCount > 0 && (
+              <span className="s-catalog-toolbar__filter-badge" data-testid="filter-count-badge">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
 
           <button
@@ -266,6 +276,11 @@ function CatalogToolbar({
             aria-label={t('pages.categories.filters', 'Filters')}
           >
             <FilterHorizontalIcon aria-hidden="true" />
+            {showFilterCountBadge && activeFilterCount > 0 && (
+              <span className="s-catalog-toolbar__filter-badge" data-testid="filter-count-badge-mobile">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
         </div>
       )}
@@ -513,6 +528,11 @@ export function ProductListPage({
     source.type === 'categories' ? (source.entity as CategoryEntity | undefined) : undefined;
   const subcategories: SubcatItem[] = categoryEntity?.sub_categories ?? categoryEntity?.items ?? [];
 
+  // Phase 5: filter chips settings
+  const showFilterChips = themeSettings?.plp_show_filter_chips !== false;
+  const showClearAll = themeSettings?.plp_show_clear_all !== false;
+  const showFilterCountBadge = themeSettings?.plp_show_filter_count_badge !== false;
+
   // Phase 3: grid column settings
   const merchantDesktopCols = Number(themeSettings?.plp_desktop_columns) || 4;
   const merchantTabletCols = Number(themeSettings?.plp_tablet_columns) || 2;
@@ -580,6 +600,13 @@ export function ProductListPage({
     filterStatus === 'idle'
       ? ''
       : `${filterStatus}${filterStatus === 'ready' ? JSON.stringify(appliedFilters) : ''}`;
+
+  // Active filter count — derived from URL so it stays in sync with salla-filters pushState
+  const activeFilterCount = useMemo(() => {
+    const active = parseFiltersFromSearch(location.searchStr);
+    if (!active) return 0;
+    return Object.values(active).reduce<number>((acc, v) => acc + (Array.isArray(v) ? v.length : 1), 0);
+  }, [location.searchStr]);
 
   const isBrand = source.type === 'brands';
   const isReorder = source.type === 'reorder';
@@ -706,8 +733,16 @@ export function ProductListPage({
           sortOptionsWithTrans={sortOptionsWithTrans}
           currentSortLabel={currentSortLabel}
           onSortChange={handleSortChange}
+          activeFilterCount={activeFilterCount}
+          showFilterCountBadge={showFilterCountBadge}
         />
       </MobileStickyToolbar>
+
+      <FilterChips
+        filters={filters}
+        showClearAll={showClearAll}
+        showFilterChips={showFilterChips}
+      />
 
       {!hideProducts && (
         <CatalogGrid

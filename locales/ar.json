@@ -97,6 +97,8 @@
   "blocks.catalog.subcats_label": "التصنيفات الفرعية",
   "blocks.catalog.view_grid": "عرض شبكي",
   "blocks.catalog.view_list": "عرض قائمة",
+  "blocks.catalog.clear_filters": "مسح الكل",
+  "blocks.catalog.remove_filter": "إزالة الفلتر",
   "pages.wishlist.share": "شارك",
   "pages.wishlist.share_all": "مشاركة القائمة",
   "pages.wishlist.share_specific": "مشاركة منتجات محددة",

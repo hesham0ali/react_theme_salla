@@ -81,6 +81,7 @@ vi.mock('@salla.sa/twilight-theme-engine/routes/product-listing', () => ({
     status: 'idle',
     retry: vi.fn(),
   }),
+  parseFiltersFromSearch: () => null,
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/home', () => ({
